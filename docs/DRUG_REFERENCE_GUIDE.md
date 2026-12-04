@@ -1,6 +1,6 @@
 # DDHI Drug Reference & Interaction Checker
 
-Client 0.8.0 / API 0.6.0 / Server Control and server installer 0.10.0. Foundation evaluation edition, 4 December 2026.
+Client 0.8.1 / API 0.6.1 / Server Control and server installer 0.10.1. Foundation evaluation edition, 4 December 2026.
 
 ## What this release provides
 
@@ -13,7 +13,7 @@ The user selected a governed workflow without a licensed clinical dataset. No ap
 1. Retain a verified independent encrypted database/configuration backup and the original server setup Windows account. Close pharmacy clients for the maintenance window.
 2. Install the matching server package over the existing installation. Do not initialize a new instance over existing data.
 3. Open Server Control as Administrator under the original setup account and choose Server status > Apply database updates. This now stops the owned server, creates an authenticated encrypted local pre-schema backup under its protected migration-backups folder, applies additive migrations and restarts. A backup failure stops the migration.
-4. Update all clients to 0.8.0. Older clients cannot silently bypass the new dispensing review gate.
+4. Update all clients to 0.8.1. Older clients cannot silently bypass the new dispensing review gate.
 5. Check health, existing accounts/catalog/stock and Audit Trail. Existing clinical/stock/audit history is retained. The idempotency-result field is widened to text without rewriting results.
 6. Initially clinical coverage is empty and manual handling of incomplete coverage is disabled. A Chief Pharmacist may enable Drug Reference > Database Administration > Hospital safety policy ONLY after obtaining the hospital's written medication-safety policy. Otherwise hold/escalate incomplete assessments. The development build never enables this policy on the hospital server.
 
@@ -83,7 +83,7 @@ Automated synthetic engineering tests cover import/permissions/approval separati
 
 ## Enable automatic research using your existing key
 
-1. Install server 0.10.0 and client 0.8.0. On the dedicated server open Server Control as Administrator using the original setup Windows account.
+1. Install server 0.10.1 and client 0.8.1. On the dedicated server open Server Control as Administrator using the original setup Windows account.
 2. Open Research setup. Enter the existing OpenAI API key directly in the password field. Do not put it in chat, connection files, source files or screenshots. Leave the field empty on later saves to retain the saved key.
 3. Keep or select an OpenAI GPT model supporting Responses, web search and structured output (default gpt-5.4). Enable automatic source-linked AI research and save. API/web-search charges apply to your OpenAI project; the application does not use your ChatGPT subscription as an API credential.
 4. On a workstation open Drug Reference, search for the generic and single-click it. Research gathers all 14 public reference topics in one request and caches them on the central server for seven days. Changing headers displays only the relevant topic and does not repeat the paid request. If the server was enabled after the client opened, refresh or choose Research selected medicine.
@@ -96,3 +96,11 @@ Only the public generic name and requested reference topics are sent as research
 Hospital formulary decisions, institution safety policy, content administration, audit history and clinical approval remain local hospital functions. Internet research cannot invent hospital approvals or patient allergy facts. Renal/dose/IV research is general source-based reference, not a validated calculator, individualized regimen or compatibility clearance.
 
 Implementation references: https://developers.openai.com/api/docs/guides/tools-web-search and https://developers.openai.com/api/docs/guides/structured-outputs . Consult official source documents directly; research summaries can be incomplete or wrong. Live API verification requires a key entered by the operator and was not performed during the software fixture checks.
+
+## Research visibility and citation patch
+
+Client 0.8.1 and server 0.10.1 fix the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
+
+When no hospital-reviewed monograph exists, the available AI draft is shown first. No approved monograph describes the separate hospital-reviewed database; it does not mean the API research is empty. AI drafts remain unreviewed and cannot clear dispensing. Clicking the same medicine or Refresh after enabling research rechecks the server configuration and retries when needed. Working requests are shared instead of duplicated. Provider/key/model/quota/request-format errors are visible in the research banner.
+
+Citations that differ only by a document page fragment (for example a PDF URL and the same URL ending in #page=1) identify the same source document. Query parameters and document paths remain distinct. Unsupported citations on Unknown topics are removed without rejecting valid topics. Unattributed Supported content is still downgraded to Unknown. The patch was checked against an actual public-generic provider response; this validates the integration, not clinical accuracy or hospital approval.

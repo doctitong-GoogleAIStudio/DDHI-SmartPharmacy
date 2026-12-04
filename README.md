@@ -2,7 +2,7 @@
 
 Digos Doctors Hospital, Inc. | Developer: Vicente C. Cavalida Jr. MD
 
-Server Control 0.10.0, client 0.8.0, worker 0.4.0 and API 0.6.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
+Server Control 0.10.1, client 0.8.1, worker 0.4.0 and API 0.6.1 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
 
 ## Build
 
@@ -35,7 +35,7 @@ Client 0.2.1 fixes sidebar readability. Normal menu labels use light text; hover
 
 Database Access follows Activity in Server Control: connection/health details, role-authorized read-only record viewing and CSV/JSON snapshot export, plus optional IT SQL Shell/pgAdmin launch with a separate database login. Client 0.3.0 shows the signed-in role and email below the hospital name and filters both navigation modules and action buttons using the existing API role policies. Sign-out/account changes clear role menus and record caches. See docs/DATABASE_ACCESS.md and docs/CLIENT_ROLE_NAVIGATION.md. Existing pairing and database records are retained; API/worker versions are unchanged.
 
-## Server Control 0.6.0: separate IT database login
+## Server Control 0.6.1: separate IT database login
 
 Database Access now lets the original Windows setup administrator create a separate ddhi_it_ PostgreSQL login with an operator-chosen password. Read-only inventory views are the default; explicit database maintenance access is optional. Existing application credentials and database networking are retained. Passwords are converted to salted SCRAM verifiers before SQL execution and are not retained by Server Control. See docs/IT_DATABASE_LOGIN.md. Client 0.3.0 is unchanged.
 
@@ -48,7 +48,7 @@ Medicine Master includes optional Imported by / Distributed by fields, an editor
 Generic groups now browse several separate brand products, with explicit documented pharmacist brand substitution. Patient discharge returns distinguish verified hospital issue (original line to quarantine) from outside/uncertain custody intake (no hospital stock or billing credit). Back up and apply server database updates before using matching clients. Read docs/COMPLETE_USER_MANUAL.md or the bookmarked complete PDF in client Documentation.
 
 
-Audit/timed-session update (19 November 2026): client 0.6.0 and API 0.4.0 add Audit Trail activities, staff/role/computer snapshots, date/time to seconds, safe before/after fields, app file events, timed sessions and daily observed totals in hours/minutes. Server Control remains 0.8.0. Back up the server, install this matching server package, use Server status > Apply database updates as Administrator with the original Windows setup account, then update clients. Existing audit hashes and clinical data are preserved. Session duration is observed connection time, not attendance or active work. Real hospital acceptance remains pending. See COMPLETE_USER_MANUAL.md chapter 21 and AUDIT_TRAIL.md.
+Audit/timed-session update (19 November 2026): client 0.6.1 and API 0.4.0 add Audit Trail activities, staff/role/computer snapshots, date/time to seconds, safe before/after fields, app file events, timed sessions and daily observed totals in hours/minutes. Server Control remains 0.8.1. Back up the server, install this matching server package, use Server status > Apply database updates as Administrator with the original Windows setup account, then update clients. Existing audit hashes and clinical data are preserved. Session duration is observed connection time, not attendance or active work. Real hospital acceptance remains pending. See COMPLETE_USER_MANUAL.md chapter 21 and AUDIT_TRAIL.md.
 
 
 ## Governed Drug Reference foundation - 24 November 2026
@@ -58,6 +58,6 @@ Client 0.7.0 and API 0.5.0 add the central Drug Reference module, 18 inner secti
 
 ## Topic-specific reference and automatic research — 4 December 2026
 
-Client 0.8.0 single-clicks a generic/brand to open the current topic and retains that medicine across headers. Interaction, allergy, drug-disease, dosage/renal/hepatic and other pages filter their own content; the full pharmacist decision still retains all safety alerts. Generic/brand directories include existing catalog medicines even without a published clinical package.
+Client 0.8.1 single-clicks a generic/brand to open the current topic and retains that medicine across headers. Interaction, allergy, drug-disease, dosage/renal/hepatic and other pages filter their own content; the full pharmacist decision still retains all safety alerts. Generic/brand directories include existing catalog medicines even without a published clinical package.
 
-API 0.6.0 and Server Control/installer 0.10.0 add optional source-linked OpenAI research with a protected existing API key configured on the dedicated server's Research setup tab. One request gathers 14 public reference topics; shared drafts are cached for seven days with a 20-new-job/hour limit. Official HTTPS citations, date/model, unknowns and failures stay visible. Research sends only generic identity/topics, never patient history, accounts or stock quantities. AI drafts cannot publish clinical records, alter hospital formulary decisions, establish patient allergies or clear dispensing. No key was extracted from AI Clinical Intelligence or packaged. Live API operation awaits operator key entry, model/quota/network access and hospital acceptance. See the updated reference guide.
+API 0.6.1 and Server Control/installer 0.10.1 add optional source-linked OpenAI research with a protected existing API key configured on the dedicated server's Research setup tab. One request gathers 14 public reference topics; shared drafts are cached for seven days with a 20-new-job/hour limit. Official HTTPS citations, date/model, unknowns and failures stay visible. Research sends only generic identity/topics, never patient history, accounts or stock quantities. AI drafts cannot publish clinical records, alter hospital formulary decisions, establish patient allergies or clear dispensing. No key was extracted from AI Clinical Intelligence or packaged. Live API operation awaits operator key entry, model/quota/network access and hospital acceptance. See the updated reference guide.

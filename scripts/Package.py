@@ -63,6 +63,7 @@ def main():
     }
     evidence = {}
     for filename, required in {
+        'ResearchDisplayFix.json': ['pdfFragmentCitationRegressionPassed','unknownCitationRegressionPassed','actionableErrorsPassed','visibleBannerReviewed','expandedViewportReviewed','realResponseReplayPassed','keyAndModelAccessVerified','noClinicalApprovalByAI'],
         'TopicReferenceRelease.json': ['singleClickOpened','selectionRetained','interactionOnly','allergyOnly','renalOnly','syntheticResearch','noLiveProviderCall','topicLayoutsReviewed','serverSetupReviewed','researchTestsPassed'],
         'ClinicalReferenceRuntime.json': ['publishedRuntimeRole','noClinicalSeed','localSearch','explicitUnknownCoverage','unmappedMonograph','immutableScreenSaved'],
         'ClinicalMigrationBackup.json': ['encryptedBeforeMigration','protectedKey','checksumPresent','isolatedServer'],
@@ -115,8 +116,11 @@ def main():
     if desktop.get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
         raise RuntimeError('Desktop launch evidence does not match the packaged EXE.')
     server_preview = evidence['ServerDesktopPreview.json']
-    if server_preview.get('Version') != '0.10.0' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
-        raise RuntimeError('Server desktop launch evidence does not match version 0.10.0 and the current EXE.')
+    if server_preview.get('Version') != '0.10.1' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
+        raise RuntimeError('Server desktop launch evidence does not match version 0.10.1 and the current EXE.')
+    research = evidence['ResearchDisplayFix.json']
+    for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('managerSha256',executables[6])]:
+        if research.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Research fix evidence does not match '+name)
     topic = evidence['TopicReferenceRelease.json']
     for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('managerSha256',executables[6])]:
         if topic.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Topic reference evidence does not match '+name)
@@ -162,7 +166,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.10.0-topic-reference-research', 'components': {'client': '0.8.0', 'clientInstaller': '0.8.0', 'api': '0.6.0', 'worker': '0.4.0', 'serverControl': '0.10.0', 'serverInstaller': '0.10.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.10.1-research-display-citations', 'components': {'client': '0.8.1', 'clientInstaller': '0.8.1', 'api': '0.6.1', 'worker': '0.4.0', 'serverControl': '0.10.1', 'serverInstaller': '0.10.1', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,
@@ -170,7 +174,7 @@ def main():
                        'sha256': sha(RELEASE / name)} for name in executables],
         'sourceSha256': sha(source_archive),
         'productionAccepted': False, 'liveCerebroEnabled': False,
-        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False,
+        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': evidence['ResearchDisplayFix.json']['realResponseReplayPassed'],
         'cleanMachineInstallerAcceptance': False, 'physicalScannerAcceptance': False,
     }
     (RELEASE / 'Checksums/ReleaseVerification.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

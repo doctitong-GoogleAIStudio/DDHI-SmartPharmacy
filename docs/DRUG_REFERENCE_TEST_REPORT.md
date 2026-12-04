@@ -20,3 +20,12 @@ Client 0.8.0, API 0.6.0 and Server Control/installer 0.10.0 passed 302 checks: 1
 Actual WPF component rendering confirmed single-click medicine opening, selection retention across headers and interaction/allergy/renal content separation. Published native client and server preview windows were inspected. All 37 complete-manual pages and 12 reference-guide pages were rendered and reviewed. Existing stock/account/audit behavior and published-runtime HTTPS workflows passed. Research draft isolation leaves the clinical approval and dispensing safeguards intact.
 
 The existing ACI key was not extracted, copied or exposed. Live OpenAI model/web-search operation awaits key entry in the dedicated server's protected Research setup window. Clinical accuracy, hospital deployment acceptance and the approved clinical database remain separate pending activities.
+
+
+## Research display/citation regression patch — 4 December 2026
+
+A read-only model-access check returned HTTP 200 using the operator's installed encrypted key. One public-generic research request returned HTTP 200; the old parser rejected the otherwise complete 14-topic response because source PDF page fragments did not match exact strings, including references attached to Unknown topics. Replaying that same response through the corrected parser succeeded with 14 topics and 17 source documents, without another paid request. No key values or clinical patient data were printed or transmitted as research input, and no approved clinical content or stock was changed.
+
+New automated regressions cover page-fragment equivalence, preservation of query identity, Unknown-topic source handling, actionable provider failures without secret echo, and displaying available research before a missing hospital-monograph notice. Layout checks use the actual MainWindow with synthetic data; status remains visible and the reference viewport is measured. Clinical acceptance remains pending.
+
+The patch passed 310 distinct automated checks (110 unit, 93 PostgreSQL integration, 21 restored-database, 84 Server Manager and 2 client session checks). The actual MainWindow rendered Interaction, Allergy and Renal topics separately at 1360 by 900 with a 283-pixel reference viewport and a visible research banner. All 37 complete-manual pages and 13 reference-guide pages were rendered and reviewed. Native client 0.8.1 sign-in and preparation-only Server Control 0.10.1 research setup were inspected without staff authentication or security configuration changes.
