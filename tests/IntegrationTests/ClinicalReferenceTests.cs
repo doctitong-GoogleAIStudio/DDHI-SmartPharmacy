@@ -63,12 +63,12 @@ public partial class WorkflowTests
     }
     [Fact] public async Task ClinicalMappingDoesNotDuplicateInventoryAndRejectsWrongStrength()
     {
-        var package=ClinicalFixtures.Package();var version=await PublishFixture(package);var stock=await Stock(10);
+        var package=ClinicalFixtures.Package();package=package with{Rules=[package.Rules[0],package.Rules[0] with{Key="opposite-allergy",Kind="AllergyCross",Left="fixture-b",Right="fixture-a"}]};var version=await PublishFixture(package);var stock=await Stock(10);
         using(var scope=factory.Services.CreateScope()){var db=scope.ServiceProvider.GetRequiredService<PharmacyDb>();var med=await db.Medicines.SingleAsync(x=>x.Id==stock.Medicine);med.Strength="20 mg";await db.SaveChangesAsync();}
         var input=new ClinicalMappingInput(stock.Medicine,"fixture-product","QA exact identity verification",true);Assert.Equal(HttpStatusCode.Conflict,(await Raw(chief,"clinical/mappings",input)).StatusCode);
         using(var scope=factory.Services.CreateScope()){var db=scope.ServiceProvider.GetRequiredService<PharmacyDb>();var med=await db.Medicines.SingleAsync(x=>x.Id==stock.Medicine);med.Strength="10 mg";med.GenericName=package.Drugs[0].Name;await db.SaveChangesAsync();}
         Assert.Equal(HttpStatusCode.Forbidden,(await Raw(admin,"clinical/mappings",input)).StatusCode);await Post(chief,"clinical/mappings",input);
-        var monograph=await reader.GetFromJsonAsync<JsonElement>("/api/clinical/monograph/"+stock.Medicine);Assert.Equal("Verified current inventory mapping",monograph.GetProperty("mapping").GetString());Assert.Equal(package.Version,monograph.GetProperty("databaseVersion").GetString());Assert.Equal("Published",monograph.GetProperty("approvalStatus").GetString());
+        var monograph=await reader.GetFromJsonAsync<JsonElement>("/api/clinical/monograph/"+stock.Medicine);Assert.Equal("Verified current inventory mapping",monograph.GetProperty("mapping").GetString());Assert.Equal(package.Version,monograph.GetProperty("databaseVersion").GetString());Assert.Equal("Published",monograph.GetProperty("approvalStatus").GetString());Assert.DoesNotContain(monograph.GetProperty("relatedRules").EnumerateArray(),x=>x.GetProperty("key").GetString()=="opposite-allergy");
         using var final=factory.Services.CreateScope();var finalDb=final.ServiceProvider.GetRequiredService<PharmacyDb>();Assert.Single(await finalDb.DrugClinicalMappings.Where(x=>x.MedicineId==stock.Medicine).ToListAsync());Assert.Equal(10,(await finalDb.InventoryBalances.SingleAsync(x=>x.Id==stock.Balance)).Quantity);
     }
     [Fact] public async Task ClinicalPublicationRollbackPreservesHistoryAndInvalidatesOldScreen()
@@ -97,4 +97,3 @@ public partial class WorkflowTests
         var search=await reader.GetFromJsonAsync<JsonElement>("/api/clinical/search?q="+code);Assert.Contains(search.GetProperty("rows").EnumerateArray(),x=>x.GetProperty("id").GetGuid()==stock.Medicine);
     }
 }
-

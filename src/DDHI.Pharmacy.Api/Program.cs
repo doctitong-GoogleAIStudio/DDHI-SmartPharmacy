@@ -42,6 +42,10 @@ builder.Services.AddAuthorization(o=>{
 builder.Services.AddRateLimiter(o=>{o.RejectionStatusCode=429;o.GlobalLimiter=PartitionedRateLimiter.Create<HttpContext,string>(ctx=>RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString()??"local",_=>new FixedWindowRateLimiterOptions{PermitLimit=240,Window=TimeSpan.FromMinutes(1),QueueLimit=0}));o.AddFixedWindowLimiter("login",o=>{o.PermitLimit=15;o.Window=TimeSpan.FromMinutes(1);});});
 builder.Services.ConfigureHttpJsonOptions(o=>{o.SerializerOptions.ReferenceHandler=ReferenceHandler.IgnoreCycles;o.SerializerOptions.Converters.Add(new JsonStringEnumConverter());});
 builder.Services.AddOpenApi();builder.Services.AddScoped<InventoryService>();builder.Services.AddScoped<LifecycleService>();builder.Services.AddSingleton<ICerebroIntegration,MockCerebroIntegration>();
+builder.Services.AddSingleton(_=>new ClinicalResearchService(
+ Path.GetDirectoryName(Environment.GetEnvironmentVariable("DDHI_CONFIG_FILE"))??Path.Combine(AppContext.BaseDirectory,"clinical-research"),
+ new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=Timeout.InfiniteTimeSpan},
+ ()=>ClinicalResearchService.ReadKey(Path.GetDirectoryName(Environment.GetEnvironmentVariable("DDHI_CONFIG_FILE"))??Path.Combine(AppContext.BaseDirectory,"clinical-research"))));
 var app=builder.Build();
 if(args.Contains("--migrate")||args.Contains("--bootstrap")) {
  await using var scope=app.Services.CreateAsyncScope();var db=scope.ServiceProvider.GetRequiredService<PharmacyDb>();
@@ -66,7 +70,7 @@ app.UseRateLimiter();app.UseAuthentication();
 app.Use(async(ctx,next)=>{if(ctx.User.Identity?.IsAuthenticated==true){var manager=ctx.RequestServices.GetRequiredService<UserManager<PharmacyUser>>();var u=await manager.GetUserAsync(ctx.User);if(u==null||await manager.IsLockedOutAsync(u)){ctx.Response.StatusCode=401;return;}var signIn=ctx.RequestServices.GetRequiredService<SignInManager<PharmacyUser>>();if(!await signIn.ValidateSecurityStampAsync(u,ctx.User.FindFirstValue(signIn.Options.ClaimsIdentity.SecurityStampClaimType))){ctx.Response.StatusCode=401;return;}var current=await manager.GetRolesAsync(u);if(!current.Order().SequenceEqual(ctx.User.FindAll(ClaimTypes.Role).Select(c=>c.Value).Order())){ctx.Response.StatusCode=401;return;}}await next();});
 app.Use(AuditEndpoints.ObserveRequests);
 app.UseAuthorization();
-app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.5.0",liveCerebro=false}));
+app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.6.0",liveCerebro=false}));
 app.MapPost("/auth/login",async(LoginInput r,UserManager<PharmacyUser> users,SignInManager<PharmacyUser> signIn,HttpContext ctx,InventoryService service)=>{
  var user=await users.FindByEmailAsync(r.Email);
  var check=user==null?null:await signIn.CheckPasswordSignInAsync(user,r.Password,true);if(check?.Succeeded!=true){await service.Record(new Actor(user?.Id??"Unknown account","",AuditEndpoints.Workstation(ctx),ctx.Connection.RemoteIpAddress?.ToString()??""),"Sign-in failed","","Invalid credentials or account unavailable.","Denied");return Results.Unauthorized();}

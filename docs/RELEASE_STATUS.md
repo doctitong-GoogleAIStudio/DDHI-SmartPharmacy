@@ -1,6 +1,6 @@
-# Release status - Server/installer 0.9.0 / client 0.7.0 / API 0.5.0
+# Release status - Server/installer 0.10.0 / client 0.8.0 / API 0.6.0
 
-Build date: 24 November 2026 (Asia/Manila).
+Build date: 4 December 2026 (Asia/Manila).
 Hospital: Digos Doctors Hospital, Inc.
 Developer: Vicente C. Cavalida Jr. MD.
 Permanent workspace: E:\ChatGPT Codex\DDHI-SmartPharmacy.
@@ -24,7 +24,7 @@ Permanent workspace: E:\ChatGPT Codex\DDHI-SmartPharmacy.
 ## Verified in this development environment
 
 - Latest solution build: zero warnings and zero errors.
-- 277 checks passed: 85 unit, 91 real PostgreSQL integration, 21 restored-database checks, 78 Server Manager checks and 2 client session-switching checks.
+- 302 checks passed: 103 unit, 93 real PostgreSQL integration, 21 restored-database checks, 83 Server Manager checks and 2 client session-switching checks.
 - Tested concurrent final-unit dispensing, negative-stock constraints, role restrictions, wrong medicine, expired/recalled stock, manual-policy blocks, quarantine/returns, transfers, reversal uniqueness, scanner-profile disable, report queries, audit chain and ledger immutability.
 - Published self-contained server tested over HTTPS in Production environment using a pinned, temporary test certificate: migration, bootstrap, staff authentication, catalog, receiving, inventory, audit verification and worker startup succeeded.
 - Encrypted backup authenticated and restored into an isolated database; medicine, ledger and audit counts plus total stock matched before additional restored-database checks.
@@ -94,3 +94,10 @@ Audit/timed-session update (19 November 2026): client 0.6.0 and API 0.4.0 add Au
 ## Governed Drug Reference foundation - 24 November 2026
 
 Client 0.7.0 and API 0.5.0 add the central Drug Reference module, 18 inner sections, versioned source/product/ingredient/monograph/rule data, verified inventory mappings, deterministic screening, structured allergy context, pharmacist interventions and exact dispensing-assessment binding. Server Control/installer 0.9.0 adds encrypted pre-schema backup and new least-privilege grants. No real clinical dataset is bundled. Incomplete coverage remains UNKNOWN and its independent-review policy starts disabled. Source licenses, pharmacist clinical validation and hospital acceptance are pending. Advanced calculators, comprehensive licensed interactions/IV data, structured P&T/antibiogram processing and external AI are not enabled. Read DRUG_REFERENCE_GUIDE.md, DRUG_REFERENCE_CAPABILITY_MATRIX.md and DRUG_REFERENCE_CLINICAL_VALIDATION.md.
+
+
+## Topic-specific reference and automatic research — 4 December 2026
+
+Client 0.8.0 single-clicks a generic/brand to open the current topic and retains that medicine across headers. Interaction, allergy, drug-disease, dosage/renal/hepatic and other pages filter their own content; the full pharmacist decision still retains all safety alerts. Generic/brand directories include existing catalog medicines even without a published clinical package.
+
+API 0.6.0 and Server Control/installer 0.10.0 add optional source-linked OpenAI research with a protected existing API key configured on the dedicated server's Research setup tab. One request gathers 14 public reference topics; shared drafts are cached for seven days with a 20-new-job/hour limit. Official HTTPS citations, date/model, unknowns and failures stay visible. Research sends only generic identity/topics, never patient history, accounts or stock quantities. AI drafts cannot publish clinical records, alter hospital formulary decisions, establish patient allergies or clear dispensing. No key was extracted from AI Clinical Intelligence or packaged. Live API operation awaits operator key entry, model/quota/network access and hospital acceptance. See the updated reference guide.

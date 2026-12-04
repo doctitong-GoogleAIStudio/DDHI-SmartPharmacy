@@ -127,8 +127,19 @@
 <TextBlock Text="PostgreSQL account for SQL Shell"/><TextBox x:Name="DbToolUser" Text="ddhi_runtime"/>
 <WrapPanel><Button x:Name="DbPsqlButton" Content="Open SQL Shell" Click="OpenDatabaseShell"/><Button x:Name="DbAdminButton" Content="Open installed pgAdmin" Click="OpenDatabaseAdmin"/></WrapPanel>
 </StackPanel></ScrollViewer></TabItem>
+<TabItem Header="Research setup"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="22">
+<TextBlock Text="Automatic drug reference research" FontSize="24" FontWeight="SemiBold"/>
+<TextBlock Text="Reuse your existing OpenAI API key from AI Clinical Intelligence. Enter it on this server only. SmartPharmacy does not read or change the other application's encrypted vault. The key is encrypted on this Windows server and is never included in connection files or installers." TextWrapping="Wrap" Margin="0,12"/>
+<TextBlock Text="Only the public generic medicine name and reference topics go to OpenAI. Patient information, medication lists, staff accounts and inventory quantities are excluded. API/web-search charges apply to your OpenAI project. New searches are limited to 20 per hour per server; results are cached for seven days." TextWrapping="Wrap" Margin="0,4,0,12"/>
+<CheckBox x:Name="ResearchEnabled" Content="Enable automatic source-linked AI research when staff select a medicine" Margin="0,8"/>
+<TextBlock Text="Existing OpenAI API key (leave empty to retain saved key)"/><PasswordBox x:Name="ResearchKey" Padding="10" Margin="0,4,0,14" MaxLength="1024"/>
+<TextBlock Text="OpenAI model with Responses API, web search and structured-output support"/><TextBox x:Name="ResearchModel" Text="gpt-5.4" MaxLength="75"/>
+<Button x:Name="ResearchSave" Content="Save protected research setup" Click="SaveResearchSetup" HorizontalAlignment="Left"/>
+<TextBlock x:Name="ResearchStatus" TextWrapping="Wrap" Margin="0,12"/>
+<TextBlock Text="Research results are unreviewed AI drafts with official source links. They cannot publish clinical content, change stock, approve substitutions or clear dispensing. Hospital-specific formulary decisions and patient safety checks still use approved local information and pharmacist review." TextWrapping="Wrap" Background="#FFF2D1" Padding="12" Margin="0,12"/>
+</StackPanel></ScrollViewer></TabItem>
 </TabControl>
 
-<TextBlock Grid.Row="3" Text="Server Control 0.9.0 · Closing this window leaves started server processes running · Clinical data remains in the central database." Foreground="#617D6D" Margin="0,14,0,0" TextWrapping="Wrap"/>
+<TextBlock Grid.Row="3" Text="Server Control 0.10.0 · Closing this window leaves started server processes running · Clinical data remains in the central database." Foreground="#617D6D" Margin="0,14,0,0" TextWrapping="Wrap"/>
 
 </Grid></Window>

@@ -2,7 +2,7 @@
 
 Digos Doctors Hospital, Inc. | Developer: Vicente C. Cavalida Jr. MD
 
-Server Control 0.9.0, client 0.7.0, worker 0.4.0 and API 0.5.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
+Server Control 0.10.0, client 0.8.0, worker 0.4.0 and API 0.6.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
 
 ## Build
 
@@ -54,3 +54,10 @@ Audit/timed-session update (19 November 2026): client 0.6.0 and API 0.4.0 add Au
 ## Governed Drug Reference foundation - 24 November 2026
 
 Client 0.7.0 and API 0.5.0 add the central Drug Reference module, 18 inner sections, versioned source/product/ingredient/monograph/rule data, verified inventory mappings, deterministic screening, structured allergy context, pharmacist interventions and exact dispensing-assessment binding. Server Control/installer 0.9.0 adds encrypted pre-schema backup and new least-privilege grants. No real clinical dataset is bundled. Incomplete coverage remains UNKNOWN and its independent-review policy starts disabled. Source licenses, pharmacist clinical validation and hospital acceptance are pending. Advanced calculators, comprehensive licensed interactions/IV data, structured P&T/antibiogram processing and external AI are not enabled. Read DRUG_REFERENCE_GUIDE.md, DRUG_REFERENCE_CAPABILITY_MATRIX.md and DRUG_REFERENCE_CLINICAL_VALIDATION.md.
+
+
+## Topic-specific reference and automatic research — 4 December 2026
+
+Client 0.8.0 single-clicks a generic/brand to open the current topic and retains that medicine across headers. Interaction, allergy, drug-disease, dosage/renal/hepatic and other pages filter their own content; the full pharmacist decision still retains all safety alerts. Generic/brand directories include existing catalog medicines even without a published clinical package.
+
+API 0.6.0 and Server Control/installer 0.10.0 add optional source-linked OpenAI research with a protected existing API key configured on the dedicated server's Research setup tab. One request gathers 14 public reference topics; shared drafts are cached for seven days with a 20-new-job/hour limit. Official HTTPS citations, date/model, unknowns and failures stay visible. Research sends only generic identity/topics, never patient history, accounts or stock quantities. AI drafts cannot publish clinical records, alter hospital formulary decisions, establish patient allergies or clear dispensing. No key was extracted from AI Clinical Intelligence or packaged. Live API operation awaits operator key entry, model/quota/network access and hospital acceptance. See the updated reference guide.

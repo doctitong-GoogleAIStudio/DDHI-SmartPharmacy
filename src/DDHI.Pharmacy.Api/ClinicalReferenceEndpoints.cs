@@ -14,6 +14,13 @@ static class ClinicalReferenceEndpoints
     {
         var group=api.MapGroup("/clinical").RequireAuthorization("Reference");
         group.MapGet("/status",async(PharmacyDb db)=>await new ClinicalReferenceQueries(db).Status());
+        group.MapGet("/research/status",(ClinicalResearchService research)=>research.Status());
+        group.MapPost("/research",async(ClinicalResearchRequest input,HttpContext c,PharmacyDb db,InventoryService service,ClinicalResearchService research)=>await Change(c,service,new{input.MedicineId},async actor=>{
+            var identity=JsonSerializer.SerializeToElement(await new ClinicalReferenceQueries(db).Monograph(input.MedicineId));
+            var generic=identity.GetProperty("Drug").ValueKind==JsonValueKind.Object?identity.GetProperty("Drug").GetProperty("Name").GetString():identity.GetProperty("Inventory").GetProperty("GenericName").GetString();
+            return research.Start(generic??"");
+        }));
+        group.MapGet("/research/{id:guid}",(Guid id,ClinicalResearchService research)=>research.Get(id));
         group.MapGet("/policy",async(PharmacyDb db)=>await new ClinicalSafetyService(db).Policy());
         group.MapPost("/policy",async(ClinicalSafetyPolicy input,HttpContext c,PharmacyDb db,InventoryService s)=>await Change(c,s,input,a=>new ClinicalSafetyService(db).SetPolicy(input,a))).RequireAuthorization("Clinical");
         group.MapGet("/search",async(string? q,bool? stock,string? directory,PharmacyDb db)=>await new ClinicalReferenceQueries(db).Search(q,stock??false,directory));

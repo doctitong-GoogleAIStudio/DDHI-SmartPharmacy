@@ -26,6 +26,12 @@ public static class ClinicalPresentation
     }
     public static void Heading(Panel panel,string text,double size=22,Brush? color=null)=>panel.Children.Add(new TextBlock{Text=text,FontWeight=FontWeights.SemiBold,FontSize=size,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,12,0,7),Foreground=color??(Brush)new BrushConverter().ConvertFromString("#103D31")!});
     public static void Line(Panel panel,string text,Brush? color=null)=>panel.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,2,0,7),Foreground=color??Brushes.DarkSlateGray});
+    public static void SourceLink(Panel panel,string title,string url)
+    {
+        if(!Uri.TryCreate(url,UriKind.Absolute,out var uri)||uri.Scheme!="https"){Line(panel,title+" — "+url);return;}
+        var link=new Hyperlink(new Run(title+"\n"+url)){NavigateUri=uri};link.RequestNavigate+=(_,e)=>{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e.Uri.AbsoluteUri){UseShellExecute=true});e.Handled=true;};
+        var text=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,10)};text.Inlines.Add(link);panel.Children.Add(text);
+    }
     public static string Text(DependencyObject root){var result=new List<string>();void Visit(DependencyObject node){if(node is TextBlock text)result.Add(text.Text);for(var i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)Visit(VisualTreeHelper.GetChild(node,i));}Visit(root);return string.Join("\n\n",result);}
     public static StackPanel Monograph(JsonElement json,bool expanded,string section="")
     {

@@ -1,19 +1,19 @@
 # DDHI Drug Reference & Interaction Checker
 
-Client 0.7.0 / API 0.5.0 / Server Control and server installer 0.9.0. Foundation evaluation edition, 24 November 2026.
+Client 0.8.0 / API 0.6.0 / Server Control and server installer 0.10.0. Foundation evaluation edition, 4 December 2026.
 
 ## What this release provides
 
 The new Drug Reference sidebar is part of SmartPharmacy, using its hospital logo, accounts, role permissions, central server, inventory IDs, barcode resolver, HTTPS connection and audit trail. All workstations use the same published local content. Internet access is not needed for routine searches/screens; the hospital server must be available. Historical dispensing is never automatically treated as the current medication list.
 
-The user selected a governed workflow without a licensed clinical dataset. No real-drug interaction rules, copied commercial monographs or IV compatibility tables are shipped. The supplied source registry is informational metadata, not clinical knowledge. Unknown coverage stays UNKNOWN. The application is not equivalent in coverage to a licensed comprehensive reference.
+The user selected a governed workflow without a licensed clinical dataset. No approved real-drug interaction rules, copied commercial monographs or IV compatibility tables are shipped. Optional source-linked AI research drafts are separate from published clinical data. The supplied source registry is informational metadata, not clinical knowledge. Unknown coverage stays UNKNOWN. The application is not equivalent in coverage to a licensed comprehensive reference.
 
 ## Install and migrate
 
 1. Retain a verified independent encrypted database/configuration backup and the original server setup Windows account. Close pharmacy clients for the maintenance window.
 2. Install the matching server package over the existing installation. Do not initialize a new instance over existing data.
 3. Open Server Control as Administrator under the original setup account and choose Server status > Apply database updates. This now stops the owned server, creates an authenticated encrypted local pre-schema backup under its protected migration-backups folder, applies additive migrations and restarts. A backup failure stops the migration.
-4. Update all clients to 0.7.0. Older clients cannot silently bypass the new dispensing review gate.
+4. Update all clients to 0.8.0. Older clients cannot silently bypass the new dispensing review gate.
 5. Check health, existing accounts/catalog/stock and Audit Trail. Existing clinical/stock/audit history is retained. The idempotency-result field is widened to text without rewriting results.
 6. Initially clinical coverage is empty and manual handling of incomplete coverage is disabled. A Chief Pharmacist may enable Drug Reference > Database Administration > Hospital safety policy ONLY after obtaining the hospital's written medication-safety policy. Otherwise hold/escalate incomplete assessments. The development build never enables this policy on the hospital server.
 
@@ -25,7 +25,7 @@ Open Drug Reference. The inner navigation includes Drug Search, Generic Drug Dir
 
 Type generic/brand/ingredient/synonym/class/manufacturer/registration text or a registered barcode. Search updates after a short pause. Spelling suggestions require explicit exact-product verification; they never create an ingredient mapping. Results are bounded to 200 displayed rows; narrow the query when the limited-results flag is shown. Inventory scans use existing approved package mappings and GTIN checks. Unknown/ambiguous codes do not become products. The stock filter excludes expired/recalled unavailable stock; final quantity/reservation checks still apply.
 
-Double-click an item or choose Open monograph. Concise / expanded switches the amount of approved content shown. Missing monographs/sections and overdue reviews are explicit. Catalog descriptions and unit costs are not clinical advice or selling prices. Current stock is read from the central inventory, with reservations and batch/location/status shown. Reference-only ingredients/drugs/products do not create inventory records. Generic grouping never authorizes clinical substitution by itself.
+Single-click a generic or brand: its selected topic opens automatically. The medicine stays selected when you move between reference headers. Drug Interaction Checker shows interaction content; Drug Allergy Checker shows allergy/hypersensitivity and cross-reactivity content only. Dosage, renal, hepatic and the other medicine topics each filter their own published sections and research draft. Use Open selected topic to reopen it. Concise / expanded switches the amount of approved content shown. Missing monographs/sections and overdue reviews are explicit. Catalog descriptions and unit costs are not clinical advice or selling prices. Current stock is read from the central inventory, with reservations and batch/location/status shown. Reference-only ingredients/drugs/products do not create inventory records. Generic grouping never authorizes clinical substitution by itself.
 
 The existing Scan Medicine screen and Medicine Master also have an Open drug reference / Clinical reference action. Scanners remain optional. Favorite/unfavorite stores your own reference choices. Recent searches are held only in that client session and cleared at sign-out. Source links and FDA verification dates are shown as supplied in published content. Philippine registration and hospital formulary approval remain separate; neither is inferred from an international medicine name.
 
@@ -69,7 +69,7 @@ IV compatibility is a separate mode. Rules require exact concentration values wi
 
 Dosage/renal/hepatic/pregnancy/lactation/antibiotic/formulary sections display approved sourced monograph sections. Missing content stays unavailable. This foundation does not implement validated dose calculators, CrCl/eGFR/Child-Pugh calculators, cumulative-exposure arithmetic, automatic dose maxima, infusion calculations, susceptibility generation, automated antibiogram processing, a normalized P&T committee/restriction enforcement system or clinical photos. Do not infer guidance from an empty section. Source-specific renal methods and narrative pregnancy/lactation information must be provided and reviewed.
 
-AI Drug Assistant is currently approved-source lookup with external AI disabled. No generated clinical answer, subscription or external patient-data transmission is enabled. Scheduled source harvesting and automated clinical publication are not enabled. Licensed interaction/IV adapters, validated calculators, hospital document ingestion and clinical validation are later controlled phases, not hidden completed features.
+AI Drug Assistant provides optional source-linked draft research when enabled on the server. It is separate from approved clinical content and cannot make patient-specific decisions or clear dispensing.
 
 ## Reports, audit and privacy
 
@@ -80,3 +80,19 @@ Print / PDF uses the Windows print system. Export report writes the visible clin
 ## Validation and acceptance
 
 Automated synthetic engineering tests cover import/permissions/approval separation, ingredient combinations, declared severities, missing/conditional/stale coverage, dosage-unit ambiguity, allergies/intolerances, immutable records, publication rollback, exact dispensing binding, idempotency and concurrent server clients. They do not validate real clinical claims. See the clinical validation checklist and capability matrix. Hospital pharmacist validation, source permissions, real four-workstation/LAN testing, physical scanners, clean-server installation and DPO/production acceptance remain pending.
+
+## Enable automatic research using your existing key
+
+1. Install server 0.10.0 and client 0.8.0. On the dedicated server open Server Control as Administrator using the original setup Windows account.
+2. Open Research setup. Enter the existing OpenAI API key directly in the password field. Do not put it in chat, connection files, source files or screenshots. Leave the field empty on later saves to retain the saved key.
+3. Keep or select an OpenAI GPT model supporting Responses, web search and structured output (default gpt-5.4). Enable automatic source-linked AI research and save. API/web-search charges apply to your OpenAI project; the application does not use your ChatGPT subscription as an API credential.
+4. On a workstation open Drug Reference, search for the generic and single-click it. Research gathers all 14 public reference topics in one request and caches them on the central server for seven days. Changing headers displays only the relevant topic and does not repeat the paid request. If the server was enabled after the client opened, refresh or choose Research selected medicine.
+5. Research may take a few minutes. Official HTTPS source links, model and research date appear with each topic. Unknown identity, missing evidence, unverified citations, provider errors and unavailable internet stay explicit; no unsupported information is manufactured. Up to 20 new research jobs per server per hour are allowed. Existing cached drafts and published local information remain accessible within their stated limits.
+
+The key is encrypted with Windows machine protection in the prepared instance's protected research-key.dpapi file. Settings are in research.json and draft cache files in research-cache. Only the server uses the key; Windows service access is scoped to the pharmacy API. SmartPharmacy never reads or changes AI Clinical Intelligence's vault. Disable automatic research in Research setup to stop new external requests. Back up these sensitive settings separately with the server's protected configuration procedure; research cache is not a clinical publication or a database backup.
+
+Only the public generic name and requested reference topics are sent as research input. Patient data, reconciliation/allergy histories, staff accounts and stock quantities are excluded. AI drafts are visibly unreviewed, never written into clinical publications or used by the dispensing engine. Export research draft saves source-linked JSON for a pharmacist's reference; it is not an import-ready approved package. A pharmacist must independently validate source evidence and normalize authorized content through the existing import/review/Chief approval/publication workflow.
+
+Hospital formulary decisions, institution safety policy, content administration, audit history and clinical approval remain local hospital functions. Internet research cannot invent hospital approvals or patient allergy facts. Renal/dose/IV research is general source-based reference, not a validated calculator, individualized regimen or compatibility clearance.
+
+Implementation references: https://developers.openai.com/api/docs/guides/tools-web-search and https://developers.openai.com/api/docs/guides/structured-outputs . Consult official source documents directly; research summaries can be incomplete or wrong. Live API verification requires a key entered by the operator and was not performed during the software fixture checks.

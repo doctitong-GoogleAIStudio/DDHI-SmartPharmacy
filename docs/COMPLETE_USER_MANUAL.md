@@ -2,11 +2,11 @@
 
 Digos Doctors Hospital, Inc.
 
-Client 0.7.0 | Server Control 0.9.0 | API 0.5.0
+Client 0.8.0 | Server Control 0.10.0 | API 0.6.0
 
 Developer: Vicente C. Cavalida Jr. MD
 
-24 November 2026 | Hospital evaluation edition
+4 December 2026 | Hospital evaluation edition
 
 This manual explains the released client screens, the server connection workflow, generic groups and brands, authorized brand substitution, and mixed-source discharge returns. It describes software operation, not prescribing instructions or permission to substitute a medicine. Follow hospital policy, the authorized order and the responsible pharmacist's review. Live Cerebro posting and automatic patient billing/refunds remain disabled. Separate hospital-computer, physical scanner and clean-server acceptance remain pending.
 
@@ -406,7 +406,7 @@ The inner navigation includes Drug Search, Generic Drug Directory, Brand Directo
 
 ### Search and read
 
-Search generic/brand/ingredient/synonym/class/manufacturer/registration/indication text or an approved barcode. Spelling suggestions never auto-select or map ingredients. Choose the stock filter if needed; final stock/reservation checks still apply. Results are bounded; narrow a broad search. Double-click or Open monograph, then use Concise / expanded or Reading window. Current stock, missing sections, review dates, source metadata and version are shown. Inventory cost is not selling price. International terminology does not establish Philippine registration or hospital formulary approval. Favorites belong to the signed-in account; recent searches clear at sign-out.
+Search generic/brand/ingredient/synonym/class/manufacturer/registration/indication text or an approved barcode. Spelling suggestions never auto-select or map ingredients. Choose the stock filter if needed; final stock/reservation checks still apply. Results are bounded; narrow a broad search. Single-click a result or choose Open selected topic, then use Concise / expanded or Reading window. Current stock, missing sections, review dates, source metadata and version are shown. Inventory cost is not selling price. International terminology does not establish Philippine registration or hospital formulary approval. Favorites belong to the signed-in account; recent searches clear at sign-out.
 
 Scan Medicine > Open drug reference and Medicine Master > Clinical reference open the same module. Scanners remain optional. Reference-only products do not create inventory stock.
 
@@ -432,11 +432,19 @@ A pharmacist records Hold, Escalate or Proceed with documented review. Managemen
 
 Verify and dispense opens the new context/review steps for the actual issue brand. Cancel/Hold/Escalate commits no stock movement. Existing clinical/stock/barcode/expiry/recall/reservation/substitution checks remain. The assessment expires after 15 minutes and is bound to pharmacist, workstation, encounter, exact order/batch/quantity, content version, policy and mappings. Changes require re-screening. Each committed issue uses one assessment; idempotent retries preserve the original result. Old clients missing the assessment are refused.
 
-Special-population, dosage, pregnancy/lactation, antibiotic and formulary pages display sourced approved sections only. Validated dose/renal/hepatic/infusion calculators, cumulative exposure, structured P&T restriction enforcement, antibiogram processing, clinical photos and external AI are not enabled in this foundation. IV rules require exact concentrations/units, diluent, temperature, container and contact conditions; no dataset is supplied. AI Drug Assistant is approved-source lookup with external AI disabled, not generated clinical advice.
+Special-population, dosage, pregnancy/lactation and antibiotic pages display published clinical sections and, when configured, separate unreviewed research drafts. Hospital formulary decisions remain local approved content. Validated dose/renal/hepatic/infusion calculators, cumulative exposure, structured P&T restriction enforcement, antibiogram processing, clinical photos are not enabled in this foundation. IV rules require exact concentrations/units, diluent, temperature, container and contact conditions; no dataset is supplied. AI Drug Assistant can show optional source-linked AI research drafts after server setup. Drafts are unreviewed and never clear dispensing.
 
-Server Control 0.9.0 creates an authenticated encrypted local backup before Apply database updates. Keep its protected key folder/original setup account and an independent disaster-recovery backup. Clinical publications, screenings and interventions retain audit history. No live Cerebro clinical integration or direct Cerebro writes are added.
+Server Control 0.10.0 creates an authenticated encrypted local backup before Apply database updates. Keep its protected key folder/original setup account and an independent disaster-recovery backup. Clinical publications, screenings and interventions retain audit history. No live Cerebro clinical integration or direct Cerebro writes are added.
 
 Read DDHI-Drug-Reference-Guide.pdf for detailed workflows and the capability/clinical-validation checklist. Hospital pharmacist validation, source permissions, four real workstations and hospital/privacy acceptance remain pending.
+
+### Automatic topic-specific research
+
+Single-click a medicine in Drug Reference. The selected medicine stays selected as you change the inner headers. Interaction, allergy, drug-disease, dosage, renal, hepatic, pregnancy/lactation, antibiotic and IV pages display their own topics, with official sources and explicit missing-data states. The full pharmacist safety decision window still shows every alert; filtering a reference view never suppresses a clinical decision requirement.
+
+To enable source-linked research, open the dedicated server's Server Control as Administrator under the original setup account. Open Research setup, enter the existing OpenAI API key directly in the password field, enable automatic research and save. The key stays encrypted on that server and never goes to clients. API charges and internet access are required for new research. Only public medicine identity and topics are sent; patient/staff/stock data are excluded. Results are cached for seven days with a limit of 20 new research jobs per hour. Read DDHI-Drug-Reference-Guide.pdf for setup and limits.
+
+AI research is clearly labelled an unreviewed draft. It cannot publish clinical content, change hospital formulary decisions, establish patient allergies or clear dispensing. Export research draft is a reference JSON file for independent pharmacist review, not an approved clinical package. The existing source validation, import, independent review and Chief approval workflow remains required for published clinical content.
 
 ## 25. Server Control companion guide
 

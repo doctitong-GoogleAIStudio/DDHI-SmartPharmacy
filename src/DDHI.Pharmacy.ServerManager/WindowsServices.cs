@@ -42,6 +42,8 @@ public sealed partial class ServerController {
    key.SetValue("Environment",new[]{"DDHI_CONFIG_FILE="+Config,"DDHI_SECRETS_FILE="+secretPath,"ASPNETCORE_ENVIRONMENT=Production","DOTNET_ENVIRONMENT=Production"},RegistryValueKind.MultiString);
   }
   GrantFile(profile.CertificatePath,ApiService);GrantDirectory(Path.Combine(profile.DataRoot,"keys"),ApiService,FileSystemRights.Modify,true);
+  foreach(var researchFile in new[]{"research.json","research-key.dpapi"}){var path=Path.Combine(profile.DataRoot,researchFile);if(File.Exists(path))GrantFile(path,ApiService);}
+  var researchCache=Path.Combine(profile.DataRoot,"research-cache");if(Directory.Exists(researchCache))GrantDirectory(researchCache,ApiService,FileSystemRights.Modify,true);
   profile.ServicesConfigured=true;profile.Save();await Run(ScExe,["start",PgService],allowFailure:true);await WaitForService(PgService,ServiceControllerStatus.Running);await WaitForDatabase();log("PostgreSQL, API and worker Windows services are configured. Create the first administrator, then click Start server.");
  }
  async Task WaitForDatabase(){for(var i=0;i<60;i++){if(await PgReady())return;await Task.Delay(500);}throw new InvalidOperationException("PostgreSQL service did not become ready. Review its log and service account permissions.");}

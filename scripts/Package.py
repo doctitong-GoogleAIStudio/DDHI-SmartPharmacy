@@ -63,6 +63,7 @@ def main():
     }
     evidence = {}
     for filename, required in {
+        'TopicReferenceRelease.json': ['singleClickOpened','selectionRetained','interactionOnly','allergyOnly','renalOnly','syntheticResearch','noLiveProviderCall','topicLayoutsReviewed','serverSetupReviewed','researchTestsPassed'],
         'ClinicalReferenceRuntime.json': ['publishedRuntimeRole','noClinicalSeed','localSearch','explicitUnknownCoverage','unmappedMonograph','immutableScreenSaved'],
         'ClinicalMigrationBackup.json': ['encryptedBeforeMigration','protectedKey','checksumPresent','isolatedServer'],
         'ClinicalReferenceRelease.json': ['importReviewTestsPassed','screeningAndDispensingTestsPassed','clinicalLayoutsReviewed','guidePagesReviewed','noClinicalDatasetShipped'],
@@ -114,8 +115,11 @@ def main():
     if desktop.get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
         raise RuntimeError('Desktop launch evidence does not match the packaged EXE.')
     server_preview = evidence['ServerDesktopPreview.json']
-    if server_preview.get('Version') != '0.9.0' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
-        raise RuntimeError('Server desktop launch evidence does not match version 0.9.0 and the current EXE.')
+    if server_preview.get('Version') != '0.10.0' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
+        raise RuntimeError('Server desktop launch evidence does not match version 0.10.0 and the current EXE.')
+    topic = evidence['TopicReferenceRelease.json']
+    for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('managerSha256',executables[6])]:
+        if topic.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Topic reference evidence does not match '+name)
     clinical = evidence['ClinicalReferenceRelease.json']
     for key, name in [('clientSha256',executables[0]), ('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'), ('serverControlSha256',executables[6]), ('guideSha256','Documentation/DDHI-Drug-Reference-Guide.pdf')]:
         if clinical.get(key,'').lower()!=sha(RELEASE/name):
@@ -158,7 +162,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.9.0-governed-drug-reference', 'components': {'client': '0.7.0', 'clientInstaller': '0.7.0', 'api': '0.5.0', 'worker': '0.4.0', 'serverControl': '0.9.0', 'serverInstaller': '0.9.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.10.0-topic-reference-research', 'components': {'client': '0.8.0', 'clientInstaller': '0.8.0', 'api': '0.6.0', 'worker': '0.4.0', 'serverControl': '0.10.0', 'serverInstaller': '0.10.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,
@@ -166,12 +170,13 @@ def main():
                        'sha256': sha(RELEASE / name)} for name in executables],
         'sourceSha256': sha(source_archive),
         'productionAccepted': False, 'liveCerebroEnabled': False,
-        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False,
+        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False,
         'cleanMachineInstallerAcceptance': False, 'physicalScannerAcceptance': False,
     }
     (RELEASE / 'Checksums/ReleaseVerification.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     files = sorted(p for p in RELEASE.rglob('*') if p.is_file()
-                   and p != ARCHIVE and not p.name.endswith('.partial') and p.parent.name != 'Checksums')
+                   and p != ARCHIVE and not p.name.endswith('.partial') and p.parent.name != 'Checksums'
+                   and (p.parent != RELEASE/'Installers' or p.relative_to(RELEASE).as_posix() in executables))
     files.append(RELEASE / 'Checksums/ReleaseVerification.json')
     sums = ''.join(f'{sha(path)}  {path.relative_to(RELEASE).as_posix()}\n' for path in sorted(files))
     (RELEASE / 'Checksums/SHA256SUMS.txt').write_text(sums, encoding='utf-8')
