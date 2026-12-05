@@ -1,6 +1,6 @@
 # DDHI Drug Reference & Interaction Checker
 
-Client 0.8.1 / API 0.6.1 / Server Control and server installer 0.10.1. Foundation evaluation edition, 4 December 2026.
+Client 0.9.0 / API 0.7.0 / Server Control and server installer 0.11.0. Foundation evaluation edition, 4 December 2026.
 
 ## What this release provides
 
@@ -13,7 +13,7 @@ The user selected a governed workflow without a licensed clinical dataset. No ap
 1. Retain a verified independent encrypted database/configuration backup and the original server setup Windows account. Close pharmacy clients for the maintenance window.
 2. Install the matching server package over the existing installation. Do not initialize a new instance over existing data.
 3. Open Server Control as Administrator under the original setup account and choose Server status > Apply database updates. This now stops the owned server, creates an authenticated encrypted local pre-schema backup under its protected migration-backups folder, applies additive migrations and restarts. A backup failure stops the migration.
-4. Update all clients to 0.8.1. Older clients cannot silently bypass the new dispensing review gate.
+4. Update all clients to 0.9.0. Older clients cannot silently bypass the new dispensing review gate.
 5. Check health, existing accounts/catalog/stock and Audit Trail. Existing clinical/stock/audit history is retained. The idempotency-result field is widened to text without rewriting results.
 6. Initially clinical coverage is empty and manual handling of incomplete coverage is disabled. A Chief Pharmacist may enable Drug Reference > Database Administration > Hospital safety policy ONLY after obtaining the hospital's written medication-safety policy. Otherwise hold/escalate incomplete assessments. The development build never enables this policy on the hospital server.
 
@@ -83,7 +83,7 @@ Automated synthetic engineering tests cover import/permissions/approval separati
 
 ## Enable automatic research using your existing key
 
-1. Install server 0.10.1 and client 0.8.1. On the dedicated server open Server Control as Administrator using the original setup Windows account.
+1. Install server 0.11.0 and client 0.9.0. On the dedicated server open Server Control as Administrator using the original setup Windows account.
 2. Open Research setup. Enter the existing OpenAI API key directly in the password field. Do not put it in chat, connection files, source files or screenshots. Leave the field empty on later saves to retain the saved key.
 3. Keep or select an OpenAI GPT model supporting Responses, web search and structured output (default gpt-5.4). Enable automatic source-linked AI research and save. API/web-search charges apply to your OpenAI project; the application does not use your ChatGPT subscription as an API credential.
 4. On a workstation open Drug Reference, search for the generic and single-click it. Research gathers all 14 public reference topics in one request and caches them on the central server for seven days. Changing headers displays only the relevant topic and does not repeat the paid request. If the server was enabled after the client opened, refresh or choose Research selected medicine.
@@ -91,7 +91,7 @@ Automated synthetic engineering tests cover import/permissions/approval separati
 
 The key is encrypted with Windows machine protection in the prepared instance's protected research-key.dpapi file. Settings are in research.json and draft cache files in research-cache. Only the server uses the key; Windows service access is scoped to the pharmacy API. SmartPharmacy never reads or changes AI Clinical Intelligence's vault. Disable automatic research in Research setup to stop new external requests. Back up these sensitive settings separately with the server's protected configuration procedure; research cache is not a clinical publication or a database backup.
 
-Only the public generic name and requested reference topics are sent as research input. Patient data, reconciliation/allergy histories, staff accounts and stock quantities are excluded. AI drafts are visibly unreviewed, never written into clinical publications or used by the dispensing engine. Export research draft saves source-linked JSON for a pharmacist's reference; it is not an import-ready approved package. A pharmacist must independently validate source evidence and normalize authorized content through the existing import/review/Chief approval/publication workflow.
+For topic research, only the public generic name and requested reference topics are sent as research input. Custom combination research sends the selected public medicine/ingredient names as described below. Patient data, reconciliation/allergy histories, staff accounts and stock quantities are excluded. AI drafts are visibly unreviewed, never written into clinical publications or used by the dispensing engine. Export research draft saves source-linked JSON for a pharmacist's reference; it is not an import-ready approved package. A pharmacist must independently validate source evidence and normalize authorized content through the existing import/review/Chief approval/publication workflow.
 
 Hospital formulary decisions, institution safety policy, content administration, audit history and clinical approval remain local hospital functions. Internet research cannot invent hospital approvals or patient allergy facts. Renal/dose/IV research is general source-based reference, not a validated calculator, individualized regimen or compatibility clearance.
 
@@ -99,8 +99,37 @@ Implementation references: https://developers.openai.com/api/docs/guides/tools-w
 
 ## Research visibility and citation patch
 
-Client 0.8.1 and server 0.10.1 fix the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
+Client 0.9.0 and server 0.11.0 fix the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
 
 When no hospital-reviewed monograph exists, the available AI draft is shown first. No approved monograph describes the separate hospital-reviewed database; it does not mean the API research is empty. AI drafts remain unreviewed and cannot clear dispensing. Clicking the same medicine or Refresh after enabling research rechecks the server configuration and retries when needed. Working requests are shared instead of duplicated. Provider/key/model/quota/request-format errors are visible in the research banner.
 
 Citations that differ only by a document page fragment (for example a PDF URL and the same URL ending in #page=1) identify the same source document. Query parameters and document paths remain distinct. Unsupported citations on Unknown topics are removed without rejecting valid topics. Unattributed Supported content is still downgraded to Unknown. The patch was checked against an actual public-generic provider response; this validates the integration, not clinical accuracy or hospital approval.
+
+## Custom Medicine Check and external medicines
+
+Open Drug Reference > Drug Interaction Checker > Custom Medicine Check. Nurse-station users open this checker directly after sign-in.
+
+1. Enter a public generic or brand name. Search hospital checks the catalog/reference; Search external (NLM) looks up medicines outside hospital inventory. Neither requires stock to be present. Refine the strength/formulation when several matches appear.
+2. Select an exact result and choose Review identity / add. Check the ingredients, product name, formulation and source against the prescription/package. Combination products expand to all established ingredients. Confirm the review and optionally enter total daily dose, explicit unit, route and frequency.
+3. For any name missing from both searches, choose Use unlisted name. This accepts medicines outside both catalogs without creating a hospital medicine record. Its ingredients remain unresolved for approved local rules. Source-linked AI research must establish identity from official references; it cannot guess a brand composition or turn this entry into approved content.
+4. Add 2–30 distinct medicines. Different brands of the same ingredient are allowed and flagged for duplicate exposure. At most 60 established ingredients are expanded. Expand Add / replace medicines and edit context to use Edit dose / route, Replace selected, Remove and Clear. The editor collapses after a check to leave room for the findings; Reading window opens a larger view. These actions change the list. Any list/context change invalidates previous results.
+5. Optional clinical context accepts age, eGFR, pregnancy and liver status without names or patient identifiers. These fields and dose/route/frequency values remain on the hospital server; absent context stays unknown.
+6. Click Check interactions. Hospital-reviewed DrugDrug rules and ingredient-duplication flags appear with sources, original classification and review dates. With server research enabled, Include AI source-linked research is selected initially and the actual combination is researched automatically. Uncheck it to use only the available local rules. Research this combination explicitly retries or retrieves the current sign-in's result; API/web-search charges apply.
+7. AI findings appear separately as unreviewed drafts with their consulted official references, model and date. Public medicine/ingredient names for the chosen combination are sent to OpenAI; local patient context, doses, staff details and stock are excluded. Unreturned pairs, unknown brands, unestablished ingredients and inadequate source coverage remain UNKNOWN. No interaction identified within checked sources never means safe.
+8. Review the mechanism, consequences, conditions, source-supported management and monitoring with the responsible prescriber/pharmacist. The checker does not change a prescription, authorize substitution, publish clinical content or clear dispensing.
+9. Print / PDF is available under account/workstation policy. The report includes the entered list/context, staff, computer, check time, findings and draft labels. Treat it as clinical information. Print completion is client-reported; physical delivery is not verified.
+
+Results are private to this sign-in, expire after 30 minutes and are periodically removed from server memory. Medication-list bodies are not stored in audit/idempotency records; counts, check/job identifiers, request hashes, database versions and outcomes are audited. NLM identity/search metadata may be cached in memory for 12–24 hours; it is terminology data, not an approved interaction dataset. International brand coverage is limited.
+
+## Restricted nurse-station setup
+
+Use a separate standard pharmacy administration computer. In User Administration create an individual Clinical Interaction User account for each doctor, nurse or pharmacist. Enter the staff name and professional designation. A designation does not grant pharmacist dispensing powers. Existing staff may be assigned additional roles by an authorized administrator.
+
+In Workstation Management select the registered nurse computer, choose Set nurse-station access, enter its reserved private IPv4 address as observed by the server, select restriction and separately approve printing if hospital policy permits it. Save with a reason. The nurse-station cap overrides broader account roles and permits only Custom Medicine Check and session/help functions. Other main headers and clinical administration are unavailable; direct API requests are blocked too. Changing a client-supplied computer name/header or re-registering it at that address does not remove the server cap.
+
+IT must maintain a DHCP reservation/static address and a direct IPv4 LAN connection. This is an address-bound access policy, not hardware attestation. Shared/NAT addresses restrict every connection behind that address and cannot identify one physical computer. A change of network address requires IT review and an updated restriction; network controls must prevent users bypassing the reserved connection. Do not configure the administration computer as a nurse station. Access restrictions take effect on server requests immediately; clients refresh their menu on heartbeat or a restriction response. Re-sign-in is required to lift a restriction embedded in an existing bearer ticket.
+
+The Clinical Interaction User role alone is restricted on every computer. On a standard pharmacy workstation, broader assigned roles retain their authorized access. Clinical publication/dispensing and the custom reference-only check remain separate workflows.
+
+
+Identity source documentation: https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getDrugs.html and https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getRelatedByType.html . RxNorm supplies identity only; no external interaction dataset or PH registration is inferred.

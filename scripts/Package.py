@@ -63,6 +63,8 @@ def main():
     }
     evidence = {}
     for filename, required in {
+        'CustomInteractionRuntime.json': ['publishedRuntimeRole','newRoleSeeded','designationLoaded','restrictedRoleDenied','externalCatalogNotRequired','settingsChangeAndRestoreWithoutDelete','referenceOnly'],
+        'CustomInteractionRelease.json': ['restrictedApiAndRolesPassed','outsideCatalogPassed','ingredientExpansionPassed','privateReferenceOnlyPassed','sourceValidationPassed','layoutsReviewed','externalTransportVerified'],
         'ResearchDisplayFix.json': ['pdfFragmentCitationRegressionPassed','unknownCitationRegressionPassed','actionableErrorsPassed','visibleBannerReviewed','expandedViewportReviewed','realResponseReplayPassed','keyAndModelAccessVerified','noClinicalApprovalByAI'],
         'TopicReferenceRelease.json': ['singleClickOpened','selectionRetained','interactionOnly','allergyOnly','renalOnly','syntheticResearch','noLiveProviderCall','topicLayoutsReviewed','serverSetupReviewed','researchTestsPassed'],
         'ClinicalReferenceRuntime.json': ['publishedRuntimeRole','noClinicalSeed','localSearch','explicitUnknownCoverage','unmappedMonograph','immutableScreenSaved'],
@@ -116,8 +118,12 @@ def main():
     if desktop.get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
         raise RuntimeError('Desktop launch evidence does not match the packaged EXE.')
     server_preview = evidence['ServerDesktopPreview.json']
-    if server_preview.get('Version') != '0.10.1' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
-        raise RuntimeError('Server desktop launch evidence does not match version 0.10.1 and the current EXE.')
+    if server_preview.get('Version') != '0.11.0' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
+        raise RuntimeError('Server desktop launch evidence does not match version 0.11.0 and the current EXE.')
+    custom = evidence['CustomInteractionRelease.json']
+    for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('serverControlSha256',executables[6]),('infrastructureSha256','Server/Api/DDHI.Pharmacy.Infrastructure.dll')]:
+        if custom.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Custom checker evidence does not match '+name)
+    if evidence['CustomInteractionRuntime.json'].get('apiAssemblySha256','').lower()!=sha(RELEASE/'Server/Api/DDHI.Pharmacy.Api.dll'): raise RuntimeError('Custom runtime evidence does not match current API')
     research = evidence['ResearchDisplayFix.json']
     for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('managerSha256',executables[6])]:
         if research.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Research fix evidence does not match '+name)
@@ -166,7 +172,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.10.1-research-display-citations', 'components': {'client': '0.8.1', 'clientInstaller': '0.8.1', 'api': '0.6.1', 'worker': '0.4.0', 'serverControl': '0.10.1', 'serverInstaller': '0.10.1', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.11.0-custom-interactions-nurse-station', 'components': {'client': '0.9.0', 'clientInstaller': '0.9.0', 'api': '0.7.0', 'worker': '0.4.0', 'serverControl': '0.11.0', 'serverInstaller': '0.11.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,

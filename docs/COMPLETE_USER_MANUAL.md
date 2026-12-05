@@ -2,7 +2,7 @@
 
 Digos Doctors Hospital, Inc.
 
-Client 0.8.1 | Server Control 0.10.1 | API 0.6.1
+Client 0.9.0 | Server Control 0.11.0 | API 0.7.0
 
 Developer: Vicente C. Cavalida Jr. MD
 
@@ -40,13 +40,15 @@ If a request times out after confirmation, its outcome can be uncertain. Refresh
 
 The sidebar depends on the roles assigned to the signed-in email. Multiple roles combine their permitted pages. A visible page may be read-only for that account. The server enforces access even if a button or client screen is modified locally.
 
-- All recognized staff roles can view Dashboard, Scan Medicine, Medicine Master, Inventory Management, Medicine Recalls, Scanner Settings and About Application.
+- Standard pharmacy roles can view Dashboard, Scan Medicine, Medicine Master, Inventory Management, Medicine Recalls, Scanner Settings and About Application.
 - Chief Pharmacist and Pharmacy Administrator maintain the medicine catalog and barcode mappings. Read-only staff may browse generic groups and their brands but cannot add or change catalog records.
 - Chief Pharmacist, Pharmacy Administrator, Pharmacist and Inventory Clerk can receive stock and transfer it.
 - Chief Pharmacist and Pharmacist perform dispensing and patient return/intake workflows. A technical System Administrator role alone does not authorize those actions.
 - Chief Pharmacist, Pharmacy Administrator, Pharmacist and Auditor can view reports, audit records, expiration monitoring and Cerebro synchronization records. System Administrators can also view Audit Trail.
 - System Administrator can access Workstation Management and User Administration. Staff creation does not automatically give the creator dispensing authority.
 - System Settings is visible to catalog roles, but the manual dispensing policy action requires Chief Pharmacist authority.
+
+Clinical Interaction User accounts open only Drug Reference > Drug Interaction Checker > Custom Medicine Check. A reserved nurse-station connection applies the same cap even to broader roles. Doctor, Nurse or Pharmacist is recorded as the professional designation; this label does not grant dispensing or administration permission.
 
 ### Numbers and confirmations
 
@@ -120,7 +122,7 @@ A hospital dispensing line shows 10 tablets and 2 have already been returned, le
 
 ## 5. Dashboard
 
-**Access:** All recognized staff roles. **Purpose:** Review a current summary of central pharmacy activity before starting work.
+**Access:** Standard pharmacy roles. **Purpose:** Review a current summary of central pharmacy activity before starting work.
 
 The cards show medicine product count, stock-unit total, near-expiry batches, expired batches, open recalls and registered workstations. Medicine count means individual products, including separate brands; it is not a count of generic groups. Stock-unit total is a broad total and does not mean every unit is available for dispensing.
 
@@ -132,7 +134,7 @@ The integration message states that live Cerebro posting is disabled. A normal d
 
 ## 6. Scan Medicine
 
-**Access:** All recognized staff roles. **Purpose:** Identify an approved registered product/package and inspect its recorded stock.
+**Access:** Standard pharmacy roles. **Purpose:** Identify an approved registered product/package and inspect its recorded stock.
 
 1. Click the barcode box, scan a package using a keyboard-style scanner, or type the code. Press Enter or choose Look up barcode. Scan / enter barcode returns focus to that box.
 2. Alternatively, choose Decode barcode image and select a clear image, or Read COM barcode with the configured port and baud rate. COM diagnostic lists detected serial ports; it does not verify that a valid scanner is attached.
@@ -336,6 +338,8 @@ Review names for confusing duplicates or unsuitable shared labels. A workstation
 
 Registering a workstation does not open firewall ports or install hardware drivers. Resolve network and scanner configuration through their respective workflows.
 
+Set nurse-station access is an additional administrator action. Select the registered computer, approve its reserved private IPv4 address, choose checker-only restriction and separately permit printing if authorized. Configure this from another administration computer. See chapter 24 for the full setup and network assumptions.
+
 ## 20. User Administration
 
 **Access:** System Administrator. **Purpose:** Manage individual application accounts, not PostgreSQL/Windows accounts.
@@ -349,6 +353,8 @@ Lock / unlock account records an authorized reason and suspends or restores acce
 You cannot change your own roles or delete/lock your signed-in account. The last active System Administrator cannot be removed, locked or demoted. Another authorized administrator must handle protected self-role changes.
 
 The current editor does not provide password reset/change or a forced first-login password change. Use the hospital's authorized support process. Repeated failed sign-ins can trigger lockout; do not ask staff to send passwords through chat or email. Application staff passwords are separate from IT PostgreSQL credentials.
+
+Individual checker accounts use the Clinical Interaction User role. Staff name and professional designation are optional profile fields shown with the account role. On a restricted nurse-station connection, the checker cap overrides broader account roles.
 
 ## 21. Audit Trail
 
@@ -386,7 +392,7 @@ The build rejects unsupported settings. Do not use this page as an undocumented 
 
 ## 23. About Application
 
-**Access:** All recognized staff roles.
+**Access:** Standard pharmacy roles.
 
 The page identifies DDHI Smart Pharmacy Barcode Manager, Digos Doctors Hospital, Inc., the developer, client version/build date and evaluation license information. Use these details when requesting support, especially when a client and server might be running different versions.
 
@@ -434,7 +440,7 @@ Verify and dispense opens the new context/review steps for the actual issue bran
 
 Special-population, dosage, pregnancy/lactation and antibiotic pages display published clinical sections and, when configured, separate unreviewed research drafts. Hospital formulary decisions remain local approved content. Validated dose/renal/hepatic/infusion calculators, cumulative exposure, structured P&T restriction enforcement, antibiogram processing, clinical photos are not enabled in this foundation. IV rules require exact concentrations/units, diluent, temperature, container and contact conditions; no dataset is supplied. AI Drug Assistant can show optional source-linked AI research drafts after server setup. Drafts are unreviewed and never clear dispensing.
 
-Server Control 0.10.1 creates an authenticated encrypted local backup before Apply database updates. Keep its protected key folder/original setup account and an independent disaster-recovery backup. Clinical publications, screenings and interventions retain audit history. No live Cerebro clinical integration or direct Cerebro writes are added.
+Server Control 0.11.0 creates an authenticated encrypted local backup before Apply database updates. Keep its protected key folder/original setup account and an independent disaster-recovery backup. Clinical publications, screenings and interventions retain audit history. No live Cerebro clinical integration or direct Cerebro writes are added.
 
 Read DDHI-Drug-Reference-Guide.pdf for detailed workflows and the capability/clinical-validation checklist. Hospital pharmacist validation, source permissions, four real workstations and hospital/privacy acceptance remain pending.
 
@@ -447,6 +453,32 @@ To enable source-linked research, open the dedicated server's Server Control as 
 Research progress, readiness and errors are visible above the medicine results. With no published hospital monograph, an available AI draft appears first. A missing approved monograph is separate from the research result.
 
 AI research is clearly labelled an unreviewed draft. It cannot publish clinical content, change hospital formulary decisions, establish patient allergies or clear dispensing. Export research draft is a reference JSON file for independent pharmacist review, not an approved clinical package. The existing source validation, import, independent review and Chief approval workflow remains required for published clinical content.
+
+### Custom Medicine Check — any generic or brand
+
+Open Drug Reference > Drug Interaction Checker > Custom Medicine Check. Nurse-station users open this checker directly after sign-in.
+
+1. Enter a public generic or brand name. Search hospital checks the catalog/reference; Search external (NLM) looks up medicines outside hospital inventory. Neither requires stock to be present. Refine the strength/formulation when several matches appear.
+2. Select an exact result and choose Review identity / add. Check the ingredients, product name, formulation and source against the prescription/package. Combination products expand to all established ingredients. Confirm the review and optionally enter total daily dose, explicit unit, route and frequency.
+3. For any name missing from both searches, choose Use unlisted name. This accepts medicines outside both catalogs without creating a hospital medicine record. Its ingredients remain unresolved for approved local rules. Source-linked AI research must establish identity from official references; it cannot guess a brand composition or turn this entry into approved content.
+4. Add 2–30 distinct medicines. Different brands of the same ingredient are allowed and flagged for duplicate exposure. At most 60 established ingredients are expanded. Expand Add / replace medicines and edit context to use Edit dose / route, Replace selected, Remove and Clear. The editor collapses after a check to leave room for the findings; Reading window opens a larger view. These actions change the list. Any list/context change invalidates previous results.
+5. Optional clinical context accepts age, eGFR, pregnancy and liver status without names or patient identifiers. These fields and dose/route/frequency values remain on the hospital server; absent context stays unknown.
+6. Click Check interactions. Hospital-reviewed DrugDrug rules and ingredient-duplication flags appear with sources, original classification and review dates. With server research enabled, Include AI source-linked research is selected initially and the actual combination is researched automatically. Uncheck it to use only the available local rules. Research this combination explicitly retries or retrieves the current sign-in's result; API/web-search charges apply.
+7. AI findings appear separately as unreviewed drafts with their consulted official references, model and date. Public medicine/ingredient names for the chosen combination are sent to OpenAI; local patient context, doses, staff details and stock are excluded. Unreturned pairs, unknown brands, unestablished ingredients and inadequate source coverage remain UNKNOWN. No interaction identified within checked sources never means safe.
+8. Review the mechanism, consequences, conditions, source-supported management and monitoring with the responsible prescriber/pharmacist. The checker does not change a prescription, authorize substitution, publish clinical content or clear dispensing.
+9. Print / PDF is available under account/workstation policy. The report includes the entered list/context, staff, computer, check time, findings and draft labels. Treat it as clinical information. Print completion is client-reported; physical delivery is not verified.
+
+Results are private to this sign-in, expire after 30 minutes and are periodically removed from server memory. Medication-list bodies are not stored in audit/idempotency records; counts, check/job identifiers, request hashes, database versions and outcomes are audited. NLM identity/search metadata may be cached in memory for 12–24 hours; it is terminology data, not an approved interaction dataset. International brand coverage is limited.
+
+### Configure restricted nurse-station access
+
+Use a separate standard pharmacy administration computer. In User Administration create an individual Clinical Interaction User account for each doctor, nurse or pharmacist. Enter the staff name and professional designation. A designation does not grant pharmacist dispensing powers. Existing staff may be assigned additional roles by an authorized administrator.
+
+In Workstation Management select the registered nurse computer, choose Set nurse-station access, enter its reserved private IPv4 address as observed by the server, select restriction and separately approve printing if hospital policy permits it. Save with a reason. The nurse-station cap overrides broader account roles and permits only Custom Medicine Check and session/help functions. Other main headers and clinical administration are unavailable; direct API requests are blocked too. Changing a client-supplied computer name/header or re-registering it at that address does not remove the server cap.
+
+IT must maintain a DHCP reservation/static address and a direct IPv4 LAN connection. This is an address-bound access policy, not hardware attestation. Shared/NAT addresses restrict every connection behind that address and cannot identify one physical computer. A change of network address requires IT review and an updated restriction; network controls must prevent users bypassing the reserved connection. Do not configure the administration computer as a nurse station. Access restrictions take effect on server requests immediately; clients refresh their menu on heartbeat or a restriction response. Re-sign-in is required to lift a restriction embedded in an existing bearer ticket.
+
+The Clinical Interaction User role alone is restricted on every computer. On a standard pharmacy workstation, broader assigned roles retain their authorized access. Clinical publication/dispensing and the custom reference-only check remain separate workflows.
 
 ## 25. Server Control companion guide
 
@@ -627,3 +659,9 @@ Refresh open work, investigate uncertain transaction results and hand over unres
 - **Reference-only product:** Published clinical information without creating or implying hospital inventory stock.
 - **Safety assessment:** Immutable evaluation of entered medicines/context, pinned to a dataset version and, for dispensing, the exact issue details.
 - **Source attestation:** Operator's recorded lawful-use basis; it is not an automatic copyright or clinical approval decision.
+
+- **Custom Medicine Check:** Reference-only check of a user-confirmed generic/brand medicine list, including external and unlisted names.
+- **Clinical Interaction User:** Account role limited to the custom checker; professional designation alone grants no pharmacy privileges.
+- **Nurse-station mode:** Administrator-defined, server-enforced checker-only cap for a reserved internal IPv4 connection.
+- **RxNorm:** NLM terminology used for external medicine identity; it does not supply this app with comprehensive interactions or Philippine registration approval.
+- **Unlisted medicine:** Staff-entered name absent from local/external lookup, kept unresolved for approved local interaction rules.

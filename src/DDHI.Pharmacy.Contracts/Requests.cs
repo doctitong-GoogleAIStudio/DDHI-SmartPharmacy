@@ -11,7 +11,7 @@ public record RecallInput(Guid BatchId,string Reference,string Reason,bool Confi
 public record NamedInput(string Name);
 public record WorkstationInput(string Name);
 public record ScannerInput(Guid WorkstationId,string Name,bool Enabled,string Type,string Port,string Suffix);
-public record UserInput(string Email,string Password,string Role);
+public record UserInput(string Email,string Password,string Role,string FullName="",string Designation="");
 public record SettingInput(string Name,string Value,string ApprovalReference);
 public record AcknowledgeInput(string Reference,bool Confirmed);
 public record ReserveInput(Guid BalanceId,Guid OrderId,decimal Quantity,bool Confirmed);

@@ -31,6 +31,7 @@ public partial class MainWindow
     async void OpenManual(object sender,RoutedEventArgs e)=>await Guard(OpenUserManual);
     async Task OpenUserManual()
     {
+        if(vm.InteractionOnly){MessageBox.Show(this,CustomInteractionView.Help,"Custom Medicine Check — help");return;}
         var path=System.IO.Path.Combine(AppContext.BaseDirectory,"Documentation","DDHI-SmartPharmacy-Complete-User-Manual.pdf");
         if(!System.IO.File.Exists(path))throw new InvalidOperationException("Install the complete updated client package to open the user manual.");
         if(vm.UserId.Length>0)await FileActivity("Open manual","Started",path,0);

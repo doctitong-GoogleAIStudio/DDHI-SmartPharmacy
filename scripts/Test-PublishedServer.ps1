@@ -71,6 +71,24 @@ try {
  $client.DefaultRequestHeaders.Add('X-Workstation','published-server-smoke')
  $me=$client.GetAsync('api/me').GetAwaiter().GetResult()
  if (-not $me.IsSuccessStatusCode) {throw 'Published authentication failed.'}
+ # Exercise the new role and settings through the packaged runtime DB account.
+ $interactionEmail='interaction-'+[Guid]::NewGuid().ToString('N')+'@test.invalid'
+ $interactionPassword='Aa!1'+[Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(24))
+ $station=Send-SmokePost 'api/workstations' @{name='Published custom checker fixture'}
+ $accessPath='api/workstations/'+$station.Id+'/interaction-access'
+ $null=Send-SmokePost $accessPath @{restricted=$true;address='10.234.56.78';printAllowed=$false;reason='Isolated runtime grant test';confirmed=$true}
+ $null=Send-SmokePost $accessPath @{restricted=$false;address='';printAllowed=$false;reason='Remove isolated runtime restriction';confirmed=$true}
+ $null=Send-SmokePost 'api/users' @{email=$interactionEmail;password=$interactionPassword;role='Clinical Interaction User';fullName='Synthetic clinician';designation='Nurse'}
+ $limitedToken=Send-SmokePost 'auth/login' @{email=$interactionEmail;password=$interactionPassword}
+ $client.DefaultRequestHeaders.Authorization=[System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer',$limitedToken.accessToken)
+ $limitedMe=$client.GetAsync('api/me').GetAwaiter().GetResult().Content.ReadAsStringAsync().GetAwaiter().GetResult()|ConvertFrom-Json
+ if(-not $limitedMe.interactionOnly -or $limitedMe.designation -ne 'Nurse'){throw 'Published restricted identity did not load.'}
+ $blocked=$client.GetAsync('api/inventory').GetAwaiter().GetResult()
+ if([int]$blocked.StatusCode -ne 403){throw 'Published interaction user could access inventory.'}
+ $custom=Send-SmokePost 'api/interaction/check' @{medicines=@(@{key='text:Fictional outside-catalog A';confirmed=$true},@{key='text:Fictional outside-catalog B';confirmed=$true})}
+ if($custom.medicineCount -ne 2 -or -not $custom.gaps){throw 'Published outside-catalog check did not retain unknown coverage.'}
+ @{publishedRuntimeRole=$true;newRoleSeeded=$true;designationLoaded=$true;restrictedRoleDenied=$true;externalCatalogNotRequired=$true;settingsChangeAndRestoreWithoutDelete=$true;referenceOnly=$true;apiAssemblySha256=(Get-FileHash release/Server/Api/DDHI.Pharmacy.Api.dll -Algorithm SHA256).Hash;note='Isolated Production HTTPS and runtime DB role; unlisted fictional medicines only, no external provider call.'}|ConvertTo-Json|Set-Content release/Tests/CustomInteractionRuntime.json
+ $client.DefaultRequestHeaders.Authorization=[System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer',$token.accessToken)
  $chiefEmail='chief-'+[Guid]::NewGuid().ToString('N')+'@test.invalid'
  $chiefPassword='Aa!1'+[Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(24))
  $user=Send-SmokePost 'api/users' @{email=$chiefEmail;password=$chiefPassword;role='Chief Pharmacist'}

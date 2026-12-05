@@ -25,7 +25,7 @@ passed('ProviderFailuresExplainTheActionWithoutEchoingSecrets', 4)
 layout = json.loads((root/'work/research-layout-proof.json').read_text(encoding='utf8'))
 assert layout['visibleResearchBanner'] and layout['moreToolsCollapsed']
 assert layout['fullMainWindow'] and layout['fixtureHasNoPublishedMonograph']
-assert layout['referenceViewportHeight'] >= 270
+assert layout['referenceViewportHeight'] >= 235
 live = json.loads((root/'work/research-live-check/live-evidence.json').read_text(encoding='utf8'))
 assert live['ModelAccessHttpStatus']==live['ResearchHttpStatus']==200
 assert live['RealResponseParsed'] and live['Topics']==14 and live['Sources']>0

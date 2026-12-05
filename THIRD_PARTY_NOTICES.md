@@ -10,3 +10,12 @@ Microsoft System.Security.Cryptography.ProtectedData and System.ServiceProcess.S
 Microsoft Visual C++ x64 runtime is a destination-server prerequisite obtained separately from Microsoft; it is not redistributed here.
 The authoritative hospital logo is supplied by the user and is not licensed as an open-source asset.
 Dependency lock files and the software bill of materials identify exact versions.
+
+
+## NLM RxNorm online identity service
+
+External medicine-name lookup uses the non-proprietary RxNorm API (https://rxnav.nlm.nih.gov/REST/). It does not use proprietary source vocabularies or RxClass/SNOMED content. NLM identity metadata is cached transiently for 12–24 hours, and requests are serialized with a 100 ms minimum interval. Clinical interaction content is not supplied by this terminology service.
+
+This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
+
+Terms: https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html

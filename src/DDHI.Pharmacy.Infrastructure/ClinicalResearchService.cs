@@ -24,7 +24,7 @@ public sealed class ClinicalResearchService(string root,HttpClient client,Func<s
         var bytes=ProtectedData.Unprotect(File.ReadAllBytes(Path.Combine(root,"research-key.dpapi")),Encoding.UTF8.GetBytes("DDHI.ClinicalResearch.v1"),DataProtectionScope.LocalMachine);
         try{return Encoding.UTF8.GetString(bytes);}finally{CryptographicOperations.ZeroMemory(bytes);}
     }
-    public object Status(){var settings=ReadSettings(root);return new{settings.Enabled,settings.Model,KeyConfigured=File.Exists(Path.Combine(root,"research-key.dpapi")),SourceDomains=AllowedDomains,MaximumNewResearchPerHour=20,Notice="AI research is unreviewed; only public medicine identity is sent. No patient history, account, inventory quantities or credentials are sent as research input."};}
+    public object Status(){var settings=ReadSettings(root);return new{settings.Enabled,settings.Model,KeyConfigured=File.Exists(Path.Combine(root,"research-key.dpapi")),SourceDomains=AllowedDomains,MaximumNewResearchPerHour=20,Notice="AI research is unreviewed. Topic research sends the public generic name; Custom Medicine Check sends chosen public medicine/ingredient names. Patient identifiers, optional clinical context/doses, accounts, inventory quantities and credentials are excluded from research input."};}
     public ClinicalResearchJob Get(Guid id)=>jobs.GetValueOrDefault(id)??new(id,"Unavailable","Research job expired. Select the medicine again.");
     public ClinicalResearchJob Start(string medicine)
     {
@@ -38,12 +38,13 @@ public sealed class ClinicalResearchService(string root,HttpClient client,Func<s
             Safety.Require(jobs.Count<256,"Research queue is full. Try again later.");
             var id=Guid.NewGuid();var file=Path.Combine(root,"research-cache",key+".json");
             if(File.Exists(file)&&new FileInfo(file).Length<1000000){try{var cached=JsonSerializer.Deserialize<ClinicalResearchDraft>(File.ReadAllText(file));if(cached!=null&&cached.Medicine==medicine&&cached.ResearchedAt>DateTimeOffset.UtcNow.AddDays(-7)&&cached.ResearchedAt<=DateTimeOffset.UtcNow&&ValidDraft(cached)){var done=new ClinicalResearchJob(id,"Ready","Cached AI research draft; not pharmacist approved.",cached);jobs[id]=done;return done;}}catch(Exception ex)when(ex is JsonException or IOException or NullReferenceException or ArgumentException){}}
-            if(DateTimeOffset.UtcNow-hour>TimeSpan.FromHours(1)){hour=DateTimeOffset.UtcNow;requests=0;}
-            Safety.Require(requests<20,"The server's 20-new-research-per-hour limit was reached. Cached and approved reference content remains available.");requests++;
+            ReserveRequest();
             jobs[id]=new(id,"Working","Researching this generic and all reference topics from official sources. This may take a few minutes.");pending[key]=id;
             _=Run(id,key,medicine,settings.Model,file);return jobs[id];
         }
     }
+    public void ReserveRequest(){lock(sync){if(DateTimeOffset.UtcNow-hour>TimeSpan.FromHours(1)){hour=DateTimeOffset.UtcNow;requests=0;}
+            Safety.Require(requests<20,"The server's 20-new-research-per-hour limit was reached. Cached and approved reference content remains available.");requests++;}}
     async Task Run(Guid id,string key,string medicine,string model,string file)
     {
         await queue.WaitAsync();try{

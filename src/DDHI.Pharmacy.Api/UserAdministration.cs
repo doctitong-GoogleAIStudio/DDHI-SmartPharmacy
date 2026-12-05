@@ -9,12 +9,12 @@ using Microsoft.EntityFrameworkCore;
 
 static class UserAdministration
 {
-    const string FullNameClaim="ddhi:full_name";
+    const string FullNameClaim="ddhi:full_name",DesignationClaim="ddhi:designation";
     static void Success(IdentityResult result)=>Safety.Require(result.Succeeded,string.Join("; ",result.Errors.Select(e=>e.Description)));
     static void Confirm(bool confirmed,string reason)=>Safety.Require(confirmed&&!string.IsNullOrWhiteSpace(reason)&&reason.Length<=500,"Confirm the account change and provide a reason (up to 500 characters).");
     static async Task<object> Row(PharmacyUser user,UserManager<PharmacyUser> users)=>new {
         user.Id,user.Email,FullName=(await users.GetClaimsAsync(user)).FirstOrDefault(c=>c.Type==FullNameClaim)?.Value??"",
-        PhoneNumber=user.PhoneNumber??"",Roles=await users.GetRolesAsync(user),user.LockoutEnd,Version=user.ConcurrencyStamp
+        Designation=(await users.GetClaimsAsync(user)).FirstOrDefault(c=>c.Type==DesignationClaim)?.Value??"",PhoneNumber=user.PhoneNumber??"",Roles=await users.GetRolesAsync(user),user.LockoutEnd,Version=user.ConcurrencyStamp
     };
     static async Task<IResult> Change(HttpContext context,InventoryService service,object input,Func<Actor,Task<object>> action)
     {
@@ -41,7 +41,7 @@ static class UserAdministration
         api.MapPost("/users",async(UserInput input,HttpContext context,InventoryService service,UserManager<PharmacyUser> users)=>await Change(context,service,new{input.Email,input.Role},async actor=>{
             Safety.Require(Roles.All.Contains(input.Role),"Unknown role.");Safety.Require(!string.IsNullOrEmpty(input.Password),"Enter a strong password.");
             var email=input.Email?.Trim()??"";var user=new PharmacyUser{Email=email,UserName=email,EmailConfirmed=true};
-            Success(await users.CreateAsync(user,input.Password));Success(await users.AddToRoleAsync(user,input.Role));
+            Safety.Require(input.FullName.Length<=120&&!input.FullName.Any(char.IsControl)&&input.Designation.Length<=80&&!input.Designation.Any(char.IsControl),"Invalid staff name or professional designation.");Success(await users.CreateAsync(user,input.Password));Success(await users.AddToRoleAsync(user,input.Role));if(input.FullName.Length>0)Success(await users.AddClaimAsync(user,new Claim(FullNameClaim,input.FullName)));if(input.Designation.Length>0)Success(await users.AddClaimAsync(user,new Claim(DesignationClaim,input.Designation)));
             return new{user.Id,user.Email,input.Role};
         })).RequireAuthorization("Admin");
         api.MapGet("/users",async(UserManager<PharmacyUser> users)=>{
@@ -52,6 +52,7 @@ static class UserAdministration
             Confirm(input.Confirmed,input.Reason);
             var user=await users.FindByIdAsync(id)??throw new InvalidOperationException("Account not found.");
             Safety.Require(!string.IsNullOrEmpty(input.Version)&&input.Version==user.ConcurrencyStamp,"This account changed since you opened it. Reload before editing.");
+            Safety.Require(input.Designation is {Length:<=80}&&!input.Designation.Any(char.IsControl),"Professional designation must be at most 80 characters without control characters.");
             var email=input.Email?.Trim()??"";var name=input.FullName?.Trim()??"";var phone=input.PhoneNumber?.Trim()??"";
             Safety.Require(email.Length<=254&&new EmailAddressAttribute().IsValid(email)&&!email.Any(char.IsControl),"Enter a valid staff email.");
             Safety.Require(name.Length<=120&&!name.Any(char.IsControl),"Full name must be at most 120 characters without control characters.");
@@ -65,9 +66,9 @@ static class UserAdministration
             var other=await users.FindByEmailAsync(email);Safety.Require(other==null||other.Id==id,"Another account already uses this email.");
             Success(await users.SetEmailAsync(user,email));Success(await users.SetUserNameAsync(user,email));
             user.EmailConfirmed=true;user.PhoneNumber=phone.Length==0?null:phone;user.PhoneNumberConfirmed=false;
-            var claims=(await users.GetClaimsAsync(user)).Where(c=>c.Type==FullNameClaim).ToArray();
+            var claims=(await users.GetClaimsAsync(user)).Where(c=>c.Type==FullNameClaim||c.Type==DesignationClaim).ToArray();
             if(claims.Length>0)Success(await users.RemoveClaimsAsync(user,claims));
-            if(name.Length>0)Success(await users.AddClaimAsync(user,new Claim(FullNameClaim,name)));
+            if(name.Length>0)Success(await users.AddClaimAsync(user,new Claim(FullNameClaim,name)));if(input.Designation.Length>0)Success(await users.AddClaimAsync(user,new Claim(DesignationClaim,input.Designation)));
             var remove=prior.Except(roles).ToArray();var add=roles.Except(prior).ToArray();
             if(remove.Length>0)Success(await users.RemoveFromRolesAsync(user,remove));if(add.Length>0)Success(await users.AddToRolesAsync(user,add));
             Success(await users.UpdateSecurityStampAsync(user));Success(await users.UpdateAsync(user));
