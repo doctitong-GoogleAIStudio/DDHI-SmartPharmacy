@@ -42,9 +42,9 @@ data=dict(restrictedApiAndRolesPassed=True,outsideCatalogPassed=True,ingredientE
           layout=layout,livePublicMedicineCheck=live,
           reviewedImagesSha256={name:sha(root/'work'/name) for name in images},
           sourceSha256={name:sha(root/'src/DDHI.Pharmacy.Desktop'/name) for name in sources},
-          note='335 distinct automated checks plus packaged-runtime HTTPS/grant verification. '
+          note='Current automated checks plus packaged-runtime HTTPS/grant verification. '
           'Synthetic WPF fixtures only in screenshots. One public-medicine combination request '
-          'verified transport, structured parsing and source attribution, not clinical correctness. '
+          'previously verified transport, structured parsing and source attribution, not clinical correctness. Current enhanced workflow evidence is recorded separately. '
           'Provider response and keys are excluded from release. Nurse-station policy binds a reserved '
           'direct private IPv4 connection; hospital network/address controls and physical acceptance remain pending.')
 (tests/'CustomInteractionRelease.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')

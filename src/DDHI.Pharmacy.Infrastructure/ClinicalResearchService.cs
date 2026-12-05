@@ -24,7 +24,7 @@ public sealed class ClinicalResearchService(string root,HttpClient client,Func<s
         var bytes=ProtectedData.Unprotect(File.ReadAllBytes(Path.Combine(root,"research-key.dpapi")),Encoding.UTF8.GetBytes("DDHI.ClinicalResearch.v1"),DataProtectionScope.LocalMachine);
         try{return Encoding.UTF8.GetString(bytes);}finally{CryptographicOperations.ZeroMemory(bytes);}
     }
-    public object Status(){var settings=ReadSettings(root);return new{settings.Enabled,settings.Model,KeyConfigured=File.Exists(Path.Combine(root,"research-key.dpapi")),SourceDomains=AllowedDomains,MaximumNewResearchPerHour=20,Notice="AI research is unreviewed. Topic research sends the public generic name; Custom Medicine Check sends chosen public medicine/ingredient names. Patient identifiers, optional clinical context/doses, accounts, inventory quantities and credentials are excluded from research input."};}
+    public object Status(){var settings=ReadSettings(root);return new{settings.Enabled,settings.Model,KeyConfigured=File.Exists(Path.Combine(root,"research-key.dpapi")),SourceDomains=AllowedDomains,MaximumNewResearchPerHour=20,CustomCombinationRequestsPerJob=2,Notice="AI research is unreviewed. Topic research sends the public generic name; Custom Medicine Check sends chosen public medicine/ingredient names and public source-backed findings for evidence review. Patient identifiers, optional clinical context/doses, accounts, inventory quantities and credentials are excluded from research input."};}
     public ClinicalResearchJob Get(Guid id)=>jobs.GetValueOrDefault(id)??new(id,"Unavailable","Research job expired. Select the medicine again.");
     public ClinicalResearchJob Start(string medicine)
     {

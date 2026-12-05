@@ -31,7 +31,7 @@ public sealed class CustomInteractionService(PharmacyDb db,ExternalMedicineLooku
     public static void Validate(CustomCheckInput input)
     {
         Safety.Require(input.Medicines is {Length:>=2 and <=30}&&input.Medicines.All(x=>x!=null&&x.Confirmed&&x.Key is {Length:>0 and <=230})&&input.Medicines.Select(x=>x.Key.ToLowerInvariant()).Distinct().Count()==input.Medicines.Length,"Confirm 2–30 distinct medicine selections. Different brands of one generic are permitted and checked for duplication.");
-        Safety.Require(input.Medicines.All(x=>(x.DailyDose==null||x.DailyDose>0&&x.DailyDose<=100000000&&decimal.Round(x.DailyDose.Value,6)==x.DailyDose)&&x.DoseUnit is {Length:<=40}&&x.Route is {Length:<=100}&&x.Frequency is {Length:<=100}&&(x.DailyDose==null||x.DoseUnit.Length>0)),"Optional daily doses require explicit units and valid positive values.");
+        Safety.Require(input.Medicines.All(x=>(x.DailyDose==null||x.DailyDose>0&&x.DailyDose<=100000000&&decimal.Round(x.DailyDose.Value,6)==x.DailyDose)&&x.DoseUnit is {Length:<=40}&&x.Route is {Length:<=100}&&x.Frequency is {Length:<=100}&&x.EnteredName is {Length:<=200}&&!x.EnteredName.Any(char.IsControl)&&(x.DailyDose==null||x.DoseUnit.Length>0)),"Optional daily doses require explicit units and valid positive values.");
         var allowed=new[]{"ageYears","eGFR","pregnancy","hepaticStatus"};Safety.Require(input.Factors==null||input.Factors.Count<=4&&input.Factors.All(x=>allowed.Contains(x.Key)&&x.Value is {Length:<=100}&&!x.Value.Any(char.IsControl)),"Use only the supported non-identifying context fields.");
     }
     public async Task<CustomCheckResult> Check(CustomCheckInput input)

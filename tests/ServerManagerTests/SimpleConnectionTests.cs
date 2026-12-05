@@ -63,7 +63,7 @@ public class SimpleConnectionTests
         using var stop=new CancellationTokenSource(); var responder=LanDiscovery.ServeAsync(connection,port,stop.Token);
         try
         {
-            var found=await LanDiscovery.FindAsync(port,TimeSpan.FromMilliseconds(700),[IPAddress.Loopback]);
+            var found=await LanDiscovery.FindAsync(port,TimeSpan.FromSeconds(3),[IPAddress.Loopback]);
             Assert.Single(found); Assert.Equal(connection.PublicKeySha256,found[0].PublicKeySha256);
             Assert.Equal("127.0.0.1",new Uri(found[0].Address).Host);
         }

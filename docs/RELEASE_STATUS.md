@@ -1,4 +1,4 @@
-# Release status - Server/installer 0.11.0 / client 0.9.0 / API 0.7.0
+# Release status - Server/installer 0.12.0 / client 0.10.0 / API 0.8.0
 
 Build date: 5 December 2026 (Asia/Manila).
 Hospital: Digos Doctors Hospital, Inc.
@@ -24,7 +24,7 @@ Permanent workspace: E:\ChatGPT Codex\DDHI-SmartPharmacy.
 ## Verified in this development environment
 
 - Latest solution build: zero warnings and zero errors.
-- 335 checks passed: 128 unit, 98 real PostgreSQL integration, 21 restored-database checks, 86 Server Manager checks and 2 client session-switching checks.
+- 358 checks passed: 148 unit, 98 real PostgreSQL integration, 21 restored-database checks, 89 Server Manager checks and 2 client session-switching checks.
 - Tested concurrent final-unit dispensing, negative-stock constraints, role restrictions, wrong medicine, expired/recalled stock, manual-policy blocks, quarantine/returns, transfers, reversal uniqueness, scanner-profile disable, report queries, audit chain and ledger immutability.
 - Published self-contained server tested over HTTPS in Production environment using a pinned, temporary test certificate: migration, bootstrap, staff authentication, catalog, receiving, inventory, audit verification and worker startup succeeded.
 - Encrypted backup authenticated and restored into an isolated database; medicine, ledger and audit counts plus total stock matched before additional restored-database checks.
@@ -110,3 +110,9 @@ The checker accepts hospital reference, external NLM RxNorm and explicitly unlis
 Clinical Interaction User and reserved IPv4 nurse-station restrictions are enforced on direct API requests, not only navigation. Registry updates use existing SystemSettings INSERT/UPDATE grants and do not require DELETE or new database tables. A separate administration computer must configure restrictions. Reserved direct LAN addressing and hospital network controls remain deployment prerequisites; this is not hardware attestation.
 
 A public external identity lookup and one public-medicine combination request succeeded using the existing operator-installed key. The request parsed to attributed, unreviewed findings. This is integration verification, not clinical accuracy or hospital acceptance. No patient identifiers/context/doses were sent, and no live inventory or clinical publication was changed.
+
+## Evidence-checked interaction assistant - 5 December 2026
+
+Client 0.10.0, API 0.8.0 and Server Control/installer 0.12.0 add short Concern / Review / Monitor results with optional collapsed evidence. Cited source bodies are retrieved within bounds and matched to short excerpts; a separate AI support audit checks all finding assertions. Unsupported, inaccessible, PDF-only or budget-limited evidence remains UNKNOWN. Explicit missing-pair coverage and owner-bound cancellation are included. No approved dataset, clinical validation, treatment authorization or live Cerebro capability is added. Existing encrypted API configuration and database/accounts are retained. The two-stage combination workflow can use two charged requests, under the shared 20/hour provider limit; local dose/context stays excluded. Physical hospital and clinical acceptance remain pending.
+
+OpenAI is the AI reference assistant. Concise reference-only guidance remains available when independent source support is incomplete, with an explicit unverified label and AI-rated severity. It is separate from source-checked findings, UNKNOWN coverage flags and approved hospital rules. Source excerpts and technical detail stay collapsed by default.

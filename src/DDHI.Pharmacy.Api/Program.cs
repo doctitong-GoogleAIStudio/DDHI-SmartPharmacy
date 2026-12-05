@@ -75,7 +75,7 @@ app.Use(async(ctx,next)=>{if(ctx.User.Identity?.IsAuthenticated==true){var manag
 app.Use(AuditEndpoints.ObserveRequests);
 app.Use(CustomInteractionEndpoints.Enforce);
 app.UseAuthorization();
-app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.7.0",liveCerebro=false}));
+app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.8.0",liveCerebro=false}));
 app.MapPost("/auth/login",async(LoginInput r,UserManager<PharmacyUser> users,SignInManager<PharmacyUser> signIn,HttpContext ctx,InventoryService service)=>{
  var user=await users.FindByEmailAsync(r.Email);
  var check=user==null?null:await signIn.CheckPasswordSignInAsync(user,r.Password,true);if(check?.Succeeded!=true){await service.Record(new Actor(user?.Id??"Unknown account","",AuditEndpoints.Workstation(ctx),ctx.Connection.RemoteIpAddress?.ToString()??""),"Sign-in failed","","Invalid credentials or account unavailable.","Denied");return Results.Unauthorized();}

@@ -2,7 +2,7 @@
 
 Digos Doctors Hospital, Inc. | Developer: Vicente C. Cavalida Jr. MD
 
-Server Control 0.11.0, client 0.9.0, worker 0.4.0 and API 0.7.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
+Server Control 0.12.0, client 0.10.0, worker 0.4.0 and API 0.8.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
 
 ## Build
 
@@ -68,3 +68,9 @@ API 0.7.0 and Server Control/installer 0.11.0 add optional source-linked OpenAI 
 Client 0.9.0 / API 0.7.0 / Server Control 0.11.0 adds Drug Reference > Drug Interaction Checker > Custom Medicine Check. Enter 2–30 generic/brand medicines, including external NLM identities or unlisted names absent from hospital inventory. Reviewed rules and source-linked AI combination drafts stay separate; unresolved identities and missing coverage are never safety clearance.
 
 Clinical Interaction User accounts are checker-only. Administrator-approved, reserved private IPv4 nurse-station connections cap broader roles too. Direct API enforcement ignores client-reported computer identity for the cap. IT must maintain the reserved direct LAN address; shared/NAT addresses and physical-device attestation are outside this address-based policy. Optional printing is controlled separately. Existing database/accounts/key configuration are retained; Apply database updates seeds the new role on upgrade. See chapter 24 of the complete user manual and the Drug Reference guide.
+
+## Evidence-checked AI interaction research
+
+Client 0.10.0 / API 0.8.0 / Server Control 0.12.0 extends Custom Medicine Check with a simple Concern / Review / Monitor report. Evidence and sources is collapsed by default. Source-body excerpts and an additional grounded AI support review are required for source-checked findings. OpenAI reference-only guidance remains available with an explicit unverified label when evidence is incomplete; checked coverage remains UNKNOWN. Coverage identifies every missing ingredient/name pair, and owner-bound cancellation stops queued/running work within a five-minute overall deadline. At most 12 source bodies and 40 concerns are reviewed per job. HTML/XML/plain-text retrieval is supported; PDF-only evidence remains unverified. This is not a validated clinical interaction dataset. Custom research can consume two provider requests under the shared 20/hour quota; only public medicine/finding/evidence content is sent. Existing key, database, role caps and dispensing boundaries remain in place. Update server and clients together; older unchecked research is withheld by the new client.
+
+OpenAI is the AI reference assistant. Concise reference-only guidance remains available when independent source support is incomplete, with an explicit unverified label and AI-rated severity. It is separate from source-checked findings, UNKNOWN coverage flags and approved hospital rules. Source excerpts and technical detail stay collapsed by default.

@@ -42,7 +42,7 @@ data = dict(pdfFragmentCitationRegressionPassed=True, unknownCitationRegressionP
     note='One public-generic request using the operator-installed protected key returned HTTP 200. '
     'The corrected parser replayed the already received response without a second paid request. '
     'No patient data was used. Real response content and credentials are excluded from release. '
-    'Topic-only UI was reviewed with synthetic fixtures; native client sign-in and preparation-only '
+    'Topic-only UI and current MainWindow sign-in were reviewed with synthetic fixtures; preparation-only '
     'server Research setup were inspected without staff authentication or configuration changes. '
     'This validates integration and presentation, not drug accuracy, clinical approval or hospital acceptance.')
 (tests/'ResearchDisplayFix.json').write_text(json.dumps(data, indent=2)+'\n', encoding='utf8')
