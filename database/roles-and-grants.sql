@@ -34,3 +34,7 @@ DO $$ DECLARE clinical_table text; BEGIN
   END LOOP;
  END IF;
 END $$;
+
+-- Role definitions belong to server setup; account membership is managed separately.
+GRANT SELECT ON public."AspNetRoles" TO ddhi_runtime;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public."AspNetRoles" FROM ddhi_runtime;

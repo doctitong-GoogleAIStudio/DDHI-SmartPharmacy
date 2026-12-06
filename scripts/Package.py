@@ -63,6 +63,8 @@ def main():
     }
     evidence = {}
     for filename, required in {
+        'RoleUpgradeRelease.json': ['roleCatalogMatches','rejectedChangesPreserveAccount','retryAfterRepairPassed','startupAndExplicitRepairPassed','repairPanelReviewed','existingCredentialsPreserved','runtimeCatalogWritesDenied'],
+        'RoleUpgradeRuntime.json': ['automaticStartupRepair','explicitRepair','existingAccountsPreserved','existingAssignmentsPreserved','existingRoleIdsPreserved','protectedCredentialsUnchanged','runtimeRoleCatalogReadOnly','isolatedDatabase'],
         'EnhancedInteractionRelease.json': ['sourceBodyTestsPassed','supportReviewTestsPassed','referenceOnlySeparated','simplePresentationReviewed','coverageAndCancellationPassed','liveTransportVerified'],
         'CustomInteractionRuntime.json': ['publishedRuntimeRole','newRoleSeeded','designationLoaded','restrictedRoleDenied','externalCatalogNotRequired','settingsChangeAndRestoreWithoutDelete','referenceOnly'],
         'CustomInteractionRelease.json': ['restrictedApiAndRolesPassed','outsideCatalogPassed','ingredientExpansionPassed','privateReferenceOnlyPassed','sourceValidationPassed','layoutsReviewed','externalTransportVerified'],
@@ -87,7 +89,7 @@ def main():
         'InstallerPayloadSmoke.json': ['clientPayloadVerified', 'serverPayloadVerified', 'serverSupplementalPayloadVerified'],
         'DesktopLaunch.json': ['launched', 'logoVisible', 'loginLayoutReviewed'],
         'NavigationContrast.json': ['normalAndSelectedRendered', 'textBindingVerified', 'hoverAndFocusPaletteChecked'],
-        'ServerDesktopPreview.json': ['DesktopWindowLoaded', 'PreparationOnly', 'LocalInitializationDisabled', 'LanConnectionControlsLoaded', 'ConnectionGuideLoaded', 'SimpleLanControlsLoaded', 'DatabaseAccessControlsLoaded', 'ItLoginControlsLoaded'],
+        'ServerDesktopPreview.json': ['DesktopWindowLoaded', 'PreparationOnly', 'LocalInitializationDisabled', 'LanConnectionControlsLoaded', 'ConnectionGuideLoaded', 'SimpleLanControlsLoaded', 'DatabaseAccessControlsLoaded', 'ItLoginControlsLoaded', 'RoleRepairControlsLoaded', 'RoleRepairDisabledInPreview'],
         'ItDatabaseLoginSmoke.json': ['scramAuthentication', 'wrongPasswordRejected', 'readonlyViewsWork', 'sensitiveTablesDenied', 'writesDenied', 'maintenanceExplicit', 'noSuperuser', 'duplicatePreserved', 'rollbackAtomic', 'namespaceCollisionRejected', 'excessivePublicGrantsRejected', 'applicationCredentialsUnchanged', 'stockAndLedgerUnchanged', 'plaintextPasswordsAbsentFromLogs'],
         'DatabaseAccessSmoke.json': ['pinnedHttps', 'staffAuthentication', 'roleDenied', 'readOnlyRecords', 'viewConversion', 'credentialsHidden', 'signOutClearsAccess'],
         'ClientRoleNavigation.json': ['roleLabelReviewed', 'roleMenusReviewed', 'noAuthenticationBypass', 'testsPassed'],
@@ -102,6 +104,10 @@ def main():
         if any(data.get(key) is not True for key in required):
             raise RuntimeError(f'Incomplete release evidence: {filename}')
         evidence[filename] = data
+    for key,name in [('serverControlSha256','Server/Manager/DDHI-SmartPharmacy-Server.exe'),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll')]:
+        if evidence['RoleUpgradeRuntime.json'].get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Staff role repair evidence does not match '+name)
+    for key,name in [('serverControlSha256','Server/Manager/DDHI-SmartPharmacy-Server.exe'),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll')]:
+        if evidence['RoleUpgradeRelease.json'].get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Staff role patch evidence does not match '+name)
     desktop = evidence['DesktopLaunch.json']
     for key,path in [('clientSha256',executables[0]),('apiSha256',executables[3]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll')]:
         if evidence['AuditTrailSmoke.json'].get(key,'').lower()!=sha(RELEASE/path):
@@ -119,8 +125,8 @@ def main():
     if desktop.get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
         raise RuntimeError('Desktop launch evidence does not match the packaged EXE.')
     server_preview = evidence['ServerDesktopPreview.json']
-    if server_preview.get('Version') != '0.12.0' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
-        raise RuntimeError('Server desktop launch evidence does not match version 0.12.0 and the current EXE.')
+    if server_preview.get('Version') != '0.12.1' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
+        raise RuntimeError('Server desktop launch evidence does not match version 0.12.1 and the current EXE.')
     enhanced = evidence['EnhancedInteractionRelease.json']
     for key,name in [('clientSha256',executables[0]),('infrastructureSha256','Server/Api/DDHI.Pharmacy.Infrastructure.dll')]:
         if enhanced.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Enhanced research evidence does not match '+name)
@@ -176,7 +182,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.12.0-ai-interaction-reference', 'components': {'client': '0.10.0', 'clientInstaller': '0.10.0', 'api': '0.8.0', 'worker': '0.4.0', 'serverControl': '0.12.0', 'serverInstaller': '0.12.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.12.1-staff-role-repair', 'components': {'client': '0.10.1', 'clientInstaller': '0.10.1', 'api': '0.8.1', 'worker': '0.4.0', 'serverControl': '0.12.1', 'serverInstaller': '0.12.1', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,

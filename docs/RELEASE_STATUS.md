@@ -1,6 +1,6 @@
-# Release status - Server/installer 0.12.0 / client 0.10.0 / API 0.8.0
+# Release status - Server/installer 0.12.1 / client 0.10.1 / API 0.8.1
 
-Build date: 5 December 2026 (Asia/Manila).
+Build date: 6 December 2026 (Asia/Manila).
 Hospital: Digos Doctors Hospital, Inc.
 Developer: Vicente C. Cavalida Jr. MD.
 Permanent workspace: E:\ChatGPT Codex\DDHI-SmartPharmacy.
@@ -24,7 +24,7 @@ Permanent workspace: E:\ChatGPT Codex\DDHI-SmartPharmacy.
 ## Verified in this development environment
 
 - Latest solution build: zero warnings and zero errors.
-- 358 checks passed: 148 unit, 98 real PostgreSQL integration, 21 restored-database checks, 89 Server Manager checks and 2 client session-switching checks.
+- Release gate: all 360 checks must pass (149 unit, 99 real PostgreSQL integration, 21 restored-database, 89 Server Manager and 2 client session checks). Final results are recorded in Checksums/ReleaseVerification.json.
 - Tested concurrent final-unit dispensing, negative-stock constraints, role restrictions, wrong medicine, expired/recalled stock, manual-policy blocks, quarantine/returns, transfers, reversal uniqueness, scanner-profile disable, report queries, audit chain and ledger immutability.
 - Published self-contained server tested over HTTPS in Production environment using a pinned, temporary test certificate: migration, bootstrap, staff authentication, catalog, receiving, inventory, audit verification and worker startup succeeded.
 - Encrypted backup authenticated and restored into an isolated database; medicine, ledger and audit counts plus total stock matched before additional restored-database checks.
@@ -116,3 +116,7 @@ A public external identity lookup and one public-medicine combination request su
 Client 0.10.0, API 0.8.0 and Server Control/installer 0.12.0 add short Concern / Review / Monitor results with optional collapsed evidence. Cited source bodies are retrieved within bounds and matched to short excerpts; a separate AI support audit checks all finding assertions. Unsupported, inaccessible, PDF-only or budget-limited evidence remains UNKNOWN. Explicit missing-pair coverage and owner-bound cancellation are included. No approved dataset, clinical validation, treatment authorization or live Cerebro capability is added. Existing encrypted API configuration and database/accounts are retained. The two-stage combination workflow can use two charged requests, under the shared 20/hour provider limit; local dose/context stays excluded. Physical hospital and clinical acceptance remain pending.
 
 OpenAI is the AI reference assistant. Concise reference-only guidance remains available when independent source support is incomplete, with an explicit unverified label and AI-rated severity. It is separate from source-checked findings, UNKNOWN coverage flags and approved hospital rules. Source excerpts and technical detail stay collapsed by default.
+
+## Missing staff role repair - 6 December 2026
+
+Server Control reconciles missing role definitions during normal startup and through Accounts > Repair staff roles, using the existing protected migration credential. Existing role IDs, assignments, accounts and credentials are retained. API create/edit checks required role availability before changing an account and gives server-side repair instructions. Runtime access to role definitions is read-only. Install the server update on the actual server, open as Administrator under the original setup account and repair; then retry the workstation account change. Apply database updates remains an alternative. Do not initialize another database or recreate the first administrator.

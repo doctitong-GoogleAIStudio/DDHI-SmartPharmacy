@@ -2,11 +2,11 @@
 
 Digos Doctors Hospital, Inc.
 
-Client 0.10.0 | Server Control 0.12.0 | API 0.8.0
+Client 0.10.1 | Server Control 0.12.1 | API 0.8.1
 
 Developer: Vicente C. Cavalida Jr. MD
 
-5 December 2026 | Hospital evaluation edition
+6 December 2026 | Hospital evaluation edition
 
 This manual explains the released client screens, the server connection workflow, generic groups and brands, authorized brand substitution, and mixed-source discharge returns. It describes software operation, not prescribing instructions or permission to substitute a medicine. Follow hospital policy, the authorized order and the responsible pharmacist's review. Live Cerebro posting and automatic patient billing/refunds remain disabled. Separate hospital-computer, physical scanner and clean-server acceptance remain pending.
 
@@ -440,7 +440,7 @@ Verify and dispense opens the new context/review steps for the actual issue bran
 
 Special-population, dosage, pregnancy/lactation and antibiotic pages display published clinical sections and, when configured, separate unreviewed research drafts. Hospital formulary decisions remain local approved content. Validated dose/renal/hepatic/infusion calculators, cumulative exposure, structured P&T restriction enforcement, antibiogram processing, clinical photos are not enabled in this foundation. IV rules require exact concentrations/units, diluent, temperature, container and contact conditions; no dataset is supplied. AI Drug Assistant can show optional source-linked AI research drafts after server setup. Drafts are unreviewed and never clear dispensing.
 
-Server Control 0.12.0 creates an authenticated encrypted local backup before Apply database updates. Keep its protected key folder/original setup account and an independent disaster-recovery backup. Clinical publications, screenings and interventions retain audit history. No live Cerebro clinical integration or direct Cerebro writes are added.
+Server Control 0.12.1 creates an authenticated encrypted local backup before Apply database updates. Keep its protected key folder/original setup account and an independent disaster-recovery backup. Clinical publications, screenings and interventions retain audit history. No live Cerebro clinical integration or direct Cerebro writes are added.
 
 Read DDHI-Drug-Reference-Guide.pdf for detailed workflows and the capability/clinical-validation checklist. Hospital pharmacist validation, source permissions, four real workstations and hospital/privacy acceptance remain pending.
 
@@ -499,7 +499,7 @@ Update client computers with the matching client installer after the server is r
 - Connect computers: Enable LAN, compare connection code, save a public fallback connection file and restore a prior connection when needed.
 - Advanced TLS: optional hospital IT hostname/certificate configuration. Use a trusted matching certificate when this mode is selected.
 - Connection guide: guided steps for separate server/client computers.
-- Accounts: create the first application administrator only when no users exist. Repeated bootstrap is refused to protect the existing database.
+- Accounts: use Repair staff roles if a workstation reports that a staff role does not exist. This restores missing role definitions using the protected migration account and starts the existing server; existing accounts and assigned roles are retained. Normal server startup also checks for missing roles. Create the first application administrator only when no users exist.
 - Advanced guide: deployment/configuration instructions for authorized IT.
 - Activity: operational status/errors. Review protected logs for diagnosis; do not share secrets.
 - Database Access: check connection details, sign in with an application role to view permitted records, export a loaded snapshot, and open IT administration tools with a separate PostgreSQL login.
@@ -516,6 +516,7 @@ Clients use HTTPS, normally TCP 8443; local-subnet discovery uses UDP 8444. Post
 | --- | --- |
 | Connection refused / timeout | Server is running, API health, correct LAN endpoint, same approved network, firewall and selected adapter. A connection file cannot start a stopped server. |
 | No connection code after Enable LAN | Run Server Control as Administrator; inspect Activity and health. Do not repeat database initialization. |
+| Role CLINICAL INTERACTION USER does not exist | Install server 0.12.1 on the actual server, open Server Control as Administrator under the original setup account, choose Accounts > Repair staff roles, then retry the account change. Apply database updates also restores roles. Do not repeat Initial setup or administrator creation. |
 | database update required | Back up and use Apply database updates in updated Server Control on the actual server. |
 | Bootstrap refused: users already exist | Sign in with an existing administrator. Use client User Administration for additional staff. |
 | Session ended / role changed | Sign in again. Account edits/locks/deletion can invalidate existing sessions. |

@@ -78,6 +78,7 @@ public partial class MainWindow : Window
         UpdateDatabaseButton.IsEnabled = StartButton.IsEnabled = StopButton.IsEnabled = profile.Prepared && !busy && !PreviewOnly;
         LanApplyButton.IsEnabled = profile.Prepared && !busy && !PreviewOnly && controller.ConnectionChangeState is not ("Applying" or "RecoveryRequired");
         RestoreConnectionButton.IsEnabled = profile.Prepared && !busy && !PreviewOnly && controller.CanRestoreConnection;
+        RepairStaffRolesButton.IsEnabled = profile.Prepared && !busy && !PreviewOnly;
         AdminCreateButton.IsEnabled = profile.Prepared && usersExist == false && !busy && !PreviewOnly;
         AdminSetupNote.Text = usersExist switch
         {
@@ -122,7 +123,7 @@ public partial class MainWindow : Window
         if (PreviewOnly)
         {
             MainTabs.SelectedItem = DatabaseAccessTab;
-            await File.WriteAllTextAsync(Path.Combine(Directory.GetParent(ServerProfile.Defaults().DataRoot)!.FullName, "manager-preview.json"), JsonSerializer.Serialize(new { Machine = Environment.MachineName, DesktopWindowLoaded = true, PreparationOnly = true, LocalInitializationDisabled = true, Version = "0.12.0", LanConnectionControlsLoaded = true, ConnectionGuideLoaded = true, SimpleLanControlsLoaded = true, DatabaseAccessControlsLoaded = true, ItLoginControlsLoaded = true }));
+            await File.WriteAllTextAsync(Path.Combine(Directory.GetParent(ServerProfile.Defaults().DataRoot)!.FullName, "manager-preview.json"), JsonSerializer.Serialize(new { Machine = Environment.MachineName, DesktopWindowLoaded = true, PreparationOnly = true, LocalInitializationDisabled = true, Version = "0.12.1", LanConnectionControlsLoaded = true, ConnectionGuideLoaded = true, SimpleLanControlsLoaded = true, DatabaseAccessControlsLoaded = true, ItLoginControlsLoaded = true, RoleRepairControlsLoaded = RepairStaffRolesButton != null, RoleRepairDisabledInPreview = RepairStaffRolesButton?.IsEnabled == false }));
             return;
         }
         if (profile.Prepared) await Guard(RefreshStatus);
@@ -180,6 +181,8 @@ public partial class MainWindow : Window
             await Guard(async () => { await controller.Stop(); await RefreshStatus(); });
     }
     async void CheckHealth(object sender, RoutedEventArgs e) => await Guard(RefreshStatus);
+    async void RepairStaffRoles(object sender,RoutedEventArgs e) { if(PreviewOnly)return; await Guard(async()=>{await controller.RepairStaffRoles();await RefreshStatus();}); }
+
     async void CreateAdmin(object sender, RoutedEventArgs e)
     {
         var email = AdminEmail.Text.Trim(); var password = AdminPassword.Password; AdminPassword.Clear();

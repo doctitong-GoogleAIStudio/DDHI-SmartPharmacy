@@ -26,6 +26,7 @@ public class ServerProfileTests {
    await using(var con=new Npgsql.NpgsqlConnection(controller.Connection("ddhi_runtime",secrets.RuntimePassword))){await con.OpenAsync();Assert.Equal("ddhi_runtime",await new Npgsql.NpgsqlCommand("SELECT current_user",con).ExecuteScalarAsync());Assert.False((bool)(await new Npgsql.NpgsqlCommand("SELECT rolsuper FROM pg_roles WHERE rolname=current_user",con).ExecuteScalarAsync())!);Assert.False((bool)(await new Npgsql.NpgsqlCommand("SELECT has_table_privilege(current_user,'\"AuditEvents\"','UPDATE')",con).ExecuteScalarAsync())!);}
    await controller.Bootstrap("manager-test@example.invalid","Test-only!Password123");await controller.Stop();await controller.Start();await Ready();
    await using(var con=new Npgsql.NpgsqlConnection(controller.Connection("ddhi_runtime",secrets.RuntimePassword))){await con.OpenAsync();Assert.Equal(1L,await new Npgsql.NpgsqlCommand("SELECT count(*) FROM \"AspNetUsers\"",con).ExecuteScalarAsync());}
+   await RoleUpgradeAssertions.Exercise(controller,p);await Ready();
    await LanConversionAssertions.Exercise(controller,p,Root);
    using(var cert=System.Security.Cryptography.X509Certificates.X509CertificateLoader.LoadPkcs12FromFile(p.CertificatePath,secrets.CertificatePassword)){Assert.True(cert.HasPrivateKey);Assert.True(cert.MatchesHostname("localhost"));}
    await SimpleLanAssertions.Exercise(controller,p,Root);
