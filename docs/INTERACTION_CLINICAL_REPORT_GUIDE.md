@@ -1,6 +1,6 @@
 # Seven-section clinical reports — deployment and clinical review
 
-Release components: client 0.11.0; API 0.9.0; Server Control/server installer 0.13.0. PostgreSQL remains 17.12. This is a hospital evaluation release.
+Release components: client 0.11.1; API 0.9.1; Server Control/server installer 0.13.1. PostgreSQL remains 17.12. This is a hospital evaluation release.
 
 ## Staff workflow
 
@@ -39,7 +39,7 @@ Only explicitly published cumulative participant patterns run locally. Current r
 
 1. On the **separate hospital server**, take an authenticated encrypted backup using the existing server tools. Preserve its password/key through the hospital's approved process and test a restore on an isolated machine. The development backup in this project's backups folder is not a backup of the hospital server.
 2. Record installed versions, current clinical publication, pairing identity, protected configuration and custom server paths. Stop the DDHI API/worker using Server Control. Install the new server package as Administrator, preserving ProgramData configuration, database and pairing identity. No API key is included or replaced in this release. PostgreSQL credentials are never distributed in the client.
-3. Start and verify server/database health. Install client 0.11.0 on the workstations, retaining their paired server identity. Check with an authorized restricted clinical interaction account that only the checker is accessible; printing remains a separate policy.
+3. Start and verify server/database health. Install client 0.11.1 on the workstations, retaining their paired server identity. Check with an authorized restricted clinical interaction account that only the checker is accessible; printing remains a separate policy.
 4. No relational database migration is introduced by this report upgrade. Existing immutable clinical-package JSON stores the optional structured report fields. Old packages remain accepted by the new version.
 5. For rollback, stop services and restore the previous application binaries/installers. **Before downgrading**, republish the previous clinical package that contains no new Report/CumulativeRules/extended source properties, or restore the verified pre-upgrade database. Old binaries reject new unknown package fields. A database restore discards post-backup changes and requires explicit hospital approval. Preserve all later activity and follow the hospital recovery plan. Do not overwrite ProgramData or delete database accounts.
 6. Confirm HTTPS/pairing and sign-in after upgrade/rollback. No firewall, hostname, certificate or password reset is required merely for this report feature. Existing LAN security continues unchanged.

@@ -65,9 +65,9 @@ def main():
     # hashes and historical scope rather than being relabelled as current/live proof.
     evidence = {}
     gates = {
-        'InteractionReportRelease.json': ['allAutomatedChecksPassed','sevenSectionPresentationPassed','officialLabelRegressionsPassed','nativeReportReviewed','printPagesReviewed','manualPagesReviewed','sourceProvenanceVerified','noAutomaticClinicalPublication'],
+        'InteractionReportRelease.json': ['medicineEntryRegressionPassed','singleClickCheckPassed','automaticSessionRenewalPassed','broaderMedicalReferenceContractPassed','allAutomatedChecksPassed','sevenSectionPresentationPassed','officialLabelRegressionsPassed','nativeReportReviewed','printPagesReviewed','manualPagesReviewed','sourceProvenanceVerified','noAutomaticClinicalPublication'],
         'BackupRestore.json': ['backupAuthenticated','restoreSucceeded','countsMatch'],
-        'PublishedServerSmoke.json': ['httpsHealth','testCertificatePinned','anonymousDenied','bootstrapSucceeded','staffAuthentication','catalogAndReceiving','auditChainValid','workerStarted'],
+        'PublishedServerSmoke.json': ['httpsHealth','testCertificatePinned','anonymousDenied','bootstrapSucceeded','staffAuthentication','accessTokenRefresh','catalogAndReceiving','auditChainValid','workerStarted'],
         'RoleUpgradeRuntime.json': ['automaticStartupRepair','explicitRepair','existingAccountsPreserved','existingAssignmentsPreserved','existingRoleIdsPreserved','protectedCredentialsUnchanged','runtimeRoleCatalogReadOnly','isolatedDatabase'],
         'CustomInteractionRuntime.json': ['publishedRuntimeRole','newRoleSeeded','designationLoaded','restrictedRoleDenied','externalCatalogNotRequired','settingsChangeAndRestoreWithoutDelete','referenceOnly'],
         'InstallerPayloadSmoke.json': ['clientPayloadVerified','serverPayloadVerified','serverSupplementalPayloadVerified'],
@@ -118,7 +118,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.13.0-seven-section-clinical-reports', 'components': {'client': '0.11.0', 'clientInstaller': '0.11.0', 'api': '0.9.0', 'worker': '0.4.0', 'serverControl': '0.13.0', 'serverInstaller': '0.13.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.13.1-checker-usability-and-session-renewal', 'components': {'client': '0.11.1', 'clientInstaller': '0.11.1', 'api': '0.9.1', 'worker': '0.4.0', 'serverControl': '0.13.1', 'serverInstaller': '0.13.1', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,
@@ -126,7 +126,7 @@ def main():
                        'sha256': sha(RELEASE / name)} for name in executables],
         'sourceSha256': sha(source_archive),
         'productionAccepted': False, 'liveCerebroEnabled': False,
-        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False, 'providerProtocol': 'clinical-report-v3', 'liveProviderProtocolAcceptance': 'Pending; prior protocol-v2 evidence is historical only', 'unapprovedClinicalReviewPackIncluded': True,
+        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False, 'providerProtocol': 'clinical-report-v4', 'liveProviderProtocolAcceptance': 'Pending; prior protocol-v2 evidence is historical only', 'unapprovedClinicalReviewPackIncluded': True,
         'cleanMachineInstallerAcceptance': False, 'physicalScannerAcceptance': False,
     }
     (RELEASE / 'Checksums/ReleaseVerification.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

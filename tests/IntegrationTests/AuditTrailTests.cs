@@ -49,7 +49,7 @@ public partial class WorkflowTests
         var result=await admin.GetFromJsonAsync<JsonElement>("/api/audit/sessions?computer=Audit-PC-");var row=result.GetProperty("rows").EnumerateArray().Single(x=>x.GetProperty("id").GetGuid()==id);Assert.Equal("00h 00m",row.GetProperty("observedDuration").GetString());Assert.Equal("",row.GetProperty("signedOut").GetString());Assert.Equal("Connected",row.GetProperty("status").GetString());
         await Post(reader,"sessions/"+id+"/end",new{});reader.DefaultRequestHeaders.Remove("X-Audit-Session");
         Assert.Equal(HttpStatusCode.Conflict,(await Raw(reader,"sessions/"+id+"/heartbeat",new{})).StatusCode);
-        using var scope=factory.Services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<PharmacyDb>();var saved=await db.UserSessions.SingleAsync(x=>x.Id==id);Assert.NotNull(saved.EndedAt);Assert.True(saved.ExpiresAt<=saved.CreatedAt.AddMinutes(20));
+        using var scope=factory.Services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<PharmacyDb>();var saved=await db.UserSessions.SingleAsync(x=>x.Id==id);Assert.NotNull(saved.EndedAt);Assert.InRange(saved.ExpiresAt-saved.CreatedAt,TimeSpan.FromHours(7.9),TimeSpan.FromHours(8));
     }
     [Fact] public async Task SessionCorrelationCannotBeForgedAndExpiredSessionCannotHeartbeat()
     {

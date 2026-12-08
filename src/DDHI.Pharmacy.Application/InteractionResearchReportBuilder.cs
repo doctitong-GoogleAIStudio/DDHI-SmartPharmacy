@@ -56,7 +56,7 @@ public static partial class InteractionReportBuilder
 
                 clinical?.PracticalRecommendation.Length>0?clinical.PracticalRecommendation:pair.Management.Length>0?pair.Management:"Obtain additional evidence and clinical review."};
 
-            additional.Add(new("research-"+additional.Count,"Research",[pair.Left,pair.Right],checkedSource?pair.Severity:"Unknown",authority,authority,pair.Summary,checkedSource?InteractionReportRules.Action(pair.Severity):"Verify this AI-generated concern against current official prescribing information.",texts.Select((text,i)=>new InteractionReportSection(i+1,InteractionReportRules.Headings[i],text,keys)).ToArray(),magnitude,doses,alternatives,refs));
+            additional.Add(new("research-"+additional.Count,"Research",[pair.Left,pair.Right],checkedSource?pair.Severity:"Unknown",authority,authority,pair.Summary,checkedSource?InteractionReportRules.Action(pair.Severity):"Review this AI-generated concern against current prescribing information and reliable medical references.",texts.Select((text,i)=>new InteractionReportSection(i+1,InteractionReportRules.Headings[i],text,keys)).ToArray(),magnitude,doses,alternatives,refs));
 
         }
 

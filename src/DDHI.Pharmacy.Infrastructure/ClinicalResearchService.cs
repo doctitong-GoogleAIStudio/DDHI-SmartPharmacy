@@ -12,7 +12,7 @@ namespace DDHI.Pharmacy.Infrastructure;
 // Research is isolated from clinical publications, mappings and dispensing rules.
 public sealed class ClinicalResearchService(string root,HttpClient client,Func<string> keyReader):IDisposable
 {
-    public static readonly string[] AllowedDomains=["dailymed.nlm.nih.gov","accessdata.fda.gov","fda.gov","ncbi.nlm.nih.gov","medlineplus.gov","nhs.uk","nice.org.uk","who.int","fda.gov.ph","doh.gov.ph"];
+    public static readonly string[] AllowedDomains=["dailymed.nlm.nih.gov","accessdata.fda.gov","fda.gov","ncbi.nlm.nih.gov","medlineplus.gov","nhs.uk","nice.org.uk","who.int","fda.gov.ph","doh.gov.ph","sps.nhs.uk","bnf.nice.org.uk","merckmanuals.com","msdmanuals.com","mayoclinic.org","clevelandclinic.org","mskcc.org","nejm.org","thelancet.com","bmj.com","jamanetwork.com","academic.oup.com","link.springer.com","nature.com","ascpt.onlinelibrary.wiley.com","liverpool-druginteractions.org","hiv-druginteractions.org","hep-druginteractions.org"];
     readonly ConcurrentDictionary<Guid,ClinicalResearchJob> jobs=new();
     readonly ConcurrentDictionary<string,Guid> pending=new();
     readonly SemaphoreSlim queue=new(2);readonly object sync=new();

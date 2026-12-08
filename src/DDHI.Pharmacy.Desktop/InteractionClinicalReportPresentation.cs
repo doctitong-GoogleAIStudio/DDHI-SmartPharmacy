@@ -21,7 +21,7 @@ public static class InteractionClinicalReportPresentation
         var root=new StackPanel();System.Windows.Documents.TextElement.SetFontSize(root,14);var header=new DockPanel();header.Children.Add(Logo());var title=new StackPanel();Heading(title,"DDHI Smart Pharmacy",20);Heading(title,"Drug Interaction Clinical Report",24);Line(title,$"{r.CheckedAt.ToOffset(TimeSpan.FromHours(8)):yyyy-MM-dd HH:mm:ss} Asia/Manila");header.Children.Add(title);root.Children.Add(header);
         Heading(root,InteractionReportRules.SeverityLabel(r.OverallSeverity),21,SeverityBrush(r.OverallSeverity));Line(root,r.RecommendedAction);
         Line(root,$"Medicines: {r.Medicines.Length} • Candidate pairs: {r.ExpectedPairs} • Evidence-supported pairs: {r.AssessedPairs} • Significant findings: {r.SignificantInteractions}");
-        Line(root,"Evidence confidence: "+r.EvidenceConfidence);Line(root,$"Clinical database: {r.DatabaseVersion} • Last published: {r.DatabaseUpdatedAt?.ToOffset(TimeSpan.FromHours(8)).ToString("yyyy-MM-dd HH:mm:ss")??"Not available"}");
+        Fold(root,"Evidence and database details",p=>{Line(p,"Evidence confidence: "+r.EvidenceConfidence);Line(p,$"Clinical database: {r.DatabaseVersion} • Last published: {r.DatabaseUpdatedAt?.ToOffset(TimeSpan.FromHours(8)).ToString("yyyy-MM-dd HH:mm:ss")??"Not available"}");});
         Line(root,"Medicines evaluated: "+string.Join("; ",r.Medicines.Select(m=>m.Name+(m.Brand.Length>0?" / "+m.Brand:""))));
         Fold(root,"Medication details",p=>Table(p,r.Medicines.Select(m=>new{Medicine=m.Name,m.Brand,m.Strength,m.Dosage,m.Frequency,m.Route,m.Duration,m.Indication,Identity=m.Resolved?"Resolved":"Unresolved"}).ToArray(),r.Medicines.Length));
         var summary=new StackPanel();root.Children.Add(summary);var reports=new StackPanel();
@@ -51,8 +51,8 @@ public static class InteractionClinicalReportPresentation
                 Line(panel,m.Medication+" / "+m.Parameter+": "+InteractionClinicalReportText.Number(m));
                 var max=f.Magnitudes.Where(x=>x.Unit==m.Unit&&x.Direction==m.Direction).Max(x=>x.Value);var width=max==0?0:(double)(m.Value/max)*260;
                 var bar=new Border{Width=260,Height=16,Background=Brushes.WhiteSmoke,HorizontalAlignment=HorizontalAlignment.Left,Child=new Border{Width=width,Height=16,Background=m.Direction=="Decrease"?Brushes.SlateBlue:Brushes.DarkOrange,HorizontalAlignment=HorizontalAlignment.Left}};panel.Children.Add(bar);
-                Line(panel,$"Unit: {m.Unit}; comparison: {m.Comparator}. Reference {m.Source}, {m.SourceSection}.");
-                Fold(panel,"Study details",p=>Line(p,$"Dose/frequency: {m.StudyDose}\nPopulation: {m.Population}\nConditions: {m.Conditions}\nConfidence interval: {(m.ConfidenceInterval.Length>0?m.ConfidenceInterval:"Not provided")}"));
+
+                Fold(panel,"Study details",p=>Line(p,$"Unit: {m.Unit}; comparison: {m.Comparator}. Reference {m.Source}, {m.SourceSection}.\nDose/frequency: {m.StudyDose}\nPopulation: {m.Population}\nConditions: {m.Conditions}\nConfidence interval: {(m.ConfidenceInterval.Length>0?m.ConfidenceInterval:"Not provided")}"));
             }}
             if(s.Number==4&&f.DosageAdvice.Length>0){Table(panel,f.DosageAdvice.Select(d=>new{Medication=d.Medication,Current_dosage=d.CurrentDosage,Recommended_dosage=d.RecommendedDosage,Clinical_justification=d.ClinicalJustification}).ToArray(),f.DosageAdvice.Length);foreach(var d in f.DosageAdvice)Line(panel,d.Medication+" — "+d.Conditions+"; references "+string.Join(", ",d.Sources));}
             if(s.Number==5&&f.Alternatives.Length>0){Table(panel,f.Alternatives.Select(a=>new{Alternative_medicine=a.Generic,Interaction_risk=a.Definition.InteractionRisk,Clinical_considerations=a.Definition.Considerations,DDHI_stock_availability=a.Status}).ToArray(),f.Alternatives.Length);

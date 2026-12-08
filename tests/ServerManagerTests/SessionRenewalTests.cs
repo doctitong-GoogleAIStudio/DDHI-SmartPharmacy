@@ -1,0 +1,17 @@
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Reflection;
+using DDHI.Pharmacy.Desktop;
+using Xunit;
+public class SessionRenewalTests
+{
+ const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic;
+ sealed class Handler:HttpMessageHandler{public int Requests;public string ExpectedPath="/auth/refresh";public TaskCompletionSource<HttpResponseMessage> Reply=new(TaskCreationOptions.RunContinuationsAsynchronously);protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r,CancellationToken c){Assert.Equal(ExpectedPath,r.RequestUri!.AbsolutePath);Requests++;return Reply.Task;}}
+ static(MainViewModel,Handler) Setup(){var vm=new MainViewModel();var h=new Handler();typeof(MainViewModel).GetProperty("Client")!.SetValue(vm,new HttpClient(h){BaseAddress=new Uri("https://localhost/")});vm.ApplyIdentity("staff@example.invalid",["Pharmacist"]);typeof(MainViewModel).GetField("refreshToken",Flags)!.SetValue(vm,"synthetic-refresh");typeof(MainViewModel).GetField("accessExpires",Flags)!.SetValue(vm,DateTimeOffset.UtcNow.AddMinutes(1));return(vm,h);}
+ static HttpResponseMessage Success()=>new(HttpStatusCode.OK){Content=JsonContent.Create(new{accessToken="synthetic-access",refreshToken="synthetic-next",expiresIn=1200})};
+ [Fact]public async Task ConcurrentRequestsRenewOnceAndKeepTheStaffIdentity(){var(vm,h)=Setup();try{var a=vm.RenewSession();var b=vm.RenewSession();h.Reply.SetResult(Success());await Task.WhenAll(a,b);Assert.Equal(1,h.Requests);Assert.Equal("staff@example.invalid",vm.StaffEmail);Assert.Equal("synthetic-access",vm.Client.DefaultRequestHeaders.Authorization!.Parameter);await vm.RenewSession();Assert.Equal(1,h.Requests);}finally{vm.ClearSession();vm.Client.Dispose();}}
+ [Theory][InlineData(false)][InlineData(true)]public async Task RenewalFromTheOldAccountCannotModifyTheNextSignIn(bool denied){var(vm,h)=Setup();try{var pending=vm.RenewSession();vm.ClearSession();vm.ApplyIdentity("next@example.invalid",["Read-Only User"]);h.Reply.SetResult(denied?new(HttpStatusCode.Unauthorized):Success());await pending;Assert.Equal("next@example.invalid",vm.StaffEmail);Assert.Null(vm.Client.DefaultRequestHeaders.Authorization);}finally{vm.ClearSession();vm.Client.Dispose();}}
+ [Theory][InlineData(false)][InlineData(true)]public async Task ADelayedUnauthorizedRequestCannotSignOutTheNextAccount(bool post){var(vm,h)=Setup();try{typeof(MainViewModel).GetField("refreshToken",Flags)!.SetValue(vm,"");h.ExpectedPath="/api/interaction/search";var pending=post?vm.Post("interaction/search",new{}):vm.Get("interaction/search");vm.ClearSession();vm.ApplyIdentity("next@example.invalid",["Read-Only User"]);h.Reply.SetResult(new(HttpStatusCode.Unauthorized));var error=await Assert.ThrowsAsync<InvalidOperationException>(()=>pending);Assert.IsNotType<StaffSessionEndedException>(error);Assert.Equal("next@example.invalid",vm.StaffEmail);}finally{vm.ClearSession();vm.Client.Dispose();}}
+ [Fact]public async Task RevokedRefreshEndsTheSessionButNetworkFailureDoesNot(){var(vm,h)=Setup();try{var pending=vm.RenewSession();h.Reply.SetResult(new(HttpStatusCode.Unauthorized));await Assert.ThrowsAsync<StaffSessionEndedException>(()=>pending);Assert.Empty(vm.StaffEmail);}finally{vm.Client.Dispose();}var(vm2,h2)=Setup();try{var pending=vm2.RenewSession();h2.Reply.SetException(new HttpRequestException("Synthetic offline"));await Assert.ThrowsAsync<HttpRequestException>(()=>pending);Assert.Equal("staff@example.invalid",vm2.StaffEmail);}finally{vm2.ClearSession();vm2.Client.Dispose();}}
+}

@@ -1,6 +1,6 @@
 # DDHI Drug Reference & Interaction Checker
 
-Client 0.11.0 / API 0.9.0 / Server Control and server installer 0.13.0. Foundation evaluation edition, 6 December 2026.
+Client 0.11.1 / API 0.9.1 / Server Control and server installer 0.13.1. Foundation evaluation edition, 6 December 2026.
 
 ## What this release provides
 
@@ -13,11 +13,11 @@ The user selected a governed workflow without a licensed clinical dataset. No ap
 1. Retain a verified independent encrypted database/configuration backup and the original server setup Windows account. Close pharmacy clients for the maintenance window.
 2. Install the matching server package over the existing installation. Do not initialize a new instance over existing data.
 3. Open Server Control as Administrator under the original setup account and choose Server status > Apply database updates. This now stops the owned server, creates an authenticated encrypted local pre-schema backup under its protected migration-backups folder, applies additive migrations and restarts. A backup failure stops the migration.
-4. Update all clients to 0.11.0. Older clients cannot silently bypass the new dispensing review gate.
+4. Update all clients to 0.11.1. Older clients cannot silently bypass the new dispensing review gate.
 5. Check health, existing accounts/catalog/stock and Audit Trail. Existing clinical/stock/audit history is retained. The idempotency-result field is widened to text without rewriting results.
 6. Initially clinical coverage is empty and manual handling of incomplete coverage is disabled. A Chief Pharmacist may enable Drug Reference > Database Administration > Hospital safety policy ONLY after obtaining the hospital's written medication-safety policy. Otherwise hold/escalate incomplete assessments. The development build never enables this policy on the hospital server.
 
-If assigning Clinical Interaction User reports that the role does not exist, install server 0.13.0 on the actual server. Open Server Control as Administrator under the original setup account, select Accounts > Repair staff roles, then retry the account change. Updating only a workstation does not update the server database. Normal server startup now restores missing role definitions without changing existing role assignments.
+If assigning Clinical Interaction User reports that the role does not exist, install server 0.13.1 on the actual server. Open Server Control as Administrator under the original setup account, select Accounts > Repair staff roles, then retry the account change. Updating only a workstation does not update the server database. Normal server startup now restores missing role definitions without changing existing role assignments.
 
 Automatic local migration backups use an encrypted archive and a CurrentUser DPAPI-protected key sidecar. Keep that folder and original Windows account protected. They support local authorized rollback, not independent off-site disaster recovery. Continue the existing portable backup/recovery procedure. Direct advanced CLI migrations require an independently verified backup; the automatic backup described above is the Server Control workflow.
 
@@ -85,7 +85,7 @@ Automated synthetic engineering tests cover import/permissions/approval separati
 
 ## Enable automatic research using your existing key
 
-1. Install server 0.13.0 and client 0.11.0. On the dedicated server open Server Control as Administrator using the original setup Windows account.
+1. Install server 0.13.1 and client 0.11.1. On the dedicated server open Server Control as Administrator using the original setup Windows account.
 2. Open Research setup. Enter the existing OpenAI API key directly in the password field. Do not put it in chat, connection files, source files or screenshots. Leave the field empty on later saves to retain the saved key.
 3. Keep or select an OpenAI GPT model supporting Responses, web search and structured output (default gpt-5.4). Enable automatic source-linked AI research and save. API/web-search charges apply to your OpenAI project; the application does not use your ChatGPT subscription as an API credential.
 4. On a workstation open Drug Reference, search for the generic and single-click it. Research gathers all 14 public reference topics in one request and caches them on the central server for seven days. Changing headers displays only the relevant topic and does not repeat the paid request. If the server was enabled after the client opened, refresh or choose Research selected medicine.
@@ -101,7 +101,7 @@ Implementation references: https://developers.openai.com/api/docs/guides/tools-w
 
 ## Research visibility and citation patch
 
-Client 0.11.0 and server 0.13.0 include fixes for the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
+Client 0.11.1 and server 0.13.1 include fixes for the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
 
 When no hospital-reviewed monograph exists, the available AI draft is shown first. No approved monograph describes the separate hospital-reviewed database; it does not mean the API research is empty. AI drafts remain unreviewed and cannot clear dispensing. Clicking the same medicine or Refresh after enabling research rechecks the server configuration and retries when needed. Working requests are shared instead of duplicated. Provider/key/model/quota/request-format errors are visible in the research banner.
 
@@ -123,7 +123,7 @@ Open Drug Reference > Drug Interaction Checker > Custom Medicine Check. Nurse-st
 
 ## Source checks and incomplete coverage
 
-The AI Research Assistant first searches allowed official sources, then the server retrieves cited HTML/XML/plain-text bodies and checks short supporting excerpts. An additional model request assesses whether that retrieved text supports the clinical assertions. A valid URL alone is insufficient. Failed retrieval, unsupported claims, conflicting evidence without qualification or an incomplete support review withholds source-checked status and keeps coverage UNKNOWN. OpenAI-generated reference guidance can still appear for clinician review, explicitly labelled AI reference only and not independently verified. This guidance never becomes an approved finding or dispensing clearance. This is engineering validation of source support, not independent clinical or pharmacist approval. PDF-only or inaccessible evidence cannot currently pass automatic body verification; any AI reference guidance remains unverified. Up to 12 source bodies and 40 concerns are reviewed within a bounded evidence budget; any remaining pairs stay explicitly unassessed.
+The AI Research Assistant first searches allowed prescribing, professional and peer-reviewed medical sources, then the server retrieves cited HTML/XML/plain-text bodies and checks short supporting excerpts. An additional model request assesses whether that retrieved text supports the clinical assertions. A valid URL alone is insufficient. Failed retrieval, unsupported claims, conflicting evidence without qualification or an incomplete support review withholds source-checked status and keeps coverage UNKNOWN. OpenAI-generated reference guidance can still appear for clinician review, explicitly labelled AI reference only and not independently verified. This guidance never becomes an approved finding or dispensing clearance. This is engineering validation of source support, not independent clinical or pharmacist approval. PDF-only or inaccessible evidence cannot currently pass automatic body verification; any AI reference guidance remains unverified. Up to 12 source bodies and 40 concerns are reviewed within a bounded evidence budget; any remaining pairs stay explicitly unassessed.
 
 Coverage and unresolved pairs lists missing identities and the pairs without sufficient evidence. Counts of source-supported AI concerns do not mean the other pairs are safe. Cancel research stops a queued/running custom request; jobs have a five-minute overall deadline. Completed private results remain available for 30 minutes. There is no silent paid retry. A custom job can make two charged provider requests, sharing the server's 20-request hourly limit with topic research. Patient-specific dose/context remains excluded from external research and its support-review request.
 
@@ -182,7 +182,7 @@ Only explicitly published cumulative participant patterns run locally. Current r
 
 1. On the **separate hospital server**, take an authenticated encrypted backup using the existing server tools. Preserve its password/key through the hospital's approved process and test a restore on an isolated machine. The development backup in this project's backups folder is not a backup of the hospital server.
 2. Record installed versions, current clinical publication, pairing identity, protected configuration and custom server paths. Stop the DDHI API/worker using Server Control. Install the new server package as Administrator, preserving ProgramData configuration, database and pairing identity. No API key is included or replaced in this release. PostgreSQL credentials are never distributed in the client.
-3. Start and verify server/database health. Install client 0.11.0 on the workstations, retaining their paired server identity. Check with an authorized restricted clinical interaction account that only the checker is accessible; printing remains a separate policy.
+3. Start and verify server/database health. Install client 0.11.1 on the workstations, retaining their paired server identity. Check with an authorized restricted clinical interaction account that only the checker is accessible; printing remains a separate policy.
 4. No relational database migration is introduced by this report upgrade. Existing immutable clinical-package JSON stores the optional structured report fields. Old packages remain accepted by the new version.
 5. For rollback, stop services and restore the previous application binaries/installers. **Before downgrading**, republish the previous clinical package that contains no new Report/CumulativeRules/extended source properties, or restore the verified pre-upgrade database. Old binaries reject new unknown package fields. A database restore discards post-backup changes and requires explicit hospital approval. Preserve all later activity and follow the hospital recovery plan. Do not overwrite ProgramData or delete database accounts.
 6. Confirm HTTPS/pairing and sign-in after upgrade/rollback. No firewall, hostname, certificate or password reset is required merely for this report feature. Existing LAN security continues unchanged.
@@ -203,3 +203,12 @@ No new paid provider or library is added. Existing OpenAI research settings and 
 - **Evidence confidence:** Source support and review status, separate from the seriousness of a possible effect.
 - **Conditional alternative:** A possible treatment option requiring indication and complete-list review plus clinical authorization.
 - **Unknown coverage:** Evidence or identity insufficient to assess; never equivalent to no interaction.
+
+
+## Medicine-entry and sign-in fixes (0.11.1 / 0.13.1)
+
+Medicine-name suggestions run in the background and keep the typing cursor available. A changed query cancels the older suggestion request. Click Check interactions once: the banner shows local checking, AI research and evidence review. Keep Include AI research selected to research the combination automatically when the server has its existing research key enabled.
+
+Research uses the existing OpenAI API for concise ChatGPT-style synthesis. Sources include professional medical references, specialist interaction resources and peer-reviewed journals as well as current prescribing information. Scientific references and study context remain collapsed. ChatGPT website conversations are not imported as verified clinical evidence. Unsupported figures, doses and safety conclusions are not invented. See CHECKER_USABILITY_AND_SESSION_UPDATE.md for source and deployment limits.
+
+The client automatically renews its short-lived login token. A new sign-in lasts up to eight hours, including while waiting for research. Manual sign-out, account access changes and the fixed shift deadline still require sign-in. Update both server and clients, then sign out and sign in once to replace old 20-minute sessions. Network interruption alone does not erase the signed-in identity.

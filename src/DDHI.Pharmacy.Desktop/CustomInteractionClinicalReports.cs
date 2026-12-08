@@ -16,6 +16,22 @@ public sealed partial class CustomInteractionView
     readonly List<Window> reportWindows=[];
     readonly TextBlock medicineCount=new(){Text="0 / 30 medicines",Margin=new Thickness(0,4,0,4)};
     readonly System.Windows.Threading.DispatcherTimer suggestionTimer=new(){Interval=TimeSpan.FromMilliseconds(600)};
+    CancellationTokenSource? suggestionCancellation;
+    int suggestionVersion;
+    void StopSuggestions(){suggestionTimer.Stop();suggestionVersion++;suggestionCancellation?.Cancel();suggestionCancellation?.Dispose();suggestionCancellation=null;}
+    async Task SuggestMedicines()
+    {
+        if(model==null||busy||query.Text.Trim().Length<2)return;
+        var vm=model;var g=generation;var searched=query.Text;var version=suggestionVersion;
+        suggestionCancellation=new CancellationTokenSource();var token=suggestionCancellation.Token;
+        try{
+            var result=await vm.Post("interaction/search",new InteractionSearch(searched,false),token);
+            if(token.IsCancellationRequested||version!=suggestionVersion||g!=generation||model!=vm||query.Text!=searched||busy)return;
+            candidates.ItemsSource=result.GetProperty("rows").Deserialize<InteractionCandidate[]>(Json);candidates.SelectedIndex=-1;
+            // Suggestions must never disable, refocus, or replace the medicine-name editor.
+        }catch(StaffSessionEndedException ex){if(g==generation&&model==vm){Reset();SessionEnded?.Invoke(ex.Message);}}
+        catch(Exception ex)when(ex is OperationCanceledException or System.Net.Http.HttpRequestException or InvalidOperationException or JsonException){/* Optional suggestions never interrupt typing or a foreground check. */}
+    }
     async Task LoadClinicalReport(Guid? jobId=null)
     {
         if(check==null||model==null)return;var g=generation;var vm=model;
@@ -27,8 +43,8 @@ public sealed partial class CustomInteractionView
         void Action(string text,Func<Task> handler,Panel parent){var b=new Button{Content=text};parent.Children.Add(b);b.Click+=async(_,_)=>await Guard(handler);}
         Action("Copy report",CopyClinicalReport,controls);Action("Export PDF",()=>PrintClinicalReport(true),controls);
         if(editor.Content is Panel editorBody){Action("Scan / enter barcode",BarcodeSearch,editorBody);Action("Import medication CSV",ImportMedications,editorBody);}
-        suggestionTimer.Tick+=async(_,_)=>{suggestionTimer.Stop();if(model!=null&&!busy&&query.Text.Trim().Length>=2)await Guard(()=>Search(false));};
-        query.TextChanged+=(_,_)=>{suggestionTimer.Stop();if(model!=null&&query.Text.Trim().Length>=2)suggestionTimer.Start();};
+        suggestionTimer.Tick+=async(_,_)=>{suggestionTimer.Stop();await SuggestMedicines();};
+        query.TextChanged+=(_,_)=>{StopSuggestions();candidates.ItemsSource=null;if(model!=null&&!busy&&query.Text.Trim().Length>=2)suggestionTimer.Start();};
     }
     Task OpenClinicalReadingWindow()
     {

@@ -75,16 +75,17 @@ app.Use(async(ctx,next)=>{if(ctx.User.Identity?.IsAuthenticated==true){var manag
 app.Use(AuditEndpoints.ObserveRequests);
 app.Use(CustomInteractionEndpoints.Enforce);
 app.UseAuthorization();
-app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.9.0",liveCerebro=false}));
+app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.9.1",liveCerebro=false}));
 app.MapPost("/auth/login",async(LoginInput r,UserManager<PharmacyUser> users,SignInManager<PharmacyUser> signIn,HttpContext ctx,InventoryService service)=>{
  var user=await users.FindByEmailAsync(r.Email);
  var check=user==null?null:await signIn.CheckPasswordSignInAsync(user,r.Password,true);if(check?.Succeeded!=true){await service.Record(new Actor(user?.Id??"Unknown account","",AuditEndpoints.Workstation(ctx),ctx.Connection.RemoteIpAddress?.ToString()??""),"Sign-in failed","","Invalid credentials or account unavailable.","Denied");return Results.Unauthorized();}
  var principal=await signIn.CreateUserPrincipalAsync(user!);((ClaimsIdentity)principal.Identity!).AddClaim(new Claim("ddhi:login",Guid.NewGuid().ToString()));
  var station=await new InteractionWorkstations(ctx.RequestServices.GetRequiredService<PharmacyDb>()).Find(InteractionWorkstations.Address(ctx.Connection.RemoteIpAddress));if(station!=null){((ClaimsIdentity)principal.Identity!).AddClaim(new Claim("ddhi:interactionOnly","true"));((ClaimsIdentity)principal.Identity!).AddClaim(new Claim("ddhi:stationAddress",station.Address));}
-((ClaimsIdentity)principal.Identity!).AddClaim(new Claim("ddhi:expires",DateTime.UtcNow.AddMinutes(20).ToString("O")));
+((ClaimsIdentity)principal.Identity!).AddClaim(new Claim("ddhi:expires",DateTime.UtcNow.AddHours(8).ToString("O")));
  await service.Execute(Guid.NewGuid().ToString(),new Actor(user!.Id,principal.FindFirstValue(ClaimTypes.Role)??"",AuditEndpoints.Workstation(ctx),ctx.Connection.RemoteIpAddress?.ToString()??""),new{Action="Successful sign-in"},()=>Task.FromResult<object>(new{authenticated=true}));
  await ctx.SignInAsync(IdentityConstants.BearerScheme,principal);return Results.Empty;
 }).RequireRateLimiting("login");
+SessionRefreshEndpoints.Map(app);
 var api=app.MapGroup("/api").RequireAuthorization();
 api.MapGet("/me",async(HttpContext c,PharmacyDb db)=>new{id=c.User.FindFirstValue(ClaimTypes.NameIdentifier),user=c.User.Identity?.Name,roles=c.User.FindAll(ClaimTypes.Role).Select(x=>x.Value),fullName=c.User.FindFirstValue("ddhi:full_name")??"",designation=c.User.FindFirstValue("ddhi:designation")??"",interactionOnly=await CustomInteractionEndpoints.Restricted(c,db),sourceAddress=InteractionWorkstations.Address(c.Connection.RemoteIpAddress)});
 CustomInteractionEndpoints.Map(api);

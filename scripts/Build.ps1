@@ -12,8 +12,8 @@ Copy-Item publish\windows-x64\* release\Client -Recurse -Force
 foreach ($project in @('Api','Worker','Tools')) { dotnet publish "src\DDHI.Pharmacy.$project" -c Release -r win-x64 --self-contained true -p:DebugType=None -m:1 -o "release\Server\$project"; Check }
 dotnet publish src\DDHI.Pharmacy.ServerManager -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -m:1 -o release\Server\Manager; Check
 & scripts\Stage-PostgreSQL.ps1
-dotnet test tests\ServerManagerTests -c Release --filter 'FullyQualifiedName!~AuditSessionClientTests' --logger "trx;LogFileName=ServerManagerTests.trx" --results-directory release\Tests -m:1 --disable-build-servers -p:DebugType=None; Check
-dotnet test tests\ServerManagerTests -c Release --no-build --filter 'FullyQualifiedName~AuditSessionClientTests' --logger "trx;LogFileName=ClientSessionTests.trx" --results-directory release\Tests; Check
+dotnet test tests\ServerManagerTests -c Release --filter 'FullyQualifiedName!~AuditSessionClientTests&FullyQualifiedName!~SessionRenewalTests' --logger "trx;LogFileName=ServerManagerTests.trx" --results-directory release\Tests -m:1 --disable-build-servers -p:DebugType=None; Check
+dotnet test tests\ServerManagerTests -c Release --no-build --filter 'FullyQualifiedName~AuditSessionClientTests|FullyQualifiedName~SessionRenewalTests' --logger "trx;LogFileName=ClientSessionTests.trx" --results-directory release\Tests; Check
 python scripts\Manuals.py; Check
 python scripts\Make-LanConnectionGuide.py; Check
 python scripts\Make-CompleteManual.py; Check

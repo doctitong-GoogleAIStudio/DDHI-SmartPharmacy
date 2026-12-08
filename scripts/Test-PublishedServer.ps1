@@ -67,6 +67,8 @@ try {
   return ($text|ConvertFrom-Json)
  }
  $token=Send-SmokePost 'auth/login' @{email=$env:DDHI_BOOTSTRAP_EMAIL;password=$env:DDHI_BOOTSTRAP_PASSWORD}
+ $token=Send-SmokePost 'auth/refresh' @{refreshToken=$token.refreshToken}
+ if([string]::IsNullOrWhiteSpace($token.accessToken) -or [string]::IsNullOrWhiteSpace($token.refreshToken) -or $token.expiresIn -lt 600){throw 'Published token renewal failed.'}
  $client.DefaultRequestHeaders.Authorization=[System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer',$token.accessToken)
  $client.DefaultRequestHeaders.Add('X-Workstation','published-server-smoke')
  $me=$client.GetAsync('api/me').GetAwaiter().GetResult()
@@ -106,7 +108,7 @@ try {
  $workerProcess=Start-Process -FilePath (Join-Path $PWD 'release\Server\Worker\DDHI.Pharmacy.Worker.exe') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $smokeRoot 'worker-stdout.log') -RedirectStandardError (Join-Path $smokeRoot 'worker-stderr.log')
  Start-Sleep -Seconds 3
  if ($workerProcess.HasExited) {throw 'Published worker exited unexpectedly.'}
- @{productionEnvironment=$true;httpsHealth=$true;testCertificatePinned=$true;anonymousDenied=$true;bootstrapSucceeded=$true;staffAuthentication=$true;catalogAndReceiving=$true;auditChainValid=$true;workerStarted=$true;database=$database;note='Isolated local smoke test; no hospital server or live Cerebro access.'} | ConvertTo-Json | Set-Content release\Tests\PublishedServerSmoke.json
+ @{productionEnvironment=$true;httpsHealth=$true;testCertificatePinned=$true;anonymousDenied=$true;bootstrapSucceeded=$true;staffAuthentication=$true;accessTokenRefresh=$true;catalogAndReceiving=$true;auditChainValid=$true;workerStarted=$true;database=$database;note='Isolated local smoke test; no hospital server or live Cerebro access.'} | ConvertTo-Json | Set-Content release\Tests\PublishedServerSmoke.json
  Get-Content release\Tests\PublishedServerSmoke.json
 } finally {
  if ($client) {$client.Dispose()}

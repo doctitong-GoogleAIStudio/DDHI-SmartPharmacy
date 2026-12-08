@@ -2,7 +2,7 @@
 
 Digos Doctors Hospital, Inc. | Developer: Vicente C. Cavalida Jr. MD
 
-Server Control 0.13.0, client 0.11.0, worker 0.4.0 and API 0.9.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
+Server Control 0.13.1, client 0.11.1, worker 0.4.0 and API 0.9.1 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
 
 ## Build
 
@@ -88,3 +88,6 @@ The official-label package in database/clinical-evidence is unapproved independe
 Client 0.11.0 / API 0.9.0 / Server Control and server installer 0.13.0 add seven-section reports, all ingredient-pair accounting, supported cumulative rules, source-linked charts, general dose guidance, conditional full-list alternatives, narrow stock snapshots, CSV/barcode input and policy-controlled copy/print/PDF. See [the report guide](docs/INTERACTION_CLINICAL_REPORT_GUIDE.md). Update the separate server first, then clients. Existing protected settings, pairing and dispensing safeguards remain.
 
 The database/clinical-evidence package is UNAPPROVED review material, never auto-published. Its ten pair scenarios and five multidrug patterns provide limited coverage, not hospital clinical acceptance. The new clinical-report-v3 provider contract is fixture-tested; live-v3 acceptance is pending. Prior v2 live verification is historical. No new paid service; existing AI/web-search charges apply.
+
+
+Checker usability and workstation session patch (8 December 2026): name suggestions keep typing enabled, stale lookups are cancelled, and one Check interactions click runs the local/AI report pipeline with progress. OpenAI research can use professional references and peer-reviewed medical sources beyond government sites. Study metadata stays collapsed. Automatic token renewal prevents the old 20-minute sign-out; new workstation sessions have a fixed eight-hour maximum. Update both server and clients, then sign in again. See [the patch guide](docs/CHECKER_USABILITY_AND_SESSION_UPDATE.md). Existing database, protected key configuration, clinical review and access controls remain in place.
