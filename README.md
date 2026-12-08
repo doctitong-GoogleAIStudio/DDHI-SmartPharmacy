@@ -2,7 +2,7 @@
 
 Digos Doctors Hospital, Inc. | Developer: Vicente C. Cavalida Jr. MD
 
-Server Control 0.12.0, client 0.10.0, worker 0.4.0 and API 0.8.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
+Server Control 0.13.0, client 0.11.0, worker 0.4.0 and API 0.9.0 form a hospital evaluation build. Source, tests, deployment scripts and verified release artifacts live permanently in this E: project. See docs/MASTER_SPECIFICATION.md for the requested target and release/Documentation/RELEASE_STATUS.md for implemented, tested, pending and blocked items. This release must not be represented as hospital-accepted or production-ready.
 
 ## Build
 
@@ -74,3 +74,17 @@ Clinical Interaction User accounts are checker-only. Administrator-approved, res
 Client 0.10.0 / API 0.8.0 / Server Control 0.12.0 extends Custom Medicine Check with a simple Concern / Review / Monitor report. Evidence and sources is collapsed by default. Source-body excerpts and an additional grounded AI support review are required for source-checked findings. OpenAI reference-only guidance remains available with an explicit unverified label when evidence is incomplete; checked coverage remains UNKNOWN. Coverage identifies every missing ingredient/name pair, and owner-bound cancellation stops queued/running work within a five-minute overall deadline. At most 12 source bodies and 40 concerns are reviewed per job. HTML/XML/plain-text retrieval is supported; PDF-only evidence remains unverified. This is not a validated clinical interaction dataset. Custom research can consume two provider requests under the shared 20/hour quota; only public medicine/finding/evidence content is sent. Existing key, database, role caps and dispensing boundaries remain in place. Update server and clients together; older unchecked research is withheld by the new client.
 
 OpenAI is the AI reference assistant. Concise reference-only guidance remains available when independent source support is incomplete, with an explicit unverified label and AI-rated severity. It is separate from source-checked findings, UNKNOWN coverage flags and approved hospital rules. Source excerpts and technical detail stay collapsed by default.
+
+
+## Seven-section clinical reports — 8 December 2026
+
+Client 0.11.0 / API 0.9.0 / Server Control and server installer 0.13.0 add structured interaction reports, all ingredient-pair accounting, supported cumulative rules, evidence-linked quantitative charts, general dose guidance, conditional whole-list alternative reassessment, narrow inventory snapshots, medicine-only CSV/barcode inputs and policy-controlled copy/print/PDF. See [the report guide](docs/INTERACTION_CLINICAL_REPORT_GUIDE.md). Update the separate server first and the clients next. Existing protected API configuration, database, pairing, roles and dispensing safeguards remain in place.
+
+The official-label package in database/clinical-evidence is unapproved independent-review material and is never auto-published. Ten pair scenarios and five multidrug patterns are covered in that limited review material; this is not comprehensive clinical coverage or hospital clinical acceptance. Source/document regression tests do not establish real-patient safety. The new clinical-report-v3 provider contract is fixture-tested; live-v3 acceptance remains pending because this development computer has no installed server research key. Prior v2 live verification is historical. No new paid service is introduced; existing AI/web-search costs apply.
+
+
+## Seven-section interaction reports (8 December 2026)
+
+Client 0.11.0 / API 0.9.0 / Server Control and server installer 0.13.0 add seven-section reports, all ingredient-pair accounting, supported cumulative rules, source-linked charts, general dose guidance, conditional full-list alternatives, narrow stock snapshots, CSV/barcode input and policy-controlled copy/print/PDF. See [the report guide](docs/INTERACTION_CLINICAL_REPORT_GUIDE.md). Update the separate server first, then clients. Existing protected settings, pairing and dispensing safeguards remain.
+
+The database/clinical-evidence package is UNAPPROVED review material, never auto-published. Its ten pair scenarios and five multidrug patterns provide limited coverage, not hospital clinical acceptance. The new clinical-report-v3 provider contract is fixture-tested; live-v3 acceptance is pending. Prior v2 live verification is historical. No new paid service; existing AI/web-search charges apply.

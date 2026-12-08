@@ -8,6 +8,11 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.lib import colors
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+pdfmetrics.registerFont(TTFont("ManualSans","C:/Windows/Fonts/arial.ttf"))
+pdfmetrics.registerFont(TTFont("ManualSans-Bold","C:/Windows/Fonts/arialbd.ttf"))
+pdfmetrics.registerFontFamily("ManualSans",normal="ManualSans",bold="ManualSans-Bold",italic="ManualSans",boldItalic="ManualSans-Bold")
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--source');parser.add_argument('--output');parser.add_argument('--title',default='Complete User Manual');options=parser.parse_args()
@@ -15,13 +20,13 @@ SOURCE=Path(options.source) if options.source else ROOT/'docs/COMPLETE_USER_MANU
 OUTPUT=Path(options.output) if options.output else ROOT/'docs/DDHI-SmartPharmacy-Complete-User-Manual.pdf'
 GREEN=colors.HexColor('#103D31');LIGHT=colors.HexColor('#E0F2E7');GRAY=colors.HexColor('#50665B')
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='ManualTitle',fontName='Helvetica-Bold',fontSize=31,leading=36,textColor=GREEN,spaceAfter=20))
-styles.add(ParagraphStyle(name='ManualH1',fontName='Helvetica-Bold',fontSize=21,leading=26,textColor=GREEN,spaceAfter=16,keepWithNext=True))
-styles.add(ParagraphStyle(name='ManualH2',fontName='Helvetica-Bold',fontSize=12.5,leading=16,textColor=GREEN,spaceBefore=11,spaceAfter=6,keepWithNext=True))
-styles.add(ParagraphStyle(name='ManualBody',fontName='Helvetica',fontSize=9.5,leading=14,spaceAfter=7,textColor=GREEN))
+styles.add(ParagraphStyle(name='ManualTitle',fontName='ManualSans-Bold',fontSize=31,leading=36,textColor=GREEN,spaceAfter=20))
+styles.add(ParagraphStyle(name='ManualH1',fontName='ManualSans-Bold',fontSize=21,leading=26,textColor=GREEN,spaceAfter=16,keepWithNext=True))
+styles.add(ParagraphStyle(name='ManualH2',fontName='ManualSans-Bold',fontSize=12.5,leading=16,textColor=GREEN,spaceBefore=11,spaceAfter=6,keepWithNext=True))
+styles.add(ParagraphStyle(name='ManualBody',fontName='ManualSans',fontSize=9.5,leading=14,spaceAfter=7,textColor=GREEN))
 styles.add(ParagraphStyle(name='ManualList',parent=styles['ManualBody'],leftIndent=13,firstLineIndent=-10,spaceAfter=6))
 styles.add(ParagraphStyle(name='ManualCell',parent=styles['ManualBody'],fontSize=8.7,leading=12,spaceAfter=0))
-styles.add(ParagraphStyle(name='ManualToc',fontName='Helvetica',fontSize=9.5,leading=12,leftIndent=0,firstLineIndent=0,spaceBefore=1,textColor=GREEN))
+styles.add(ParagraphStyle(name='ManualToc',fontName='ManualSans',fontSize=9.5,leading=12,leftIndent=0,firstLineIndent=0,spaceBefore=1,textColor=GREEN))
 
 def inline(text):
     text=escape(text)
@@ -29,10 +34,10 @@ def inline(text):
     return re.sub(r'`([^`]+)`',r'<font name="Courier" size="8.5">\1</font>',text)
 
 def furniture(canvas,doc):
-    w,h=A4;canvas.saveState();canvas.setFont('Helvetica',8);canvas.setFillColor(GRAY)
+    w,h=A4;canvas.saveState();canvas.setFont('ManualSans',8);canvas.setFillColor(GRAY)
     canvas.drawString(46,h-31,'DDHI SMART PHARMACY | '+options.title.upper())
     canvas.setStrokeColor(colors.HexColor('#B8D3C4'));canvas.line(46,h-40,w-46,h-40)
-    canvas.line(46,39,w-46,39);canvas.drawString(46,26,'Client 0.10.1 | Hospital evaluation | Digos Doctors Hospital, Inc.')
+    canvas.line(46,39,w-46,39);canvas.drawString(46,26,'Client 0.11.0 | Hospital evaluation | Digos Doctors Hospital, Inc.')
     canvas.drawRightString(w-46,26,str(doc.page));canvas.restoreState()
 
 class Manual(BaseDocTemplate):
@@ -50,7 +55,7 @@ story=[Spacer(1,25),Image(str(ROOT/'assets/branding/hospital-logo.png'),width=92
        Paragraph('DDHI Smart Pharmacy',styles['ManualTitle']),Paragraph(options.title,styles['ManualH1']),
        Paragraph('Governed clinical content, central screening, pharmacist review and dataset limitations.' if options.source else 'Every sidebar section, generic groups and brands, authorized substitution, patient discharge returns, governed drug reference and a glossary.',styles['ManualBody']),Spacer(1,18),
        Paragraph('Digos Doctors Hospital, Inc.',styles['ManualH2']),Paragraph('Developer: Vicente C. Cavalida Jr. MD',styles['ManualBody'])]
-cover=Table([[Paragraph('<b>CLIENT 0.10.1</b><br/>Server Control 0.12.1 | API 0.8.1<br/>6 December 2026',styles['ManualBody'])]],colWidths=[A4[0]-92])
+cover=Table([[Paragraph('<b>CLIENT 0.11.0</b><br/>Server Control 0.13.0 | API 0.9.0<br/>8 December 2026',styles['ManualBody'])]],colWidths=[A4[0]-92])
 cover.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),LIGHT),('BOX',(0,0),(-1,-1),.5,colors.HexColor('#B8D3C4')),('LEFTPADDING',(0,0),(-1,-1),14),('TOPPADDING',(0,0),(-1,-1),12),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
 story += [Spacer(1,18),cover,Spacer(1,22),Paragraph('Hospital evaluation edition',styles['ManualH2']),Paragraph('This manual explains software operation. It does not grant clinical, substitution, quality-release or billing authority. Live Cerebro posting and automatic patient refunds remain disabled. Hospital deployment and physical-device acceptance are pending.',styles['ManualBody']),NextPageTemplate('Body'),PageBreak(),Paragraph('Contents',styles['ManualH1'])]
 toc=TableOfContents();toc.levelStyles=[styles['ManualToc']];toc.dotsMinLevel=0;story += [toc]

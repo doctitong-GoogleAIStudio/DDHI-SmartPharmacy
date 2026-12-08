@@ -1,3 +1,9 @@
+# Current update: clinical reports (8 December 2026)
+
+Client 0.11.0 / API 0.9.0 / Server Control and server installer 0.13.0. Hospital evaluation. See INTERACTION_CLINICAL_REPORT_GUIDE.md and release/Tests/InteractionReportRelease.json for actual verification. Current release gates rerun all automated suites, published HTTPS/runtime checks, restored backup, new WPF reports and installer comparisons. Historical provider evidence keeps its original scope and hashes; live provider v3, clinical acceptance and clean dedicated-server acceptance remain pending. No automatic clinical publication or relational migration. Before binary downgrade, republish a compatible prior clinical package or use approved recovery: old binaries reject new JSON fields.
+
+## Previous release record
+
 # Release status - Server/installer 0.12.1 / client 0.10.1 / API 0.8.1
 
 Build date: 6 December 2026 (Asia/Manila).

@@ -6,7 +6,7 @@ public static class InteractionResearchCoverage
     public static InteractionResearchDraft WithReferenceGuidance(InteractionResearchDraft original,InteractionResearchDraft checkedDraft)
     {
         var supported=checkedDraft.Pairs.Where(x=>x.Status=="Concern"&&x.EvidenceStatus.StartsWith("Source excerpt matched; AI support review passed",StringComparison.Ordinal)).Select(Key).ToHashSet();
-        var guidance=original.Pairs.Where(x=>x.Status=="Concern"&&!supported.Contains(Key(x))).Select(x=>x with{Status="AIReference",EvidenceStatus="AI-generated reference guidance; supporting evidence not independently verified. Clinician review required.",Details=x.Details==null?null:x.Details with{OriginalClassification="",Evidence=[]}}).ToArray();
+        var guidance=original.Pairs.Where(x=>x.Status=="Concern"&&!supported.Contains(Key(x))).Select(x=>x with{Status="AIReference",EvidenceStatus="AI-generated reference guidance; supporting evidence not independently verified. Clinician review required.",Details=x.Details==null?null:x.Details with{OriginalClassification="",Evidence=[],ClinicalReport=null}}).ToArray();
         return checkedDraft with{ReferenceGuidance=guidance};
     }
     public static string[] Names(CustomCheckResult check)=>check.Medicines.SelectMany(x=>x.Resolved&&x.Ingredients.Length>0?x.Ingredients.Select(i=>i.Name):[x.Name]).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();

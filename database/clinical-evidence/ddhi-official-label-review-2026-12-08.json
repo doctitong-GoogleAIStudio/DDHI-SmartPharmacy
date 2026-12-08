@@ -1,0 +1,2857 @@
+{
+  "Schema": 1,
+  "Version": "DDHI-label-review-2026-12-08-UNAPPROVED",
+  "LicenseStatement": "UNAPPROVED CLINICAL REVIEW MATERIAL. Original factual synopses of the identified public official labels, not a licensed comprehensive interaction dataset. Source verification is not independent clinical approval. This file is never seeded or published automatically. Independent hospital pharmacist review, severity mapping, rights confirmation and publication authorization are required. No marketed brand, product registration, dose equivalence, complete coverage or patient-specific suitability is claimed.",
+  "Sources": [
+    {
+      "Key": "cilostazol",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Cilostazol prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=77e77eaf-5556-43ac-844e-c0e29f02fe07",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2025-09-04",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 77e77eaf-5556-43ac-844e-c0e29f02fe07; version 1; effective date 2025-09-04; source SHA256 04e95dfad68b365a44a774ed69c64da9eaa05c98e229f6cb6d92e9cd98a2664f",
+      "Section": "2.2, 4, 5.1, 5.2, 7.1, 12.3",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "clarithromycin",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Clarithromycin prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0a66646-6774-4fc6-9b26-a98c3a5df274",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-03-26",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL d0a66646-6774-4fc6-9b26-a98c3a5df274; version 5; effective date 2026-03-26; source SHA256 a755087aa2647a23a2200fa055af55f644d10eebd76bde6591d6727f2ec01a42",
+      "Section": "4.5, 5.4, 7",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "metronidazole",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Metronidazole prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ed090d4-363f-4e67-8ccd-e8c74a32e209",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2022-03-30",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 8ed090d4-363f-4e67-8ccd-e8c74a32e209; version 1; effective date 2022-03-30; source SHA256 ae9732ae978cb9178182a7df35b62255f55470314233a12b8fd289b6bc80a360",
+      "Section": "Drug Interactions: Warfarin and other Oral Anticoagulants",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "viagra",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Viagra prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2023-11-17",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e; version 6; effective date 2023-11-17; source SHA256 ce1c4b34bd3137d749b7aa8ff6adeac27eccfa659b40a58441af9d4219b43437",
+      "Section": "4.1, 7.1",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "bactrim",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Bactrim prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2024-12-30",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL f59d0c04-9c66-4d53-a0e1-cb55570deb62; version 18; effective date 2024-12-30; source SHA256 81e163ff50cd61ff8008990b11c29662ecddcbd960e638129d58e2539a99b1f6",
+      "Section": "Drug Interactions: Methotrexate",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "potassium-chloride",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Potassium Chloride prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9d68a40-75e3-4c5c-b5d7-1d6160527fa7",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-11-23",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL a9d68a40-75e3-4c5c-b5d7-1d6160527fa7; version 5; effective date 2026-11-23; source SHA256 46d6909e269ba65a5f44fb1b39f0e76bf376a1baf241874c2aa663e635dda36f",
+      "Section": "7.2",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "sertraline",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Sertraline prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd8a815e-88b7-4bef-9e32-6dbc735711a3",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-10-22",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL fd8a815e-88b7-4bef-9e32-6dbc735711a3; version 7; effective date 2026-10-22; source SHA256 46f9f301f7d032d981c9588f88c212f7fbe58294870a8a6e6dc5e2a3c2a6cdb3",
+      "Section": "5.2, 7.1",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "ciprofloxacin",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Ciprofloxacin prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cf7cc57-0577-3ec9-e063-6294a90ae4a9",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2024-07-11",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 1cf7cc57-0577-3ec9-e063-6294a90ae4a9; version 1; effective date 2024-07-11; source SHA256 f58127779d68a2c75b579d2576c052e86cbc41a51cfe586fd40e01149d446ebc",
+      "Section": "4.2, 7, 12.3",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "plavix",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Plavix prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2025-05-30",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL de8b0b67-eb25-4684-83b5-7ad785314227; version 5; effective date 2025-05-30; source SHA256 e2fa73bd4988cdadf1bba6978c0c37de17bcd532b55d72085ae1b52be9e9dfe8",
+      "Section": "7.2, 7.5, 7.7",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "digoxin",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Digoxin prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dba3b3f7-3ff2-4996-8653-b0e54a398bf9",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-11-30",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL dba3b3f7-3ff2-4996-8653-b0e54a398bf9; version 5; effective date 2026-11-30; source SHA256 ad82bbfe98995997e7dcf70e73804642ab028c46d7f4ead35a55455eebc13add",
+      "Section": "7.2",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "moxifloxacin",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Moxifloxacin prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=815d71cf-02de-4190-9bd1-3fdc67ef0f06",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-11-20",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 815d71cf-02de-4190-9bd1-3fdc67ef0f06; version 4; effective date 2026-11-20; source SHA256 508e7ca7b560c03ae05cda4d4e88a5bbd47652717cf83f259541bdd84a89073d",
+      "Section": "5.6",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "prograf",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Prograf prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2023-08-25",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 7f667de1-9dfa-4bd6-8ba0-15ee2d78873b; version 30; effective date 2023-08-25; source SHA256 a87b7fdf7e2f542ebcec779fc2dcf575c6432a6a84262a322b6976cdb398e89f",
+      "Section": "5.5",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "oxycontin",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Oxycontin prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bfdfe235-d717-4855-a3c8-a13d26dadede",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-06-24",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL bfdfe235-d717-4855-a3c8-a13d26dadede; version 44; effective date 2026-06-24; source SHA256 9bda5469e52f775c1e1d3a74da28301ff37e61414b4ebe2e76fc30246193d495",
+      "Section": "Boxed warning, 5.3",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "diazepam",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Diazepam prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f799120-0d08-47cd-8183-a98f0267c845",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-11-05",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 2f799120-0d08-47cd-8183-a98f0267c845; version 3; effective date 2026-11-05; source SHA256 69b0081bb50499ad942adbfe3f8d104771bc0c5a6ace3bb66787842602c8ff4a",
+      "Section": "Boxed warning",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "lorazepam",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Lorazepam prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=93f047e2-1c32-4496-9904-29f2fd570636",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-12-01",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 93f047e2-1c32-4496-9904-29f2fd570636; version 1; effective date 2026-12-01; source SHA256 1901c188d0cd8aad516dd2b4048f0d3008f72b31bc7e033f2207e5268a926975",
+      "Section": "Boxed warning",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "zithromax",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Zithromax prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-07-24",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL db52b91e-79f7-4cc1-9564-f2eee8e31c45; version 49; effective date 2026-07-24; source SHA256 29cbeff145cf9791b6a6b2b96e1f99a146f8279477df06bce17f641326058214",
+      "Section": "1, 5.4, 7",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "amoxicillin",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Amoxicillin prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2700df91-c5ef-4931-9ad7-a3c1c146ccac",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-11-10",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 2700df91-c5ef-4931-9ad7-a3c1c146ccac; version 8; effective date 2026-11-10; source SHA256 edba3a02fb6c0d471c96ea628f1f487c2765be39c697e6f17992ee3e99a2bfe7",
+      "Section": "1, 4, 5",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "doxycycline",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Doxycycline prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe8dd6d2-46b6-4987-8441-1b5a16b15bb4",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-12-01",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL fe8dd6d2-46b6-4987-8441-1b5a16b15bb4; version 2; effective date 2026-12-01; source SHA256 1fd1b1cbabfa023cf6493cc6da892eb74c9769328aeefd31f2965da6980bd6dc",
+      "Section": "Indications and Usage, Contraindications, Warnings",
+      "VerifiedDate": "2026-12-08"
+    },
+    {
+      "Key": "cefuroxime",
+      "Organization": "DailyMed / U.S. National Library of Medicine; manufacturer prescribing label",
+      "Document": "Cefuroxime prescribing information (specific SPL version)",
+      "Url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2af8f061-c0e1-3a1c-e054-00144ff8d46c",
+      "LicenseBasis": "Original factual synopsis with source links for hospital review; no proprietary interaction database or full label body redistributed. Hospital must confirm permitted use and clinical applicability before publication.",
+      "RevisionDate": "2026-11-11",
+      "RetrievedDate": "2026-12-08",
+      "OriginalIdentifier": "SPL 2af8f061-c0e1-3a1c-e054-00144ff8d46c; version 25; effective date 2026-11-11; source SHA256 e90bafdfe9c5a854b7435852b6b2e78ebd5a526a7d22ae019a005b6a64fcb8ca",
+      "Section": "1, 4, 5",
+      "VerifiedDate": "2026-12-08"
+    }
+  ],
+  "Ingredients": [
+    {
+      "Key": "erythromycin",
+      "Name": "Erythromycin",
+      "Synonyms": []
+    },
+    {
+      "Key": "cilostazol",
+      "Name": "Cilostazol",
+      "Synonyms": []
+    },
+    {
+      "Key": "clarithromycin",
+      "Name": "Clarithromycin",
+      "Synonyms": []
+    },
+    {
+      "Key": "simvastatin",
+      "Name": "Simvastatin",
+      "Synonyms": []
+    },
+    {
+      "Key": "warfarin",
+      "Name": "Warfarin",
+      "Synonyms": []
+    },
+    {
+      "Key": "metronidazole",
+      "Name": "Metronidazole",
+      "Synonyms": []
+    },
+    {
+      "Key": "sildenafil",
+      "Name": "Sildenafil",
+      "Synonyms": []
+    },
+    {
+      "Key": "nitroglycerin",
+      "Name": "Nitroglycerin",
+      "Synonyms": [
+        "Glyceryl trinitrate"
+      ]
+    },
+    {
+      "Key": "methotrexate",
+      "Name": "Methotrexate",
+      "Synonyms": []
+    },
+    {
+      "Key": "trimethoprim",
+      "Name": "Trimethoprim",
+      "Synonyms": []
+    },
+    {
+      "Key": "sulfamethoxazole",
+      "Name": "Sulfamethoxazole",
+      "Synonyms": []
+    },
+    {
+      "Key": "spironolactone",
+      "Name": "Spironolactone",
+      "Synonyms": []
+    },
+    {
+      "Key": "potassium-chloride",
+      "Name": "Potassium chloride",
+      "Synonyms": []
+    },
+    {
+      "Key": "tramadol",
+      "Name": "Tramadol",
+      "Synonyms": []
+    },
+    {
+      "Key": "sertraline",
+      "Name": "Sertraline",
+      "Synonyms": []
+    },
+    {
+      "Key": "ciprofloxacin",
+      "Name": "Ciprofloxacin",
+      "Synonyms": []
+    },
+    {
+      "Key": "tizanidine",
+      "Name": "Tizanidine",
+      "Synonyms": []
+    },
+    {
+      "Key": "clopidogrel",
+      "Name": "Clopidogrel",
+      "Synonyms": []
+    },
+    {
+      "Key": "omeprazole",
+      "Name": "Omeprazole",
+      "Synonyms": []
+    },
+    {
+      "Key": "digoxin",
+      "Name": "Digoxin",
+      "Synonyms": []
+    },
+    {
+      "Key": "amiodarone",
+      "Name": "Amiodarone",
+      "Synonyms": []
+    },
+    {
+      "Key": "moxifloxacin",
+      "Name": "Moxifloxacin",
+      "Synonyms": []
+    },
+    {
+      "Key": "sotalol",
+      "Name": "Sotalol",
+      "Synonyms": []
+    },
+    {
+      "Key": "aspirin",
+      "Name": "Aspirin",
+      "Synonyms": []
+    },
+    {
+      "Key": "fentanyl",
+      "Name": "Fentanyl",
+      "Synonyms": []
+    },
+    {
+      "Key": "oxycodone",
+      "Name": "Oxycodone",
+      "Synonyms": []
+    },
+    {
+      "Key": "diazepam",
+      "Name": "Diazepam",
+      "Synonyms": []
+    },
+    {
+      "Key": "lorazepam",
+      "Name": "Lorazepam",
+      "Synonyms": []
+    },
+    {
+      "Key": "tacrolimus",
+      "Name": "Tacrolimus",
+      "Synonyms": []
+    },
+    {
+      "Key": "amphotericin-b",
+      "Name": "Amphotericin B",
+      "Synonyms": []
+    },
+    {
+      "Key": "cisplatin",
+      "Name": "Cisplatin",
+      "Synonyms": []
+    },
+    {
+      "Key": "azithromycin",
+      "Name": "Azithromycin",
+      "Synonyms": []
+    },
+    {
+      "Key": "amoxicillin",
+      "Name": "Amoxicillin",
+      "Synonyms": []
+    },
+    {
+      "Key": "doxycycline",
+      "Name": "Doxycycline",
+      "Synonyms": []
+    },
+    {
+      "Key": "cefuroxime",
+      "Name": "Cefuroxime",
+      "Synonyms": []
+    },
+    {
+      "Key": "pantoprazole",
+      "Name": "Pantoprazole",
+      "Synonyms": []
+    }
+  ],
+  "Drugs": [
+    {
+      "Key": "generic-erythromycin",
+      "Name": "Erythromycin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "erythromycin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-cilostazol",
+      "Name": "Cilostazol",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "cilostazol",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-clarithromycin",
+      "Name": "Clarithromycin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "clarithromycin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-simvastatin",
+      "Name": "Simvastatin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "simvastatin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-warfarin",
+      "Name": "Warfarin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "warfarin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-metronidazole",
+      "Name": "Metronidazole",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "metronidazole",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-sildenafil",
+      "Name": "Sildenafil",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "sildenafil",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-nitroglycerin",
+      "Name": "Nitroglycerin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "nitroglycerin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-methotrexate",
+      "Name": "Methotrexate",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "methotrexate",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-trimethoprim",
+      "Name": "Trimethoprim",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "trimethoprim",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-sulfamethoxazole",
+      "Name": "Sulfamethoxazole",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "sulfamethoxazole",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-spironolactone",
+      "Name": "Spironolactone",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "spironolactone",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-potassium-chloride",
+      "Name": "Potassium chloride",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "potassium-chloride",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-tramadol",
+      "Name": "Tramadol",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "tramadol",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-sertraline",
+      "Name": "Sertraline",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "sertraline",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-ciprofloxacin",
+      "Name": "Ciprofloxacin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "ciprofloxacin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-tizanidine",
+      "Name": "Tizanidine",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "tizanidine",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-clopidogrel",
+      "Name": "Clopidogrel",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "clopidogrel",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-omeprazole",
+      "Name": "Omeprazole",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "omeprazole",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-digoxin",
+      "Name": "Digoxin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "digoxin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-amiodarone",
+      "Name": "Amiodarone",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "amiodarone",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-moxifloxacin",
+      "Name": "Moxifloxacin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "moxifloxacin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-sotalol",
+      "Name": "Sotalol",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "sotalol",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-aspirin",
+      "Name": "Aspirin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "aspirin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-fentanyl",
+      "Name": "Fentanyl",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "fentanyl",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-oxycodone",
+      "Name": "Oxycodone",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "oxycodone",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-diazepam",
+      "Name": "Diazepam",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "diazepam",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-lorazepam",
+      "Name": "Lorazepam",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "lorazepam",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-tacrolimus",
+      "Name": "Tacrolimus",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "tacrolimus",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-amphotericin-b",
+      "Name": "Amphotericin B",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "amphotericin-b",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-cisplatin",
+      "Name": "Cisplatin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "cisplatin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-azithromycin",
+      "Name": "Azithromycin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "azithromycin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-amoxicillin",
+      "Name": "Amoxicillin",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "amoxicillin",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-doxycycline",
+      "Name": "Doxycycline",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "doxycycline",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-cefuroxime",
+      "Name": "Cefuroxime",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "cefuroxime",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-pantoprazole",
+      "Name": "Pantoprazole",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "pantoprazole",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": []
+    },
+    {
+      "Key": "generic-tmp-smx",
+      "Name": "Trimethoprim / sulfamethoxazole",
+      "Strength": "Not established",
+      "Form": "Not established",
+      "Route": "Not established",
+      "Ingredients": [
+        {
+          "Ingredient": "trimethoprim",
+          "Amount": null,
+          "Unit": ""
+        },
+        {
+          "Ingredient": "sulfamethoxazole",
+          "Amount": null,
+          "Unit": ""
+        }
+      ],
+      "Classes": [],
+      "Synonyms": [
+        "Co-trimoxazole",
+        "TMP/SMX"
+      ]
+    }
+  ],
+  "Products": [],
+  "Packages": [],
+  "Monographs": [
+    {
+      "ClinicalDrug": "generic-cilostazol",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Cilostazol. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "cilostazol"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Erythromycin inhibits CYP3A4-mediated cilostazol metabolism, increasing parent and specified metabolite exposure. Increased exposure may worsen cilostazol adverse effects, including palpitations, tachycardia and hypotension; the label also warns about bleeding disorders. If coadministration is clinically required, use the label dose reduction with prescriber authorization. Consider an indication-appropriate antibiotic only after full review.",
+          "Sources": [
+            "cilostazol"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Cilostazol is contraindicated in heart failure of any severity. Review cardiac history, bleeding, and other CYP3A4/CYP2C19 inhibitors.",
+          "Sources": [
+            "cilostazol"
+          ]
+        }
+      ],
+      "Sources": [
+        "cilostazol"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-clarithromycin",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Clarithromycin. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "clarithromycin"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Clarithromycin inhibits CYP3A metabolism of simvastatin. Increased statin exposure can cause myopathy and rhabdomyolysis. Avoid concurrent use. If clarithromycin is essential, the label directs suspension of simvastatin during treatment; changes require prescriber authorization.",
+          "Sources": [
+            "clarithromycin"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Review renal function, other interacting medicines and the need for antimicrobial/statin therapy.",
+          "Sources": [
+            "clarithromycin"
+          ]
+        }
+      ],
+      "Sources": [
+        "clarithromycin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-metronidazole",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Metronidazole. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "metronidazole"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Metronidazole potentiates warfarin and other coumarin oral anticoagulants; the cited paragraph does not quantify the mechanism. Prolonged prothrombin time and increased bleeding risk. Monitor PT/INR carefully and adjust anticoagulation only under the responsible clinician. No fixed percentage dose reduction is established in the cited paragraph.",
+          "Sources": [
+            "metronidazole"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Baseline INR, hepatic function, diet and other bleeding-risk medicines require review.",
+          "Sources": [
+            "metronidazole"
+          ]
+        }
+      ],
+      "Sources": [
+        "metronidazole"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-sildenafil",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Sildenafil. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "viagra"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Sildenafil potentiates the hypotensive effects of nitrates through the nitric oxide/cGMP pathway. Potentially dangerous hypotension. Avoid concomitant organic nitrates or nitrites in any form. Do not invent a safe interval from this checker.",
+          "Sources": [
+            "viagra"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Review all nitrate products, including as-needed medicines. Patient timing and clearance are not assumed.",
+          "Sources": [
+            "viagra"
+          ]
+        }
+      ],
+      "Sources": [
+        "viagra"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-sulfamethoxazole",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Sulfamethoxazole. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "bactrim"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Sulfonamides can displace methotrexate from protein binding and compete for renal transport, increasing free methotrexate. Increased methotrexate exposure and toxicity. Avoid concurrent methotrexate and TMP/SMX as directed by the cited label; obtain a clinical alternative for the actual indication.",
+          "Sources": [
+            "bactrim"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Combination product expansion identifies sulfamethoxazole. A separate trimethoprim-only rule is not established by this particular paragraph.",
+          "Sources": [
+            "bactrim"
+          ]
+        }
+      ],
+      "Sources": [
+        "bactrim"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-potassium-chloride",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Potassium chloride. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "potassium-chloride"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Spironolactone reduces potassium excretion; potassium supplementation can increase the retained potassium load. Hyperkalemia, potentially with serious cardiac consequences. Review the clinical need for supplementation and monitor serum potassium closely. The cited current label does not classify this exact pair as an absolute contraindication.",
+          "Sources": [
+            "potassium-chloride"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Renal impairment and additional potassium-raising medicines require review. Do not assume a normal baseline potassium.",
+          "Sources": [
+            "potassium-chloride"
+          ]
+        }
+      ],
+      "Sources": [
+        "potassium-chloride"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-sertraline",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Sertraline. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "sertraline"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Concomitant serotonergic medicines can increase serotonergic toxicity. Serotonin syndrome, including mental-state, autonomic and neuromuscular changes; seizures may occur. Review the need for combined serotonergic treatment and counsel about symptoms; suspected syndrome requires prompt clinical management.",
+          "Sources": [
+            "sertraline"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Other serotonergic medicines and treatment initiation or dose escalation require review.",
+          "Sources": [
+            "sertraline"
+          ]
+        }
+      ],
+      "Sources": [
+        "sertraline"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-ciprofloxacin",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Ciprofloxacin. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "ciprofloxacin"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "Ciprofloxacin inhibits CYP1A2-mediated tizanidine metabolism. Potentiated hypotension and sedation. Avoid concomitant administration; select clinically appropriate treatment with the prescriber.",
+          "Sources": [
+            "ciprofloxacin"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Do not interpret the study ratios as a quantified probability of harm or a dose-adjustment formula.",
+          "Sources": [
+            "ciprofloxacin"
+          ]
+        }
+      ],
+      "Sources": [
+        "ciprofloxacin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-clopidogrel",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Clopidogrel. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "plavix"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "CYP2C19 inhibition reduces formation of clopidogrel active metabolite and reduces platelet inhibition. Reduced antiplatelet activity may compromise the intended treatment effect. Avoid concomitant omeprazole. Separating administration by 12 hours did not prevent the effect in the cited label.",
+          "Sources": [
+            "plavix"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "Do not stop antiplatelet treatment without the responsible prescriber.",
+          "Sources": [
+            "plavix"
+          ]
+        }
+      ],
+      "Sources": [
+        "plavix"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    },
+    {
+      "ClinicalDrug": "generic-digoxin",
+      "Sections": [
+        {
+          "Heading": "Identification",
+          "Text": "Digoxin. Generic identity reference only. Marketed brand, strength, formulation and registration are not established by this record. This is a limited interaction synopsis; other monograph topics remain UNKNOWN.",
+          "Sources": [
+            "digoxin"
+          ]
+        },
+        {
+          "Heading": "Interactions",
+          "Text": "The digoxin label identifies increased serum digoxin concentration with amiodarone; the cited row does not fully specify a mechanism. Digoxin toxicity, including cardiac rhythm and extracardiac adverse effects. Measure serum digoxin before the interacting medicine and continue monitoring. The label advises an approximate 30–50% dose reduction or frequency modification, individually authorized.",
+          "Sources": [
+            "digoxin"
+          ]
+        },
+        {
+          "Heading": "Precautions",
+          "Text": "The reported 70% is a serum-concentration increase, not Cmax or AUC; the label lists AUC data as unavailable.",
+          "Sources": [
+            "digoxin"
+          ]
+        }
+      ],
+      "Sources": [
+        "digoxin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08"
+    }
+  ],
+  "Rules": [
+    {
+      "Key": "erythromycin--cilostazol",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "erythromycin",
+      "RightKind": "Ingredient",
+      "Right": "cilostazol",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: dose reduction with CYP3A4 inhibitors; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Increased exposure may worsen cilostazol adverse effects, including palpitations, tachycardia and hypotension; the label also warns about bleeding disorders.",
+      "Mechanism": "Erythromycin inhibits CYP3A4-mediated cilostazol metabolism, increasing parent and specified metabolite exposure.",
+      "Consequences": "Increased exposure may worsen cilostazol adverse effects, including palpitations, tachycardia and hypotension; the label also warns about bleeding disorders.",
+      "Management": "If coadministration is clinically required, use the label dose reduction with prescriber authorization. Consider an indication-appropriate antibiotic only after full review.",
+      "Monitoring": "Review blood pressure, pulse, bleeding symptoms and adverse effects.",
+      "Sources": [
+        "cilostazol",
+        "zithromax",
+        "amoxicillin",
+        "doxycycline",
+        "cefuroxime"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [
+          {
+            "Medication": "Cilostazol",
+            "Parameter": "Cmax",
+            "Value": 47,
+            "Unit": "%",
+            "Direction": "Increase",
+            "Comparator": "Without the interacting medicine",
+            "StudyDose": "Erythromycin 500 mg every 8 hours with a single cilostazol 100 mg dose",
+            "Population": "Not specified in the cited interaction paragraph",
+            "Conditions": "Reported pharmacokinetic observation; not a quantified adverse-event risk.",
+            "Source": "cilostazol",
+            "SourceSection": "12.3 Pharmacokinetics: Erythromycin",
+            "ConfidenceInterval": "Not reported in the cited interaction paragraph"
+          },
+          {
+            "Medication": "Cilostazol",
+            "Parameter": "AUC",
+            "Value": 73,
+            "Unit": "%",
+            "Direction": "Increase",
+            "Comparator": "Without the interacting medicine",
+            "StudyDose": "Erythromycin 500 mg every 8 hours with a single cilostazol 100 mg dose",
+            "Population": "Not specified in the cited interaction paragraph",
+            "Conditions": "Reported pharmacokinetic observation; not a quantified adverse-event risk.",
+            "Source": "cilostazol",
+            "SourceSection": "12.3 Pharmacokinetics: Erythromycin",
+            "ConfidenceInterval": "Not reported in the cited interaction paragraph"
+          },
+          {
+            "Medication": "4′-trans-hydroxy-cilostazol",
+            "Parameter": "AUC",
+            "Value": 141,
+            "Unit": "%",
+            "Direction": "Increase",
+            "Comparator": "Without the interacting medicine",
+            "StudyDose": "Erythromycin 500 mg every 8 hours with a single cilostazol 100 mg dose",
+            "Population": "Not specified in the cited interaction paragraph",
+            "Conditions": "Active metabolite; not cilostazol parent AUC and not the other dehydro metabolite.",
+            "Source": "cilostazol",
+            "SourceSection": "12.3 Pharmacokinetics: Erythromycin",
+            "ConfidenceInterval": "Not reported in the cited interaction paragraph"
+          }
+        ],
+        "DosageAdvice": [
+          {
+            "Ingredient": "cilostazol",
+            "Recommendation": "50 mg twice daily when coadministered with the specified CYP3A4/CYP2C19 inhibitors.",
+            "Justification": "The label recommends reduced dosing because inhibitor coadministration increases exposure.",
+            "Sources": [
+              "cilostazol"
+            ],
+            "SourceSection": "2.2 Dosage Reduction with CYP3A4 Inhibitors and CYP2C19 Inhibitors",
+            "Conditions": "General adult label guidance only. Heart failure remains a contraindication; current patient dose is not assumed."
+          }
+        ],
+        "Alternatives": [
+          {
+            "ReplacesIngredient": "erythromycin",
+            "AlternativeIngredient": "azithromycin",
+            "Indication": "Only if the diagnosed infection, organism and susceptibility match the cited alternative label indications.",
+            "InteractionRisk": "The cilostazol label does not establish this alternative as an equivalent or interaction-free replacement.",
+            "Considerations": "Prescriber and pharmacist must compare indication, dose, formulation, allergies and every remaining medicine.",
+            "Contraindications": "Review the alternative label contraindications and patient factors; suitability is not established here.",
+            "Advantages": "Provides a different antimicrobial option when specifically appropriate to the infection.",
+            "Limitations": "QT prolongation and other interactions still require review; it is not automatically a safer substitute. No comparative superiority is established by these sources.",
+            "Sources": [
+              "cilostazol",
+              "zithromax"
+            ],
+            "Classification": "Conditional antibiotic option; not an automatic substitution"
+          },
+          {
+            "ReplacesIngredient": "erythromycin",
+            "AlternativeIngredient": "amoxicillin",
+            "Indication": "Only if the diagnosed infection, organism and susceptibility match the cited alternative label indications.",
+            "InteractionRisk": "The cilostazol label does not establish this alternative as an equivalent or interaction-free replacement.",
+            "Considerations": "Prescriber and pharmacist must compare indication, dose, formulation, allergies and every remaining medicine.",
+            "Contraindications": "Review the alternative label contraindications and patient factors; suitability is not established here.",
+            "Advantages": "Provides a different antimicrobial option when specifically appropriate to the infection.",
+            "Limitations": "Requires a susceptible pathogen, suitable infection site and beta-lactam allergy review. No comparative superiority is established by these sources.",
+            "Sources": [
+              "cilostazol",
+              "amoxicillin"
+            ],
+            "Classification": "Conditional antibiotic option; not an automatic substitution"
+          },
+          {
+            "ReplacesIngredient": "erythromycin",
+            "AlternativeIngredient": "doxycycline",
+            "Indication": "Only if the diagnosed infection, organism and susceptibility match the cited alternative label indications.",
+            "InteractionRisk": "The cilostazol label does not establish this alternative as an equivalent or interaction-free replacement.",
+            "Considerations": "Prescriber and pharmacist must compare indication, dose, formulation, allergies and every remaining medicine.",
+            "Contraindications": "Review the alternative label contraindications and patient factors; suitability is not established here.",
+            "Advantages": "Provides a different antimicrobial option when specifically appropriate to the infection.",
+            "Limitations": "Requires organism/site suitability, pregnancy and age review, and formulation-specific precautions. No comparative superiority is established by these sources.",
+            "Sources": [
+              "cilostazol",
+              "doxycycline"
+            ],
+            "Classification": "Conditional antibiotic option; not an automatic substitution"
+          },
+          {
+            "ReplacesIngredient": "erythromycin",
+            "AlternativeIngredient": "cefuroxime",
+            "Indication": "Only if the diagnosed infection, organism and susceptibility match the cited alternative label indications.",
+            "InteractionRisk": "The cilostazol label does not establish this alternative as an equivalent or interaction-free replacement.",
+            "Considerations": "Prescriber and pharmacist must compare indication, dose, formulation, allergies and every remaining medicine.",
+            "Contraindications": "Review the alternative label contraindications and patient factors; suitability is not established here.",
+            "Advantages": "Provides a different antimicrobial option when specifically appropriate to the infection.",
+            "Limitations": "Requires organism/site suitability, beta-lactam allergy and renal-function review. No comparative superiority is established by these sources.",
+            "Sources": [
+              "cilostazol",
+              "cefuroxime"
+            ],
+            "Classification": "Conditional antibiotic option; not an automatic substitution"
+          }
+        ],
+        "ClinicalPrecautions": "Cilostazol is contraindicated in heart failure of any severity. Review cardiac history, bleeding, and other CYP3A4/CYP2C19 inhibitors.",
+        "PracticalRecommendation": "If erythromycin is essential, obtain prescriber authorization for the cilostazol label recommendation of 50 mg twice daily and appropriate monitoring.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "cilostazol",
+              "zithromax",
+              "amoxicillin",
+              "doxycycline",
+              "cefuroxime"
+            ],
+            "SourceSection": "2.2, 4, 5.1, 5.2, 7.1, 12.3; 1, 5.4, 7; 1, 4, 5; Indications and Usage, Contraindications, Warnings; 1, 4, 5"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "clarithromycin--simvastatin",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "clarithromycin",
+      "RightKind": "Ingredient",
+      "Right": "simvastatin",
+      "Severity": "Contraindicated",
+      "OriginalSeverity": "Label: concomitant use contraindicated; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Increased statin exposure can cause myopathy and rhabdomyolysis.",
+      "Mechanism": "Clarithromycin inhibits CYP3A metabolism of simvastatin.",
+      "Consequences": "Increased statin exposure can cause myopathy and rhabdomyolysis.",
+      "Management": "Avoid concurrent use. If clarithromycin is essential, the label directs suspension of simvastatin during treatment; changes require prescriber authorization.",
+      "Monitoring": "Evaluate muscle symptoms, dark urine and suspected rhabdomyolysis.",
+      "Sources": [
+        "clarithromycin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review renal function, other interacting medicines and the need for antimicrobial/statin therapy.",
+        "PracticalRecommendation": "Do not administer this combination without resolving the labelled contraindication.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "clarithromycin"
+            ],
+            "SourceSection": "4.5, 5.4, 7"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "warfarin--metronidazole",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "warfarin",
+      "RightKind": "Ingredient",
+      "Right": "metronidazole",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: potentiation; careful INR monitoring; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Prolonged prothrombin time and increased bleeding risk.",
+      "Mechanism": "Metronidazole potentiates warfarin and other coumarin oral anticoagulants; the cited paragraph does not quantify the mechanism.",
+      "Consequences": "Prolonged prothrombin time and increased bleeding risk.",
+      "Management": "Monitor PT/INR carefully and adjust anticoagulation only under the responsible clinician. No fixed percentage dose reduction is established in the cited paragraph.",
+      "Monitoring": "PT/INR and signs of bleeding during clinically relevant coadministration.",
+      "Sources": [
+        "metronidazole"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Baseline INR, hepatic function, diet and other bleeding-risk medicines require review.",
+        "PracticalRecommendation": "Contact the anticoagulation prescriber and arrange an individualized INR monitoring and adjustment plan.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "metronidazole"
+            ],
+            "SourceSection": "Drug Interactions: Warfarin and other Oral Anticoagulants"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "sildenafil--nitroglycerin",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "sildenafil",
+      "RightKind": "Ingredient",
+      "Right": "nitroglycerin",
+      "Severity": "Contraindicated",
+      "OriginalSeverity": "Label: organic nitrate or nitrite coadministration contraindicated; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Potentially dangerous hypotension.",
+      "Mechanism": "Sildenafil potentiates the hypotensive effects of nitrates through the nitric oxide/cGMP pathway.",
+      "Consequences": "Potentially dangerous hypotension.",
+      "Management": "Avoid concomitant organic nitrates or nitrites in any form. Do not invent a safe interval from this checker.",
+      "Monitoring": "Assess blood pressure and symptoms; urgent clinical assessment if symptomatic.",
+      "Sources": [
+        "viagra"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review all nitrate products, including as-needed medicines. Patient timing and clearance are not assumed.",
+        "PracticalRecommendation": "Resolve the contraindication with the treating prescriber before administration.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "viagra"
+            ],
+            "SourceSection": "4.1, 7.1"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "methotrexate--sulfamethoxazole",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "methotrexate",
+      "RightKind": "Ingredient",
+      "Right": "sulfamethoxazole",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: avoid concurrent use with methotrexate; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Increased methotrexate exposure and toxicity.",
+      "Mechanism": "Sulfonamides can displace methotrexate from protein binding and compete for renal transport, increasing free methotrexate.",
+      "Consequences": "Increased methotrexate exposure and toxicity.",
+      "Management": "Avoid concurrent methotrexate and TMP/SMX as directed by the cited label; obtain a clinical alternative for the actual indication.",
+      "Monitoring": "Review renal function and suspected methotrexate toxicity; clinician determines necessary laboratory monitoring.",
+      "Sources": [
+        "bactrim"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Combination product expansion identifies sulfamethoxazole. A separate trimethoprim-only rule is not established by this particular paragraph.",
+        "PracticalRecommendation": "Obtain pharmacist and prescriber review before combining methotrexate with TMP/SMX.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "bactrim"
+            ],
+            "SourceSection": "Drug Interactions: Methotrexate"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "spironolactone--potassium-chloride",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "spironolactone",
+      "RightKind": "Ingredient",
+      "Right": "potassium-chloride",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: RAAS inhibitor potassium retention; monitor closely; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Hyperkalemia, potentially with serious cardiac consequences.",
+      "Mechanism": "Spironolactone reduces potassium excretion; potassium supplementation can increase the retained potassium load.",
+      "Consequences": "Hyperkalemia, potentially with serious cardiac consequences.",
+      "Management": "Review the clinical need for supplementation and monitor serum potassium closely. The cited current label does not classify this exact pair as an absolute contraindication.",
+      "Monitoring": "Serum potassium and renal function; frequency depends on clinical condition and treatment changes.",
+      "Sources": [
+        "potassium-chloride"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Renal impairment and additional potassium-raising medicines require review. Do not assume a normal baseline potassium.",
+        "PracticalRecommendation": "Review potassium results and the indication with the prescriber before continuing both.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "potassium-chloride"
+            ],
+            "SourceSection": "7.2"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "tramadol--sertraline",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "tramadol",
+      "RightKind": "Ingredient",
+      "Right": "sertraline",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: increased risk of serotonin syndrome; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Serotonin syndrome, including mental-state, autonomic and neuromuscular changes; seizures may occur.",
+      "Mechanism": "Concomitant serotonergic medicines can increase serotonergic toxicity.",
+      "Consequences": "Serotonin syndrome, including mental-state, autonomic and neuromuscular changes; seizures may occur.",
+      "Management": "Review the need for combined serotonergic treatment and counsel about symptoms; suspected syndrome requires prompt clinical management.",
+      "Monitoring": "Agitation, hyperthermia, sweating, tremor, hyperreflexia and other clinical features.",
+      "Sources": [
+        "sertraline"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Other serotonergic medicines and treatment initiation or dose escalation require review.",
+        "PracticalRecommendation": "Request prescriber review and an appropriate monitoring plan; assess urgently if serotonin syndrome is suspected.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "ciprofloxacin--tizanidine",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "ciprofloxacin",
+      "RightKind": "Ingredient",
+      "Right": "tizanidine",
+      "Severity": "Contraindicated",
+      "OriginalSeverity": "Label: concomitant administration contraindicated; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Potentiated hypotension and sedation.",
+      "Mechanism": "Ciprofloxacin inhibits CYP1A2-mediated tizanidine metabolism.",
+      "Consequences": "Potentiated hypotension and sedation.",
+      "Management": "Avoid concomitant administration; select clinically appropriate treatment with the prescriber.",
+      "Monitoring": "Blood pressure, alertness and clinically significant adverse effects.",
+      "Sources": [
+        "ciprofloxacin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [
+          {
+            "Medication": "Tizanidine",
+            "Parameter": "Cmax",
+            "Value": 7,
+            "Unit": "fold",
+            "Direction": "Absolute",
+            "Comparator": "Without the interacting medicine",
+            "StudyDose": "Tizanidine single 4 mg dose with ciprofloxacin 500 mg twice daily for 3 days",
+            "Population": "Not specified in the cited interaction paragraph",
+            "Conditions": "Reported exposure ratio; not a percentage increase.",
+            "Source": "ciprofloxacin",
+            "SourceSection": "12.3 Pharmacokinetics: Drug-Drug Interactions, Tizanidine",
+            "ConfidenceInterval": "Not reported in the cited interaction paragraph"
+          },
+          {
+            "Medication": "Tizanidine",
+            "Parameter": "AUC",
+            "Value": 10,
+            "Unit": "fold",
+            "Direction": "Absolute",
+            "Comparator": "Without the interacting medicine",
+            "StudyDose": "Tizanidine single 4 mg dose with ciprofloxacin 500 mg twice daily for 3 days",
+            "Population": "Not specified in the cited interaction paragraph",
+            "Conditions": "Reported exposure ratio; not a percentage increase.",
+            "Source": "ciprofloxacin",
+            "SourceSection": "12.3 Pharmacokinetics: Drug-Drug Interactions, Tizanidine",
+            "ConfidenceInterval": "Not reported in the cited interaction paragraph"
+          }
+        ],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Do not interpret the study ratios as a quantified probability of harm or a dose-adjustment formula.",
+        "PracticalRecommendation": "Resolve the labelled contraindication before administration.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "ciprofloxacin"
+            ],
+            "SourceSection": "4.2, 7, 12.3"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "clopidogrel--omeprazole",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "clopidogrel",
+      "RightKind": "Ingredient",
+      "Right": "omeprazole",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: avoid concomitant use; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Reduced antiplatelet activity may compromise the intended treatment effect.",
+      "Mechanism": "CYP2C19 inhibition reduces formation of clopidogrel active metabolite and reduces platelet inhibition.",
+      "Consequences": "Reduced antiplatelet activity may compromise the intended treatment effect.",
+      "Management": "Avoid concomitant omeprazole. Separating administration by 12 hours did not prevent the effect in the cited label.",
+      "Monitoring": "Review the antiplatelet indication, adherence and clinical ischemic/bleeding concerns.",
+      "Sources": [
+        "plavix"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [
+          {
+            "ReplacesIngredient": "omeprazole",
+            "AlternativeIngredient": "pantoprazole",
+            "Indication": "Only when acid suppression is clinically indicated and the alternative is appropriate.",
+            "InteractionRisk": "The PLAVIX label reports less effect on antiplatelet activity than omeprazole; this does not establish complete-list safety.",
+            "Considerations": "Review gastrointestinal indication, treatment duration and all remaining medicines.",
+            "Contraindications": "Review the chosen product prescribing information and patient factors before prescribing.",
+            "Advantages": "May have less effect on clopidogrel antiplatelet activity according to the cited label.",
+            "Limitations": "No dose, superiority or absence of all interactions is established here.",
+            "Sources": [
+              "plavix"
+            ],
+            "Classification": "Conditional acid-suppression option"
+          }
+        ],
+        "ClinicalPrecautions": "Do not stop antiplatelet treatment without the responsible prescriber.",
+        "PracticalRecommendation": "Ask the prescriber to review the acid-suppression plan and an appropriate alternative.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "digoxin--amiodarone",
+      "Kind": "DrugDrug",
+      "LeftKind": "Ingredient",
+      "Left": "digoxin",
+      "RightKind": "Ingredient",
+      "Right": "amiodarone",
+      "Severity": "Major",
+      "OriginalSeverity": "Label: increased digoxin concentration; reduce or modify dosing; normalized DDHI severity is proposed and requires independent hospital review.",
+      "Evidence": "Original factual synopsis of the identified official label section; not a comprehensive interaction database.",
+      "Significance": "Digoxin toxicity, including cardiac rhythm and extracardiac adverse effects.",
+      "Mechanism": "The digoxin label identifies increased serum digoxin concentration with amiodarone; the cited row does not fully specify a mechanism.",
+      "Consequences": "Digoxin toxicity, including cardiac rhythm and extracardiac adverse effects.",
+      "Management": "Measure serum digoxin before the interacting medicine and continue monitoring. The label advises an approximate 30–50% dose reduction or frequency modification, individually authorized.",
+      "Monitoring": "Serum digoxin, renal function, electrolytes, heart rate and toxicity symptoms.",
+      "Sources": [
+        "digoxin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Directional": false,
+      "DoseGuidance": "",
+      "Alternatives": "",
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [
+          {
+            "Medication": "Digoxin",
+            "Parameter": "Serum concentration",
+            "Value": 70,
+            "Unit": "%",
+            "Direction": "Increase",
+            "Comparator": "Without the interacting medicine",
+            "StudyDose": "Not specified in the cited interaction table",
+            "Population": "Not specified in the cited interaction paragraph",
+            "Conditions": "Digoxin label interaction table; AUC increase is not available.",
+            "Source": "digoxin",
+            "SourceSection": "7.2 Pharmacokinetic Drug Interactions: Amiodarone",
+            "ConfidenceInterval": "Not reported in the cited interaction paragraph"
+          }
+        ],
+        "DosageAdvice": [
+          {
+            "Ingredient": "digoxin",
+            "Recommendation": "Approximate 30–50% dose reduction or modification of dosing frequency, as individually authorized.",
+            "Justification": "Amiodarone increases serum digoxin concentration in the cited label.",
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2 Pharmacokinetic Drug Interactions: Amiodarone",
+            "Conditions": "Obtain baseline and follow-up concentrations; account for renal function, clinical response and current dose. No exact patient dose is calculated."
+          }
+        ],
+        "Alternatives": [],
+        "ClinicalPrecautions": "The reported 70% is a serum-concentration increase, not Cmax or AUC; the label lists AUC data as unavailable.",
+        "PracticalRecommendation": "Arrange prescriber-led digoxin dose/frequency review and concentration monitoring.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "digoxin"
+            ],
+            "SourceSection": "7.2"
+          }
+        ]
+      }
+    }
+  ],
+  "CumulativeRules": [
+    {
+      "Key": "cumulative-qt",
+      "Risk": "QT prolongation",
+      "Title": "Multiple QT-prolonging medicines",
+      "Groups": [
+        {
+          "Name": "Explicit source-supported participants",
+          "Ingredients": [
+            "moxifloxacin",
+            "amiodarone",
+            "sotalol"
+          ],
+          "MinimumDistinct": 3
+        }
+      ],
+      "MinimumDistinctIngredients": 3,
+      "Severity": "Major",
+      "OriginalSeverity": "Label warnings for concomitant pharmacologic effects; DDHI multidrug grading proposed for independent review.",
+      "Evidence": "Label-supported pharmacodynamic concern. Triple-combination absolute risk and additive percentage are not established.",
+      "Mechanism": "Concurrent repolarization effects can increase proarrhythmic concern.",
+      "Consequences": "QT prolongation and serious ventricular arrhythmia.",
+      "Management": "The moxifloxacin label cautions against use with class IA/III antiarrhythmics and other QT-prolonging medicines; obtain prescriber review.",
+      "Monitoring": "ECG, potassium, magnesium and relevant cardiac risk factors according to the treating team.",
+      "Sources": [
+        "moxifloxacin"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review clinical indication, dose, comorbidity and all medicines; no normal patient factors are assumed.",
+        "PracticalRecommendation": "The moxifloxacin label cautions against use with class IA/III antiarrhythmics and other QT-prolonging medicines; obtain prescriber review.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "moxifloxacin"
+            ],
+            "SourceSection": "5.6"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "cumulative-bleeding",
+      "Risk": "Bleeding",
+      "Title": "Multiple antiplatelet and anticoagulant medicines",
+      "Groups": [
+        {
+          "Name": "Explicit source-supported participants",
+          "Ingredients": [
+            "clopidogrel",
+            "warfarin",
+            "aspirin"
+          ],
+          "MinimumDistinct": 3
+        }
+      ],
+      "MinimumDistinctIngredients": 3,
+      "Severity": "Major",
+      "OriginalSeverity": "Label warnings for concomitant pharmacologic effects; DDHI multidrug grading proposed for independent review.",
+      "Evidence": "Label-supported pharmacodynamic concern. Triple-combination absolute risk and additive percentage are not established.",
+      "Mechanism": "Independent and additive effects on hemostasis.",
+      "Consequences": "Increased bleeding risk; no combined numerical risk estimate is established here.",
+      "Management": "Review the indication and duration of each antithrombotic; do not discontinue essential therapy without authorization.",
+      "Monitoring": "Signs of bleeding, hemoglobin when indicated and INR for warfarin; normal INR does not exclude antiplatelet-related bleeding.",
+      "Sources": [
+        "plavix"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review clinical indication, dose, comorbidity and all medicines; no normal patient factors are assumed.",
+        "PracticalRecommendation": "Review the indication and duration of each antithrombotic; do not discontinue essential therapy without authorization.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "plavix"
+            ],
+            "SourceSection": "7.2, 7.5, 7.7"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "cumulative-serotonin",
+      "Risk": "Serotonin syndrome",
+      "Title": "Multiple serotonergic medicines",
+      "Groups": [
+        {
+          "Name": "Explicit source-supported participants",
+          "Ingredients": [
+            "sertraline",
+            "tramadol",
+            "fentanyl"
+          ],
+          "MinimumDistinct": 3
+        }
+      ],
+      "MinimumDistinctIngredients": 3,
+      "Severity": "Major",
+      "OriginalSeverity": "Label warnings for concomitant pharmacologic effects; DDHI multidrug grading proposed for independent review.",
+      "Evidence": "Label-supported pharmacodynamic concern. Triple-combination absolute risk and additive percentage are not established.",
+      "Mechanism": "Concurrent serotonergic activity may increase serotonin syndrome risk.",
+      "Consequences": "Serotonin syndrome; the magnitude of this triple regimen is not quantified by the source.",
+      "Management": "Review the need for combined serotonergic medicines and respond promptly to suspected toxicity.",
+      "Monitoring": "Mental status, autonomic changes, hyperthermia and neuromuscular findings.",
+      "Sources": [
+        "sertraline"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review clinical indication, dose, comorbidity and all medicines; no normal patient factors are assumed.",
+        "PracticalRecommendation": "Review the need for combined serotonergic medicines and respond promptly to suspected toxicity.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "sertraline"
+            ],
+            "SourceSection": "5.2, 7.1"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "cumulative-sedation",
+      "Risk": "Sedation and respiratory depression",
+      "Title": "Opioid with multiple benzodiazepines",
+      "Groups": [
+        {
+          "Name": "Explicit source-supported participants",
+          "Ingredients": [
+            "oxycodone",
+            "diazepam",
+            "lorazepam"
+          ],
+          "MinimumDistinct": 3
+        }
+      ],
+      "MinimumDistinctIngredients": 3,
+      "Severity": "Major",
+      "OriginalSeverity": "Label warnings for concomitant pharmacologic effects; DDHI multidrug grading proposed for independent review.",
+      "Evidence": "Label-supported pharmacodynamic concern. Triple-combination absolute risk and additive percentage are not established.",
+      "Mechanism": "Concurrent CNS depressant effects can compound sedation and respiratory depression.",
+      "Consequences": "Profound sedation, respiratory depression, coma or death.",
+      "Management": "Reserve combined use for situations where alternatives are inadequate, and use clinician-directed minimum effective doses/durations with close observation.",
+      "Monitoring": "Respiratory status, sedation and clinical response; emergency assessment for concerning symptoms.",
+      "Sources": [
+        "oxycontin",
+        "diazepam",
+        "lorazepam"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review clinical indication, dose, comorbidity and all medicines; no normal patient factors are assumed.",
+        "PracticalRecommendation": "Reserve combined use for situations where alternatives are inadequate, and use clinician-directed minimum effective doses/durations with close observation.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "oxycontin",
+              "diazepam",
+              "lorazepam"
+            ],
+            "SourceSection": "Boxed warning, 5.3; Boxed warning; Boxed warning"
+          }
+        ]
+      }
+    },
+    {
+      "Key": "cumulative-nephrotoxicity",
+      "Risk": "Nephrotoxicity",
+      "Title": "Multiple nephrotoxic medicines",
+      "Groups": [
+        {
+          "Name": "Explicit source-supported participants",
+          "Ingredients": [
+            "tacrolimus",
+            "amphotericin-b",
+            "cisplatin"
+          ],
+          "MinimumDistinct": 3
+        }
+      ],
+      "MinimumDistinctIngredients": 3,
+      "Severity": "Major",
+      "OriginalSeverity": "Label warnings for concomitant pharmacologic effects; DDHI multidrug grading proposed for independent review.",
+      "Evidence": "Label-supported pharmacodynamic concern. Triple-combination absolute risk and additive percentage are not established.",
+      "Mechanism": "Tacrolimus with other explicitly named nephrotoxic medicines may worsen renal injury.",
+      "Consequences": "Nephrotoxicity; triple-combination absolute risk is not established.",
+      "Management": "Review necessity and alternatives. Adjust therapy only under specialist supervision.",
+      "Monitoring": "Renal function and tacrolimus blood concentrations; relevant electrolyte and drug-specific monitoring.",
+      "Sources": [
+        "prograf"
+      ],
+      "LastReviewed": "2026-12-08",
+      "ReviewDue": "2027-03-08",
+      "Conditions": [],
+      "Report": {
+        "EvidenceConfidence": "Official prescribing-label evidence; factual source check completed. Hospital clinical approval and severity grading pending.",
+        "Magnitudes": [],
+        "DosageAdvice": [],
+        "Alternatives": [],
+        "ClinicalPrecautions": "Review clinical indication, dose, comorbidity and all medicines; no normal patient factors are assumed.",
+        "PracticalRecommendation": "Review necessity and alternatives. Adjust therapy only under specialist supervision.",
+        "Claims": [
+          {
+            "Section": 1,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          },
+          {
+            "Section": 2,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          },
+          {
+            "Section": 3,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          },
+          {
+            "Section": 4,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          },
+          {
+            "Section": 5,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          },
+          {
+            "Section": 6,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          },
+          {
+            "Section": 7,
+            "Sources": [
+              "prograf"
+            ],
+            "SourceSection": "5.5"
+          }
+        ]
+      }
+    }
+  ]
+}

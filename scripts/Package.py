@@ -61,93 +61,29 @@ def main():
         'serverManager': test_result('ServerManagerTests.trx'),
         'clientSessions': test_result('ClientSessionTests.trx'),
     }
+    # Current release gates are consolidated; older JSON files retain their original
+    # hashes and historical scope rather than being relabelled as current/live proof.
     evidence = {}
-    for filename, required in {
-        'RoleUpgradeRelease.json': ['roleCatalogMatches','rejectedChangesPreserveAccount','retryAfterRepairPassed','startupAndExplicitRepairPassed','repairPanelReviewed','existingCredentialsPreserved','runtimeCatalogWritesDenied'],
+    gates = {
+        'InteractionReportRelease.json': ['allAutomatedChecksPassed','sevenSectionPresentationPassed','officialLabelRegressionsPassed','nativeReportReviewed','printPagesReviewed','manualPagesReviewed','sourceProvenanceVerified','noAutomaticClinicalPublication'],
+        'BackupRestore.json': ['backupAuthenticated','restoreSucceeded','countsMatch'],
+        'PublishedServerSmoke.json': ['httpsHealth','testCertificatePinned','anonymousDenied','bootstrapSucceeded','staffAuthentication','catalogAndReceiving','auditChainValid','workerStarted'],
         'RoleUpgradeRuntime.json': ['automaticStartupRepair','explicitRepair','existingAccountsPreserved','existingAssignmentsPreserved','existingRoleIdsPreserved','protectedCredentialsUnchanged','runtimeRoleCatalogReadOnly','isolatedDatabase'],
-        'EnhancedInteractionRelease.json': ['sourceBodyTestsPassed','supportReviewTestsPassed','referenceOnlySeparated','simplePresentationReviewed','coverageAndCancellationPassed','liveTransportVerified'],
         'CustomInteractionRuntime.json': ['publishedRuntimeRole','newRoleSeeded','designationLoaded','restrictedRoleDenied','externalCatalogNotRequired','settingsChangeAndRestoreWithoutDelete','referenceOnly'],
-        'CustomInteractionRelease.json': ['restrictedApiAndRolesPassed','outsideCatalogPassed','ingredientExpansionPassed','privateReferenceOnlyPassed','sourceValidationPassed','layoutsReviewed','externalTransportVerified'],
-        'ResearchDisplayFix.json': ['pdfFragmentCitationRegressionPassed','unknownCitationRegressionPassed','actionableErrorsPassed','visibleBannerReviewed','expandedViewportReviewed','realResponseReplayPassed','keyAndModelAccessVerified','noClinicalApprovalByAI'],
-        'TopicReferenceRelease.json': ['singleClickOpened','selectionRetained','interactionOnly','allergyOnly','renalOnly','syntheticResearch','noLiveProviderCall','topicLayoutsReviewed','serverSetupReviewed','researchTestsPassed'],
-        'ClinicalReferenceRuntime.json': ['publishedRuntimeRole','noClinicalSeed','localSearch','explicitUnknownCoverage','unmappedMonograph','immutableScreenSaved'],
-        'ClinicalMigrationBackup.json': ['encryptedBeforeMigration','protectedKey','checksumPresent','isolatedServer'],
-        'ClinicalReferenceRelease.json': ['importReviewTestsPassed','screeningAndDispensingTestsPassed','clinicalLayoutsReviewed','guidePagesReviewed','noClinicalDatasetShipped'],
-        'AuditTrailSmoke.json': ['snapshotsAndDeletion', 'safeChanges', 'deniedAndFailed', 'timedSessionOwnership', 'dailyTotals', 'hashCompatibility', 'presentationReviewed'],
-        'GenericReturnSmoke.json': ['genericMultiBrands', 'approvedSubstitution', 'hospitalReturnLinkedToActualBrand', 'externalNoStockOrBillingCredit', 'runtimeIntakeAppendOnly'],
-        'CompleteManualReview.json': ['allSidebarSections', 'glossaryPresent', 'allPagesRendered', 'layoutReviewed'],
-        'GenericReturnPresentation.json': ['genericBrowseReviewed', 'addBrandReviewed', 'substitutionFieldsReviewed', 'hospitalReturnReviewed', 'externalIntakeReviewed'],
-        'MedicineTradeSmoke.json': ['catalogPersisted', 'scanFields', 'schemaUpdatePreservedRecords', 'runtimeRole'],
-        'MedicineSchemaUpgrade.json': ['countsPreserved', 'legacyFieldsPreserved', 'isolatedDatabase'],
-        'MedicineTradePresentation.json': ['addFieldsReviewed', 'editFieldsReviewed', 'scanFieldsReviewed'],
-        'ScanAccountSmoke.json': ['publishedRuntimeRole', 'profileEdit', 'roleReplacement', 'accountDeletion', 'clinicalDeleteDenied', 'structuredScan'],
-        'ScanAccountPresentation.json': ['scanLayoutReviewed', 'accountEditorReviewed', 'noRawJson'],
-        'BackupRestore.json': ['backupAuthenticated', 'restoreSucceeded', 'countsMatch'],
-        'PublishedServerSmoke.json': ['httpsHealth', 'testCertificatePinned', 'anonymousDenied',
-                                     'bootstrapSucceeded', 'staffAuthentication',
-                                     'catalogAndReceiving', 'auditChainValid', 'workerStarted'],
-        'InstallerPayloadSmoke.json': ['clientPayloadVerified', 'serverPayloadVerified', 'serverSupplementalPayloadVerified'],
-        'DesktopLaunch.json': ['launched', 'logoVisible', 'loginLayoutReviewed'],
-        'NavigationContrast.json': ['normalAndSelectedRendered', 'textBindingVerified', 'hoverAndFocusPaletteChecked'],
-        'ServerDesktopPreview.json': ['DesktopWindowLoaded', 'PreparationOnly', 'LocalInitializationDisabled', 'LanConnectionControlsLoaded', 'ConnectionGuideLoaded', 'SimpleLanControlsLoaded', 'DatabaseAccessControlsLoaded', 'ItLoginControlsLoaded', 'RoleRepairControlsLoaded', 'RoleRepairDisabledInPreview'],
-        'ItDatabaseLoginSmoke.json': ['scramAuthentication', 'wrongPasswordRejected', 'readonlyViewsWork', 'sensitiveTablesDenied', 'writesDenied', 'maintenanceExplicit', 'noSuperuser', 'duplicatePreserved', 'rollbackAtomic', 'namespaceCollisionRejected', 'excessivePublicGrantsRejected', 'applicationCredentialsUnchanged', 'stockAndLedgerUnchanged', 'plaintextPasswordsAbsentFromLogs'],
-        'DatabaseAccessSmoke.json': ['pinnedHttps', 'staffAuthentication', 'roleDenied', 'readOnlyRecords', 'viewConversion', 'credentialsHidden', 'signOutClearsAccess'],
-        'ClientRoleNavigation.json': ['roleLabelReviewed', 'roleMenusReviewed', 'noAuthenticationBypass', 'testsPassed'],
-        'SimpleConnectionSmoke.json': ['automaticDiscovery', 'pinnedHttps', 'wrongKeyRejected', 'existingAdministratorLogin',
-                                       'databaseAndStockPreserved', 'credentialsUnchanged', 'publicConnectionFile', 'identitySurvivesReenable', 'restoreAndRestart'],
-        'LanUpgradeSmoke.json': ['managedProcessConversion', 'tlsHostnameVerified', 'existingAdministratorLogin',
-                                 'medicineAndUsersPreserved', 'stockAndLotsPreserved', 'credentialsUnchanged',
-                                 'dnsFailureRejectedBeforeChange', 'wrongPfxPasswordRejected', 'concurrentChangeRejected',
-                                 'corruptBackupRejected', 'manualRestore', 'failedActivationRolledBack', 'interruptedChangeRecovery'],
-    }.items():
-        data = json.loads((RELEASE / 'Tests' / filename).read_text(encoding='utf-8-sig'))
-        if any(data.get(key) is not True for key in required):
-            raise RuntimeError(f'Incomplete release evidence: {filename}')
-        evidence[filename] = data
-    for key,name in [('serverControlSha256','Server/Manager/DDHI-SmartPharmacy-Server.exe'),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll')]:
-        if evidence['RoleUpgradeRuntime.json'].get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Staff role repair evidence does not match '+name)
-    for key,name in [('serverControlSha256','Server/Manager/DDHI-SmartPharmacy-Server.exe'),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll')]:
-        if evidence['RoleUpgradeRelease.json'].get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Staff role patch evidence does not match '+name)
-    desktop = evidence['DesktopLaunch.json']
-    for key,path in [('clientSha256',executables[0]),('apiSha256',executables[3]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll')]:
-        if evidence['AuditTrailSmoke.json'].get(key,'').lower()!=sha(RELEASE/path):
-            raise RuntimeError('Audit evidence does not match published '+path)
-    if evidence['CompleteManualReview.json'].get('pdfSha256', '').lower() != sha(RELEASE / 'Documentation/DDHI-SmartPharmacy-Complete-User-Manual.pdf'):
-        raise RuntimeError('Manual review evidence does not match the packaged PDF.')
-    if evidence['GenericReturnPresentation.json'].get('clientSha256', '').lower() != sha(RELEASE / executables[0]):
-        raise RuntimeError('Generic/return presentation evidence does not match the packaged client.')
-    if evidence['MedicineTradePresentation.json'].get('clientSha256', '').lower() != sha(RELEASE / executables[0]):
-        raise RuntimeError('Importer/distributor presentation evidence does not match the packaged client.')
-    if evidence['NavigationContrast.json'].get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
-        raise RuntimeError('Navigation contrast evidence does not match the packaged client.')
-    if evidence['ClientRoleNavigation.json'].get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
-        raise RuntimeError('Role-navigation evidence does not match the packaged client.')
-    if desktop.get('executableSha256', '').lower() != sha(RELEASE / executables[0]):
-        raise RuntimeError('Desktop launch evidence does not match the packaged EXE.')
-    server_preview = evidence['ServerDesktopPreview.json']
-    if server_preview.get('Version') != '0.12.1' or server_preview.get('executableSha256', '').lower() != sha(RELEASE / executables[6]):
-        raise RuntimeError('Server desktop launch evidence does not match version 0.12.1 and the current EXE.')
-    enhanced = evidence['EnhancedInteractionRelease.json']
-    for key,name in [('clientSha256',executables[0]),('infrastructureSha256','Server/Api/DDHI.Pharmacy.Infrastructure.dll')]:
-        if enhanced.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Enhanced research evidence does not match '+name)
-    custom = evidence['CustomInteractionRelease.json']
-    for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('serverControlSha256',executables[6]),('infrastructureSha256','Server/Api/DDHI.Pharmacy.Infrastructure.dll')]:
-        if custom.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Custom checker evidence does not match '+name)
-    if evidence['CustomInteractionRuntime.json'].get('apiAssemblySha256','').lower()!=sha(RELEASE/'Server/Api/DDHI.Pharmacy.Api.dll'): raise RuntimeError('Custom runtime evidence does not match current API')
-    research = evidence['ResearchDisplayFix.json']
-    for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('managerSha256',executables[6])]:
-        if research.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Research fix evidence does not match '+name)
-    topic = evidence['TopicReferenceRelease.json']
-    for key,name in [('clientSha256',executables[0]),('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'),('managerSha256',executables[6])]:
-        if topic.get(key,'').lower()!=sha(RELEASE/name): raise RuntimeError('Topic reference evidence does not match '+name)
-    clinical = evidence['ClinicalReferenceRelease.json']
-    for key, name in [('clientSha256',executables[0]), ('apiAssemblySha256','Server/Api/DDHI.Pharmacy.Api.dll'), ('serverControlSha256',executables[6]), ('guideSha256','Documentation/DDHI-Drug-Reference-Guide.pdf')]:
-        if clinical.get(key,'').lower()!=sha(RELEASE/name):
-            raise RuntimeError('Clinical reference evidence does not match '+name)
-    installers = evidence['InstallerPayloadSmoke.json']
-    for key, name in [('clientInstallerSha256', executables[1]), ('serverInstallerSha256', executables[2])]:
-        if installers.get(key, '').lower() != sha(RELEASE / name):
-            raise RuntimeError('Installer payload evidence does not match the current installer.')
+        'InstallerPayloadSmoke.json': ['clientPayloadVerified','serverPayloadVerified','serverSupplementalPayloadVerified'],
+    }
+    for filename, required in gates.items():
+        data=json.loads((RELEASE/'Tests'/filename).read_text(encoding='utf-8-sig'))
+        if any(data.get(k) is not True for k in required):raise RuntimeError('Incomplete current release evidence: '+filename)
+        evidence[filename]=data
+    report=evidence['InteractionReportRelease.json']
+    for name,digest in report['artifactSha256'].items():
+        if sha(RELEASE/name)!=digest:raise RuntimeError('Report review is stale: '+name)
+    for filename in ['RoleUpgradeRuntime.json','CustomInteractionRuntime.json']:
+        if evidence[filename]['apiAssemblySha256'].lower()!=sha(RELEASE/'Server/Api/DDHI.Pharmacy.Api.dll'):raise RuntimeError('Runtime evidence is stale: '+filename)
+    installers=evidence['InstallerPayloadSmoke.json']
+    for key,name in [('clientInstallerSha256',executables[1]),('serverInstallerSha256',executables[2])]:
+        if installers[key].lower()!=sha(RELEASE/name):raise RuntimeError('Installer comparison is stale: '+name)
     audit = json.loads((RELEASE / 'Tests/DependencyAudit.json').read_text(encoding='utf-8-sig'))
     if audit.get('problems'):
         raise RuntimeError('Dependency audit did not complete successfully.')
@@ -182,7 +118,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.12.1-staff-role-repair', 'components': {'client': '0.10.1', 'clientInstaller': '0.10.1', 'api': '0.8.1', 'worker': '0.4.0', 'serverControl': '0.12.1', 'serverInstaller': '0.12.1', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.13.0-seven-section-clinical-reports', 'components': {'client': '0.11.0', 'clientInstaller': '0.11.0', 'api': '0.9.0', 'worker': '0.4.0', 'serverControl': '0.13.0', 'serverInstaller': '0.13.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,
@@ -190,7 +126,7 @@ def main():
                        'sha256': sha(RELEASE / name)} for name in executables],
         'sourceSha256': sha(source_archive),
         'productionAccepted': False, 'liveCerebroEnabled': False,
-        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': evidence['ResearchDisplayFix.json']['realResponseReplayPassed'],
+        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False, 'providerProtocol': 'clinical-report-v3', 'liveProviderProtocolAcceptance': 'Pending; prior protocol-v2 evidence is historical only', 'unapprovedClinicalReviewPackIncluded': True,
         'cleanMachineInstallerAcceptance': False, 'physicalScannerAcceptance': False,
     }
     (RELEASE / 'Checksums/ReleaseVerification.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

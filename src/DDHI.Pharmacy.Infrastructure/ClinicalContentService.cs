@@ -9,12 +9,13 @@ public sealed class ClinicalContentService(PharmacyDb db)
 {
     static string SearchText(params string[] values){var text=string.Join(' ',values).ToLowerInvariant();return text.Length>400?text[..400]:text;}
     public async Task<ClinicalPublication?> Current()=>await db.ClinicalPublications.AsNoTracking().Include(x=>x.Version).OrderByDescending(x=>x.Revision).FirstOrDefaultAsync();
-    public async Task<ClinicalPackage?> Published(){var current=await Current();if(current==null)return null;Safety.Require(InventoryService.Hash(current.Version.PayloadJson)==current.Version.Digest,"Published content checksum failed. Clinical reference unavailable.");return ClinicalPackageValidation.Parse(current.Version.PayloadJson);}
+    public async Task<ClinicalPackage?> Published()=>await Published(await Current());
+    public Task<ClinicalPackage?> Published(ClinicalPublication? snapshot){if(snapshot==null)return Task.FromResult<ClinicalPackage?>(null);Safety.Require(InventoryService.Hash(snapshot.Version.PayloadJson)==snapshot.Version.Digest,"Published content checksum failed. Clinical reference unavailable.");return Task.FromResult<ClinicalPackage?>(ClinicalPackageValidation.Parse(snapshot.Version.PayloadJson));}
     public object Preview(PackageImport input)
     {
         var package=ClinicalPackageValidation.Parse(input.Json);var hash=InventoryService.Hash(input.Json);
         Safety.Require(string.Equals(input.Sha256,hash,StringComparison.OrdinalIgnoreCase),"Package checksum mismatch. Nothing imported.");
-        return new{package.Version,Sha256=hash,Ingredients=package.Ingredients.Length,Drugs=package.Drugs.Length,Products=package.Products.Length,Packages=package.Packages.Length,Monographs=package.Monographs.Length,Rules=package.Rules.Length,Sources=package.Sources.Length,
+        return new{package.Version,Sha256=hash,Ingredients=package.Ingredients.Length,Drugs=package.Drugs.Length,Products=package.Products.Length,Packages=package.Packages.Length,Monographs=package.Monographs.Length,Rules=package.Rules.Length,CumulativeRules=package.CumulativeRules?.Length??0,Sources=package.Sources.Length,
             Warning="Preview only. Source permissions, clinical accuracy and completeness need independent hospital review. No automatic clinical approval."};
     }
     public async Task<object> Stage(PackageImport input,Actor actor)

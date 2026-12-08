@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\Environment.ps1"
 $env:VSTEST_ARTIFACTS_DIRECTORY=Join-Path $PWD 'work\vstest'
-dotnet build tests\IntegrationTests -c Release --no-restore -m:1 --disable-build-servers *> logs\build-tests.log
+dotnet build tests\IntegrationTests -c Release --no-restore -m:1 --disable-build-servers -p:DebugType=None *> logs\build-tests.log
 if ($LASTEXITCODE -ne 0) { Get-Content logs\build-tests.log -Tail 30; throw 'Test build failed.' }
 $pgStart=Start-Process -FilePath "$PWD\.tools\postgres\pgsql\bin\pg_ctl.exe" -ArgumentList @('-D',('"'+"$PWD\work\pgdata"+'"'),'-l',('"'+"$PWD\logs\postgres.log"+'"'),'-o','"-p 55432 -h 127.0.0.1 -c shared_buffers=32MB -c max_connections=40"','-w','start') -WindowStyle Hidden -PassThru
 $pgStart.WaitForExit()

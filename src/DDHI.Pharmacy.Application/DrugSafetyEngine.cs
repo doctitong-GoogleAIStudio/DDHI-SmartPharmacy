@@ -23,6 +23,7 @@ public static class DrugSafetyEngine
         }
         return unknown?null:true;
     }
+    public static bool? RuleApplies(ClinicalRuleDefinition rule,ClinicalScreenInput input,MedicationContext? left,MedicationContext? right)=>Conditions(rule,input,left,right);
     public static ClinicalScreenResult Evaluate(string version,ClinicalPackage? package,ResolvedClinicalMedicine[] medicines,ClinicalScreenInput input,DateOnly today)
     {
         var findings=new List<SafetyFinding>();var gaps=new HashSet<string>();

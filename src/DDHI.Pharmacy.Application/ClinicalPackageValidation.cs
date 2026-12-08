@@ -4,7 +4,7 @@ using DDHI.Pharmacy.Contracts;
 using DDHI.Pharmacy.Domain;
 namespace DDHI.Pharmacy.Application;
 
-public static class ClinicalPackageValidation
+public static partial class ClinicalPackageValidation
 {
     public static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true,MaxDepth=32,UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow};
     public static string PairKey(ClinicalRuleDefinition rule){var a=rule.LeftKind+":"+rule.Left;var b=rule.RightKind+":"+rule.Right;return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(rule.Kind+"|"+(rule.Directional?a+">"+b:string.Join("|",new[]{a,b}.Order(StringComparer.Ordinal)))+"|"+JsonSerializer.Serialize(rule.Conditions.OrderBy(x=>x.Field).ThenBy(x=>x.Operator).ThenBy(x=>x.Value)))));}
@@ -42,6 +42,7 @@ public static class ClinicalPackageValidation
             if(rule.Kind=="IVCompatibility")foreach(var field in new[]{"ivConcentrationA","ivConcentrationB","ivDiluent","ivTemperature","ivContainer","ivContact"})Safety.Require(rule.Conditions.Any(c=>c.Field==field&&c.Operator=="eq"),"IV rules require all six exact compatibility conditions, including concentration units.");
             Safety.Require(rule.LastReviewed>=new DateOnly(1900,1,1)&&rule.LastReviewed<=Safety.Today&&rule.ReviewDue>=rule.LastReviewed&&pairs.Add(PairKey(rule)),"Invalid review dates or duplicate/reversed rule.");References(rule.Sources);Text(rule.Significance,"significance");Text(rule.Mechanism,"mechanism");Text(rule.Management,"management");Text(rule.Monitoring,"monitoring");
         }
+        ValidateReports(p);
         return p;
     }
 }
