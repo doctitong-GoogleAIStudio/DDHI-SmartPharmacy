@@ -1,6 +1,6 @@
 # DDHI Drug Reference & Interaction Checker
 
-Client 0.11.1 / API 0.9.1 / Server Control and server installer 0.13.1. Foundation evaluation edition, 6 December 2026.
+Client 0.12.0 / API 0.10.0 / Server Control and server installer 0.14.0. Foundation evaluation edition, 9 December 2026.
 
 ## What this release provides
 
@@ -13,11 +13,11 @@ The user selected a governed workflow without a licensed clinical dataset. No ap
 1. Retain a verified independent encrypted database/configuration backup and the original server setup Windows account. Close pharmacy clients for the maintenance window.
 2. Install the matching server package over the existing installation. Do not initialize a new instance over existing data.
 3. Open Server Control as Administrator under the original setup account and choose Server status > Apply database updates. This now stops the owned server, creates an authenticated encrypted local pre-schema backup under its protected migration-backups folder, applies additive migrations and restarts. A backup failure stops the migration.
-4. Update all clients to 0.11.1. Older clients cannot silently bypass the new dispensing review gate.
+4. Update all clients to 0.12.0. Older clients cannot silently bypass the new dispensing review gate.
 5. Check health, existing accounts/catalog/stock and Audit Trail. Existing clinical/stock/audit history is retained. The idempotency-result field is widened to text without rewriting results.
 6. Initially clinical coverage is empty and manual handling of incomplete coverage is disabled. A Chief Pharmacist may enable Drug Reference > Database Administration > Hospital safety policy ONLY after obtaining the hospital's written medication-safety policy. Otherwise hold/escalate incomplete assessments. The development build never enables this policy on the hospital server.
 
-If assigning Clinical Interaction User reports that the role does not exist, install server 0.13.1 on the actual server. Open Server Control as Administrator under the original setup account, select Accounts > Repair staff roles, then retry the account change. Updating only a workstation does not update the server database. Normal server startup now restores missing role definitions without changing existing role assignments.
+If assigning Clinical Interaction User reports that the role does not exist, install server 0.14.0 on the actual server. Open Server Control as Administrator under the original setup account, select Accounts > Repair staff roles, then retry the account change. Updating only a workstation does not update the server database. Normal server startup now restores missing role definitions without changing existing role assignments.
 
 Automatic local migration backups use an encrypted archive and a CurrentUser DPAPI-protected key sidecar. Keep that folder and original Windows account protected. They support local authorized rollback, not independent off-site disaster recovery. Continue the existing portable backup/recovery procedure. Direct advanced CLI migrations require an independently verified backup; the automatic backup described above is the Server Control workflow.
 
@@ -85,7 +85,7 @@ Automated synthetic engineering tests cover import/permissions/approval separati
 
 ## Enable automatic research using your existing key
 
-1. Install server 0.13.1 and client 0.11.1. On the dedicated server open Server Control as Administrator using the original setup Windows account.
+1. Install server 0.14.0 and client 0.12.0. On the dedicated server open Server Control as Administrator using the original setup Windows account.
 2. Open Research setup. Enter the existing OpenAI API key directly in the password field. Do not put it in chat, connection files, source files or screenshots. Leave the field empty on later saves to retain the saved key.
 3. Keep or select an OpenAI GPT model supporting Responses, web search and structured output (default gpt-5.4). Enable automatic source-linked AI research and save. API/web-search charges apply to your OpenAI project; the application does not use your ChatGPT subscription as an API credential.
 4. On a workstation open Drug Reference, search for the generic and single-click it. Research gathers all 14 public reference topics in one request and caches them on the central server for seven days. Changing headers displays only the relevant topic and does not repeat the paid request. If the server was enabled after the client opened, refresh or choose Research selected medicine.
@@ -101,39 +101,21 @@ Implementation references: https://developers.openai.com/api/docs/guides/tools-w
 
 ## Research visibility and citation patch
 
-Client 0.11.1 and server 0.13.1 include fixes for the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
+Client 0.12.0 and server 0.14.0 include fixes for the small workstation results area and an intermittent citation-validation failure. The existing API key is retained; do not create a new key or initialize a new database. Research status is always shown above the results. Secondary actions (favorites, exports, printing and expanded view) are under More reference tools. The medicine grid adjusts to the number of results, leaving more room for the topic. Reading window still opens a larger view.
 
 When no hospital-reviewed monograph exists, the available AI draft is shown first. No approved monograph describes the separate hospital-reviewed database; it does not mean the API research is empty. AI drafts remain unreviewed and cannot clear dispensing. Clicking the same medicine or Refresh after enabling research rechecks the server configuration and retries when needed. Working requests are shared instead of duplicated. Provider/key/model/quota/request-format errors are visible in the research banner.
 
 Citations that differ only by a document page fragment (for example a PDF URL and the same URL ending in #page=1) identify the same source document. Query parameters and document paths remain distinct. Unsupported citations on Unknown topics are removed without rejecting valid topics. Unattributed Supported content is still downgraded to Unknown. The patch was checked against an actual public-generic provider response; this validates the integration, not clinical accuracy or hospital approval.
 
-## Custom Medicine Check and external medicines
+## Drug Interaction Checker — automatic and optional website
 
-Open Drug Reference > Drug Interaction Checker > Custom Medicine Check. Nurse-station users open this checker directly after sign-in.
-
-1. Enter a public generic or brand name. Search hospital checks the catalog/reference; Search external (NLM) looks up medicines outside hospital inventory. Neither requires stock to be present. Refine the strength/formulation when several matches appear.
-2. Select an exact result and choose Review identity / add. Check the ingredients, product name, formulation and source against the prescription/package. Combination products expand to all established ingredients. Confirm the review and optionally enter total daily dose, explicit unit, route and frequency.
-3. For any name missing from both searches, choose Use unlisted name. This accepts medicines outside both catalogs without creating a hospital medicine record. Its ingredients remain unresolved for approved local rules. Source-linked AI research must establish identity from official references; it cannot guess a brand composition or turn this entry into approved content.
-4. Add 2–30 distinct medicines. Different brands of the same ingredient are allowed and flagged for duplicate exposure. At most 60 established ingredients are expanded. Expand Add / replace medicines and edit context to use Edit dose / route, Replace selected, Remove and Clear. The editor collapses after a check to leave room for the findings; Reading window opens a larger view. These actions change the list. Any list/context change invalidates previous results.
-5. Optional clinical context accepts age, eGFR, pregnancy and liver status without names or patient identifiers. These fields and dose/route/frequency values remain on the hospital server; absent context stays unknown.
-6. Click Check interactions. Hospital-reviewed DrugDrug rules and ingredient-duplication flags appear first. The main report has a concise summary and seven numbered expandable clinical sections. Scientific references and study details stay collapsed until requested. With server research enabled, Include AI source-linked research is selected initially and the actual combination is researched automatically. Uncheck it to use only the available local rules. Research this combination explicitly retries or retrieves the current sign-in's result; API/web-search charges apply.
-7. AI findings appear separately as unreviewed drafts. Expand Evidence and sources for supporting references; Research details contains the model and research time. Public medicine/ingredient names and public finding/evidence text for the chosen combination are sent to OpenAI; local patient context, doses, staff details and stock are excluded. Unreturned pairs, unknown brands, unestablished ingredients and inadequate source coverage remain UNKNOWN. No interaction identified within checked sources never means safe.
-8. Review the concise concern, suggested professional review and monitoring with the responsible prescriber/pharmacist. Expand Evidence and sources only when deeper explanation is needed. The checker does not change a prescription, authorize substitution, publish clinical content or clear dispensing.
-9. Print / PDF is available under account/workstation policy. The report includes the entered list/context, staff, computer, check time, findings and draft labels. Treat it as clinical information. Print completion is client-reported; physical delivery is not verified.
-
-## Source checks and incomplete coverage
-
-The AI Research Assistant first searches allowed prescribing, professional and peer-reviewed medical sources, then the server retrieves cited HTML/XML/plain-text bodies and checks short supporting excerpts. An additional model request assesses whether that retrieved text supports the clinical assertions. A valid URL alone is insufficient. Failed retrieval, unsupported claims, conflicting evidence without qualification or an incomplete support review withholds source-checked status and keeps coverage UNKNOWN. OpenAI-generated reference guidance can still appear for clinician review, explicitly labelled AI reference only and not independently verified. This guidance never becomes an approved finding or dispensing clearance. This is engineering validation of source support, not independent clinical or pharmacist approval. PDF-only or inaccessible evidence cannot currently pass automatic body verification; any AI reference guidance remains unverified. Up to 12 source bodies and 40 concerns are reviewed within a bounded evidence budget; any remaining pairs stay explicitly unassessed.
-
-Coverage and unresolved pairs lists missing identities and the pairs without sufficient evidence. Counts of source-supported AI concerns do not mean the other pairs are safe. Cancel research stops a queued/running custom request; jobs have a five-minute overall deadline. Completed private results remain available for 30 minutes. There is no silent paid retry. A custom job can make two charged provider requests, sharing the server's 20-request hourly limit with topic research. Patient-specific dose/context remains excluded from external research and its support-review request.
-
-Results are private to this sign-in, expire after 30 minutes and are periodically removed from server memory. Medication-list bodies are not stored in audit/idempotency records; counts, check/job identifiers, request hashes, database versions and outcomes are audited. NLM identity/search metadata may be cached in memory for 12–24 hours; it is terminology data, not an approved interaction dataset. International brand coverage is limited.
+The primary checker automatically generates a complete narrative through the existing server OpenAI API; the optional website choice preserves actual imported ChatGPT answers. Catalog membership is optional. The old fragment-based combination analysis remains disabled. See the ChatGPT-assisted chapter below for the current steps. Local published reference remains a separate reference tab and does not synthesize a substitute answer.
 
 ## Restricted nurse-station setup
 
 Use a separate standard pharmacy administration computer. In User Administration create an individual Clinical Interaction User account for each doctor, nurse or pharmacist. Enter the staff name and professional designation. A designation does not grant pharmacist dispensing powers. Existing staff may be assigned additional roles by an authorized administrator.
 
-In Workstation Management select the registered nurse computer, choose Set nurse-station access, enter its reserved private IPv4 address as observed by the server, select restriction and separately approve printing if hospital policy permits it. Save with a reason. The nurse-station cap overrides broader account roles and permits only Custom Medicine Check and session/help functions. Other main headers and clinical administration are unavailable; direct API requests are blocked too. Changing a client-supplied computer name/header or re-registering it at that address does not remove the server cap.
+In Workstation Management select the registered nurse computer, choose Set nurse-station access, enter its reserved private IPv4 address as observed by the server, select restriction and separately approve printing if hospital policy permits it. Save with a reason. The nurse-station cap overrides broader account roles and permits only Drug Interaction Checker and session/help functions. Other main headers and clinical administration are unavailable; direct API requests are blocked too. Changing a client-supplied computer name/header or re-registering it at that address does not remove the server cap.
 
 IT must maintain a DHCP reservation/static address and a direct IPv4 LAN connection. This is an address-bound access policy, not hardware attestation. Shared/NAT addresses restrict every connection behind that address and cannot identify one physical computer. A change of network address requires IT review and an updated restriction; network controls must prevent users bypassing the reserved connection. Do not configure the administration computer as a nurse station. Access restrictions take effect on server requests immediately; clients refresh their menu on heartbeat or a restriction response. Re-sign-in is required to lift a restriction embedded in an existing bearer ticket.
 
@@ -143,72 +125,96 @@ The Clinical Interaction User role alone is restricted on every computer. On a s
 Identity source documentation: https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getDrugs.html and https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getRelatedByType.html . RxNorm supplies identity only; no external interaction dataset or PH registration is inferred.
 
 
-## Seven-section interaction reports (8 December 2026)
+## Automatic interaction reports and website choices
+
+Client 0.12.0 | API 0.10.0 | Server Control 0.14.0 | 9 December 2026
+
+## Choose your workflow
+
+The workflow selector offers Automatic in-app check (OpenAI API) and ChatGPT website (manual submit/import). Automatic is the default. The optional ChatGPT plugin bridge can return an authorized website assessment without copying the answer, once IT connects its approved gateway/tunnel. It is off until explicitly enabled and connected. See CHATGPT_PLUGIN_SETUP.md.
+
+## Automatic checking — no answer copying
+
+Enter two or more generic/brand medicines, review parsed fields and Confirm Medication Profile. Names outside the hospital catalog are accepted; unknown brands/ingredients require explicit uncertainty acknowledgement. Keep package strength, prescribed dose, schedule, route and duration separate. QID and Q6H remain distinct; PRN and concentrations are not converted to invented daily doses.
+
+Click Check interactions once. Review the exact medicine profile and optional non-identifying context, remove identifiers and authorize processing by the hospital's existing server OpenAI configuration. The server researches and prepares the report; the completed answer returns directly inside DDHI. The key stays on the server. Typing does not issue API requests. A busy check does not start duplicate paid requests; after a brief connection failure, use Check interactions to resume the existing job.
+
+The complete narrative replaces the old evidence-fragment projection. All seven topics must contain explanation: Mechanism of interaction, Potential adverse effects, Magnitude of interaction, Recommended management, Alternative medicines, Clinical precautions and Practical recommendation. The report also includes the confirmed input profile, summary, overall assessment, final assessment and limitations. Sources are not limited to a fixed domain whitelist. Advice must explain uncertainty instead of leaving blank sections or inventing figures, sources, doses or reassurance. References appear after the main guidance. A complete software format is not a guarantee of clinical accuracy or exhaustive coverage.
+
+If the provider leaves topics incomplete, the server makes at most one automatic completion-repair request. Both requests use the existing server limit; API/web-search charges apply. Network, authentication, quota and provider failures do not trigger unbounded paid retries. Empty/refused/interrupted responses never become a blank finalized report. An incomplete original is retained where available, clearly labelled with the problem and explicit retry guidance. Cancel checking stops the job; a canceled or failed assessment cannot clear dispensing.
+
+Follow-up questions can also be checked automatically within the same current analysis. A new patient requires New Analysis, which clears previous context. The original full answer, model/response ID, usage and source metadata are retained separately from clinician notes and review status. Private saved history remains opt-in and encrypted; it requires the matching database AND data-protection key/certificate backup for recovery.
+
+## Server requirements and privacy
+
+Use Server Control > Research setup to enable the existing research service, retain the approved configured model and protected API key, and verify outbound access to api.openai.com. Updating a workstation alone does not update the separate server. No API key is included in installers, plugin ZIPs, logs or Git. This build did not install or replace the actual hospital server's credential.
+
+Requests use store:false with DDHI-owned current-session context; no provider conversation or previous_response_id is retained. This does not by itself establish Zero Data Retention or a regional-processing guarantee. Optional clinical context and doses are sent only after explicit authorization, unlike the old public-name-only topic pipeline. Hospital account/privacy/retention arrangements must cover that processing. Unrelated reference-topic research keeps its existing settings.
+
+Qualified clinical review, role/nurse-station restrictions, output policy and no automatic clinical publication remain in force. Use Print/Export PDF only when authorized; verify the actual Windows PDF save dialog/printer output. Automated synthetic checks do not establish clinical or clean separate-server acceptance. No live consumer conversation or actual-server provider success is inferred from transport fixtures.
+
+## Second choice — actual ChatGPT website
+
+Select ChatGPT website (manual submit/import). DDHI prepares the full question from the same confirmed entries. Review/copy it, open the official website, submit it and wait for completion; then Import website answer. Exact imported text is preserved inside DDHI. No hidden browser automation or automatic scraping is used. The detailed optional workflow is in CHATGPT_CHECKER_GUIDE.md.
+
+To avoid copying the website answer, use the authenticated plugin described in CHATGPT_PLUGIN_SETUP.md. Prepare ChatGPT plugin connection shares only the current confirmed profile and issues its scoped connection key. After IT configures the endpoint and ChatGPT tool discovery is verified, ask the plugin to assess and return the complete answer. Wait for plugin answer retrieves it directly into DDHI. The prepared package alone does not establish that connection.
 
 
+## ChatGPT-assisted Drug Interaction Checker
 
-1. Open Drug Reference → Drug Interaction Checker (restricted clinical interaction users open the checker directly).
-2. Add 2–30 medicines. Use a generic or brand search, hospital reference search, external NLM terminology search, scan/enter barcode, or medicine-only CSV import. Confirm identity and ingredients from the actual prescription/package. A barcode does not prove provenance or contain a complete clinical record.
-3. Optional strength, dose per administration, total daily dose with explicit units, frequency, route, duration and indication remain separate. Missing values show **Not provided**. Do not enter patient names or identifiers. Exact unambiguous hospital-published names can resolve to ingredient definitions; ambiguous names remain unresolved. International brands may require manual identification and reviewed source research.
-4. Click **Check interactions**. The server evaluates every distinct ingredient pair, including known combination-product ingredients. Thirty distinct ingredients produce 435 pairs. More ingredients in combination products produce more pairs. The complete table accounts for unsupported pairs as unknown.
-5. Review the summary, then expand an interaction. Every report has exactly seven numbered sections: mechanism; adverse effects; magnitude; management; Alternative Medicines; precautions; practical recommendation. Severity and evidence confidence are separate. A reported exposure increase is not the same percentage increase in adverse-event risk.
-6. Use **Filter reports** for medicine, severity, risk, confidence or action. Source references and study context are expandable. Missing clinical history, absent rules, overdue review and unavailable inventory remain explicit limitations.
-7. If enabled by IT, AI research uses only public medicine/ingredient names and source text. It does not receive the optional patient context or dose fields. Its source-checked results and unverified reference guidance remain labelled separately from hospital-published rules. Research cannot approve prescribing, substitution, inventory movements or dispensing.
-8. Conditional alternatives are re-evaluated against the complete remaining ingredient list using available local rules, including known cumulative patterns. Unresolved coverage remains unknown; no option is cleared automatically. Review diagnosis, susceptibility, formulation, allergies and contraindications. A medicine being in stock does not make it clinically preferable.
-9. **Reading window**, **Copy report**, **Print report** and **Export PDF** use the same structured report. Copy/printing/export require the hospital's workstation print policy. PDF uses Windows **Microsoft Print to PDF** and its Save dialog. Cancelling creates no confirmed output. Audit records are client-reported print/export status, not proof of a physical print or saved PDF. Complete pair coverage is available in the app; routine print/PDF includes the summary and significant findings, rather than hundreds of unknown-pair rows.
-10. Editing the list/context invalidates old results. Results expire after 30 minutes; sign-out clears the current report and its reading windows. Recheck after a clinical publication change. No disconnected dispensing is introduced.
+Client 0.12.0 | API 0.10.0 | Server Control 0.14.0 | 9 December 2026
 
-### Medicine CSV
+## Enter once, read the answer in DDHI
 
-Use exactly these headers, with 1–30 rows:
+1. Open Drug Reference > Drug Interaction Checker. Restricted clinical accounts open this checker directly.
+2. Type two or more medicines in the medication box. Separate medicines with new lines or semicolons. Include the actual prescribed doses and schedules. Choose Review parsed medicines, edit any proposed fields and confirm the medication profile. Catalog lookup is optional; names outside the hospital catalog are accepted with explicit identity uncertainty. Brand ingredients are never guessed. Package strength is separate from prescribed dose.
+3. Choose Analyze with ChatGPT. Review the complete question, remove identifiers and confirm hospital authorization. DDHI copies the reviewed question and opens the official ChatGPT website. No clinical information is placed in a browser URL.
+4. In an authorized ChatGPT account, start a new conversation for each patient/context. Paste and submit the copied question once. Wait until ChatGPT finishes and use its normal Copy answer action. DDHI cannot observe or control generation.
+5. Return to DDHI and choose Import ChatGPT Answer. Confirm that generation finished and the answer belongs to this exact medication profile. The full answer opens in the formatted report. Original ChatGPT Answer retains the exact imported text and its SHA-256 fingerprint. No API report replaces or rewrites it.
 
-`Name,Strength,Dose,Unit,Frequency,Route,Duration,Indication`
+ChatGPT submission and answer copying remain user actions. Automatic submission, scraping, account-cookie reuse and automatic answer extraction are not implemented. The app does not embed a signed-in ChatGPT browser. The completed answer is displayed inside DDHI after import. ChatGPT subscriptions and OpenAI API billing are separate; the server API key is not a consumer ChatGPT login. Unrelated drug-reference research may continue using its existing API settings and charges.
 
-Only Name is required. Quote comma-containing fields. Unknown columns (including patient identifiers) are rejected. Imported dose text is per administration; it is never inferred to be a total daily dose. File size is limited to 64 KB. Confirm every imported medicine. Audit stores count and SHA-256 only, without filename or medicine-list body. Live Cerebro import remains disabled until an approved interface exists.
+## Complete report and follow-ups
 
-### Clinical evidence package — independent review required
+The prepared question requests the seven clinical sections, medication profile, summary, overall classification, final assessment and limitations from the requested report format. Dosage, schedule and optional non-identifying clinical context are included after your authorization. QID and Q6H remain distinct. PRN has no invented fixed daily total. Calculations are displayed only for an explicit unambiguous dose and schedule; slash strengths, concentrations and conflicting instructions require review.
 
-`Database/clinical-evidence/ddhi-official-label-review-2026-12-08.json` is **unapproved review material**, never automatically imported, seeded or published. It contains original factual synopses of 19 specific versioned official labels: ten requested pair scenarios, five explicit cumulative patterns and conditional alternatives. It is a limited reference package, not a comprehensive licensed interaction service.
+An incomplete answer is retained as an Incomplete ChatGPT Clinical Report. Inspect Completeness / identity review, choose Copy Completion Request, ask ChatGPT in the same conversation for the complete corrected answer, then re-import. Missing binding/completion markers require an authorized qualified reviewer to attest the profile/origin; a marker is not proof of origin or clinical accuracy. Wrong profile, dose or schedule is rejected, with the pending original still recoverable or discardable. Re-imports preserve superseded originals separately. Large reports that exceed safe display limits remain available as originals; no partial document is presented as final.
 
-The supplied source manifest records SPL identifiers, effective dates, versions, verification date and source-document SHA-256. The generation script verifies the downloaded public source hashes before producing the package. Full downloaded label bodies remain outside the release. Source verification is engineering/content traceability, not independent hospital clinical approval. Proposed DDHI severity categories must be reviewed independently; they are not claimed to be FDA-assigned categories.
+Ask Follow-up Question prepares a separately identified request for the same conversation. Submit it in ChatGPT, then Import Follow-up Answer. Follow-ups stay separate from the original report and invalidate prior review. For a different patient, choose New Analysis: previous medicines, context, answers, follow-ups and notes are cleared from the current view. A browser conversation is not cleared by DDHI; start a new one yourself. Account sign-out clears the workstation view.
 
-A pharmacist with clinical-content administration permission should inspect the JSON, source sections and appropriateness for hospital practice, confirm rights, then use **Drug Reference → Database Administration** to preview/import as a draft. A different authorized reviewer must approve publication through the existing workflow. LastReviewed and ReviewDue are provisional content-review dates, not evidence of that person's approval. If this starter package would replace an existing broader clinical publication, merge and review the content first; importing a standalone replacement loses the prior package's coverage. Never publish simply to remove an UNKNOWN banner.
+## Review, print and policy
 
-Generic reference entities have no established marketed strength, brand, registration or barcode. The package has no Product records or stock mappings. Its ten limited monographs contain identification, an interaction synopsis and precautions only; other topics remain UNKNOWN. No marketed product is invented. Existing reviewed mappings remain required for fully verified inventory identity. A name-only inventory match is explicitly unverified and does not approve a substitution. Inventory snapshots subtract active reservations and exclude expired, recalled, quarantined and inactive stock; quantities can change after the snapshot.
+Add Clinical Notes stores the clinician's own comments separately. Mark as Clinically Reviewed requires an assigned Pharmacist, Chief Pharmacist or Clinical Reviewer role, qualification attestation, critical-recommendation verification and a review comment. System Administrator alone is not clinical approval. New notes or answers invalidate the current review and preserve past review metadata. Imported origin and completion remain user-attested, not independently authenticated ChatGPT provenance.
 
-Only explicitly published cumulative participant patterns run locally. Current review material covers QT prolongation, bleeding, serotonin syndrome, sedation/respiratory depression and nephrotoxicity. Other domains remain insufficient unless additional reviewed rules are published. Numerical effects from different inhibitors are never summed. Unknown coverage is not a negative finding.
+Report controls provide complete-answer copying, authorized original recovery, print and PDF through Windows Microsoft Print to PDF. Hospital policy and workstation permissions are checked on the server, including after the print dialog. Printing may require clinical review. The app records job submission; operators must confirm actual printer delivery or the Windows PDF save dialog. No physical-print or PDF-save acceptance has been claimed. Unsafe HTML is never executed; links require explicit clicks and public HTTP(S) destinations. Remote images and scripts are not loaded.
 
-### Installation, backup and rollback
+Scientific references remain in the original report. They are not stripped, silently shortened or converted to invented evidence. Exposure charts are only derived from explicit source-labelled numeric tables after a qualified reviewer separately attests source/condition verification. Percent change and fold change are separate units; bars never represent invented adverse-event probabilities.
 
-1. On the **separate hospital server**, take an authenticated encrypted backup using the existing server tools. Preserve its password/key through the hospital's approved process and test a restore on an isolated machine. The development backup in this project's backups folder is not a backup of the hospital server.
-2. Record installed versions, current clinical publication, pairing identity, protected configuration and custom server paths. Stop the DDHI API/worker using Server Control. Install the new server package as Administrator, preserving ProgramData configuration, database and pairing identity. No API key is included or replaced in this release. PostgreSQL credentials are never distributed in the client.
-3. Start and verify server/database health. Install client 0.11.1 on the workstations, retaining their paired server identity. Check with an authorized restricted clinical interaction account that only the checker is accessible; printing remains a separate policy.
-4. No relational database migration is introduced by this report upgrade. Existing immutable clinical-package JSON stores the optional structured report fields. Old packages remain accepted by the new version.
-5. For rollback, stop services and restore the previous application binaries/installers. **Before downgrading**, republish the previous clinical package that contains no new Report/CumulativeRules/extended source properties, or restore the verified pre-upgrade database. Old binaries reject new unknown package fields. A database restore discards post-backup changes and requires explicit hospital approval. Preserve all later activity and follow the hospital recovery plan. Do not overwrite ProgramData or delete database accounts.
-6. Confirm HTTPS/pairing and sign-in after upgrade/rollback. No firewall, hostname, certificate or password reset is required merely for this report feature. Existing LAN security continues unchanged.
+System Administrators can open Report, history and administration > Checker Administration to enable/disable the feature, authorize storage, restrict roles, choose qualified review roles, control copy/print/PDF, require review before output and edit the complete prompt template. Mandatory sections, profile markers and the completion marker are retained. API fallback is permanently off for this checker. The server audit contains staff, role, workstation, timestamps and action identifiers/hashes, not raw medicine lists, answers or patient context.
 
-### Validation and limits
+## History, privacy and recovery
 
-The engineering suite tests all pair counts through 30 ingredients, combination expansion, seven-section ordering, numeric provenance/units, stale/conditional withholding, full-list alternatives, private ownership, role restrictions, metadata-only import/export audit and narrow stock calculation. Factual example regressions compare the review package with checked official-label passages. Synthetic UI and document checks do not constitute real-patient clinical validation. Dedicated clean-server installation, multidisciplinary hospital acceptance and the new live provider protocol acceptance are pending.
+Central history is OFF by default. Save Analysis requires enabled hospital policy and explicit consent each time. Saved revisions are append-only, encrypted using the server data-protection keys and private to the owning staff account. Analysis History displays the 100 most recent saved revisions and filters those displayed rows by medicine or analysis ID. Older revisions remain stored but are not browsable in this release. Saved history is not automatically reused as a new assessment; choose New Analysis for a new context.
 
-No new paid provider or library is added. Existing OpenAI research settings and API/web-search charges apply; richer structured responses can consume more tokens. Per-server request limits and five-minute job deadlines remain. Without internet, the running central server can use its hospital-published local rules; absence of an approved package remains UNKNOWN. It cannot supply exhaustive MIMS/Lexicomp/Micromedex coverage from an API key alone.
+Unsaved analyses exist in server memory for at most eight hours, subject to bounded session/memory capacity. They are not durable drafts and can be lost on restart. Save/recover authorized material before leaving. The operating system clipboard and the separate ChatGPT conversation follow their own retention; DDHI does not silently clear or monitor them. Use only hospital-approved account/privacy settings, omit all identifiers and consider re-identification from detailed clinical context. Public medicine names do not make accompanying context non-sensitive.
 
-### Glossary additions
+Back up the database AND matching server data-protection key ring and the certificate/private key protecting that ring through the existing approved protected configuration recovery procedure. Database backup alone cannot recover encrypted analyses. Retain key/certificate access under approved IT custody. Immutable history requires a separate approved retention/disposal process; there is no per-user delete or automatic retention purge in this build. A missing key produces a recovery error, not an empty substitute answer.
 
-- **Candidate pair:** One unique unordered pair of distinct identified ingredients; checking it does not imply a rule exists.
-- **Cumulative risk:** A source-supported concern involving a specified group of medicines; not the arithmetic sum of pair risks.
-- **Magnitude:** A numerical observation with units, comparator and study context, such as AUC or serum concentration.
-- **Cmax:** Observed peak concentration in the specified study.
-- **AUC:** Area under a concentration-time curve; a measure of exposure, not a probability of harm.
-- **Evidence confidence:** Source support and review status, separate from the seriousness of a possible effect.
-- **Conditional alternative:** A possible treatment option requiring indication and complete-list review plus clinical authorization.
-- **Unknown coverage:** Evidence or identity insufficient to assess; never equivalent to no interaction.
+## Upgrade and rollback
 
+Take an independently verified encrypted database/configuration/key backup before installation. Upgrade the actual server to 0.14.0 and use Server Control as Administrator under the original setup account to apply database updates. Existing accounts, catalog, stock and pairing identity stay in place. The migration adds ChatGptPolicyRecords and ChatGptAnalysisRecords and their runtime grants/immutability triggers; it does not replace clinical rules. Repair staff roles if needed to add Clinical Reviewer. Then update clients to 0.12.0 and verify health and existing operations.
 
-## Medicine-entry and sign-in fixes (0.11.1 / 0.13.1)
+Rollback application binaries using the checkpoint backup only in an approved maintenance window. The old API checker can become available again in old binaries; disable research/close checker access before rollback. Do not drop the new immutable tables or claim a destructive down-migration is supported. Keep the additive schema and protected keys, or perform a coordinated full database/configuration restore with IT. Do not mix old and new client/server versions for this workflow.
 
-Medicine-name suggestions run in the background and keep the typing cursor available. A changed query cancels the older suggestion request. Click Check interactions once: the banner shows local checking, AI research and evidence review. Keep Include AI research selected to research the combination automatically when the server has its existing research key enabled.
+## Acceptance still required
 
-Research uses the existing OpenAI API for concise ChatGPT-style synthesis. Sources include professional medical references, specialist interaction resources and peer-reviewed journals as well as current prescribing information. Scientific references and study context remain collapsed. ChatGPT website conversations are not imported as verified clinical evidence. Unsupported figures, doses and safety conclusions are not invented. See CHECKER_USABILITY_AND_SESSION_UPDATE.md for source and deployment limits.
+Automated fixtures verify software parsing, role access, completeness, original preservation, encryption, policy and rendering. They are fictional and are NOT clinical validation or actual ChatGPT transcripts. The three supplied examples are scenario descriptions, not full original answers. Before hospital acceptance, an authorized clinician must submit each scenario in the hospital-approved ChatGPT account, import the complete actual response, compare every section/table/original, verify high-risk recommendations against current authoritative prescribing information, test follow-ups/new-patient isolation, save/reload after protected-key recovery, and confirm actual printer/PDF output on separate hospital computers. Do not infer clinical coverage or prescribing permission from a successful software test.
 
-The client automatically renews its short-lived login token. A new sign-in lasts up to eight hours, including while waiting for research. Manual sign-out, account access changes and the fixed shift deadline still require sign-in. Update both server and clients, then sign out and sign in once to replace old 20-minute sessions. Network interruption alone does not erase the signed-in identity.
+## Glossary
+
+Browser-assisted: DDHI prepares and imports; the user operates the official ChatGPT conversation.
+Original: the exact imported text; formatting does not alter its stored value.
+Binding markers: analysis/profile identifiers used to detect mismatched imports; not proof of source authenticity.
+Complete: structurally complete, with required sections and profile checks; not a medical accuracy rating.
+Clinically reviewed: a named authorized clinician attested review of the current content fingerprint.
+Uncertainty: missing or unestablished identity/evidence; never equivalent to a safe interaction.

@@ -65,7 +65,8 @@ def main():
     # hashes and historical scope rather than being relabelled as current/live proof.
     evidence = {}
     gates = {
-        'InteractionReportRelease.json': ['medicineEntryRegressionPassed','singleClickCheckPassed','automaticSessionRenewalPassed','broaderMedicalReferenceContractPassed','allAutomatedChecksPassed','sevenSectionPresentationPassed','officialLabelRegressionsPassed','nativeReportReviewed','printPagesReviewed','manualPagesReviewed','sourceProvenanceVerified','noAutomaticClinicalPublication'],
+        'AutomaticInteractionRelease.json': ['allAutomatedChecksPassed','completeOriginalPreservationPassed','legacyFragmentPipelineDisabled','automaticNarrativeTransportPassed','pluginProtocolPassed','roleAndWorkstationPolicyPassed','encryptedOptInHistoryPassed','profileIsolationPassed','nativeReportReviewed','printPagesReviewed','manualPagesReviewed','noAutomaticClinicalPublication'],
+        'ChatGptBrowserRuntime.json': ['publishedRuntimeRole','restrictedClinicalAccess','apiFallbackDisabled','outsideCatalogAccepted','completeOriginalPreserved','encryptedHistoryRoundtrip','syntheticFixtureOnly','automaticConsentEnforced','pluginAuthenticationEnforced'],
         'BackupRestore.json': ['backupAuthenticated','restoreSucceeded','countsMatch'],
         'PublishedServerSmoke.json': ['httpsHealth','testCertificatePinned','anonymousDenied','bootstrapSucceeded','staffAuthentication','accessTokenRefresh','catalogAndReceiving','auditChainValid','workerStarted'],
         'RoleUpgradeRuntime.json': ['automaticStartupRepair','explicitRepair','existingAccountsPreserved','existingAssignmentsPreserved','existingRoleIdsPreserved','protectedCredentialsUnchanged','runtimeRoleCatalogReadOnly','isolatedDatabase'],
@@ -76,10 +77,10 @@ def main():
         data=json.loads((RELEASE/'Tests'/filename).read_text(encoding='utf-8-sig'))
         if any(data.get(k) is not True for k in required):raise RuntimeError('Incomplete current release evidence: '+filename)
         evidence[filename]=data
-    report=evidence['InteractionReportRelease.json']
+    report=evidence['AutomaticInteractionRelease.json']
     for name,digest in report['artifactSha256'].items():
         if sha(RELEASE/name)!=digest:raise RuntimeError('Report review is stale: '+name)
-    for filename in ['RoleUpgradeRuntime.json','CustomInteractionRuntime.json']:
+    for filename in ['RoleUpgradeRuntime.json','CustomInteractionRuntime.json','ChatGptBrowserRuntime.json']:
         if evidence[filename]['apiAssemblySha256'].lower()!=sha(RELEASE/'Server/Api/DDHI.Pharmacy.Api.dll'):raise RuntimeError('Runtime evidence is stale: '+filename)
     installers=evidence['InstallerPayloadSmoke.json']
     for key,name in [('clientInstallerSha256',executables[1]),('serverInstallerSha256',executables[2])]:
@@ -109,7 +110,7 @@ def main():
             if path.is_file() and not any(p in ('bin', 'obj', '__pycache__') for p in path.relative_to(ROOT).parts):
                 source_files.append(path)
     for name in ('AGENTS.md', '.gitignore', '.gitattributes', 'README.md', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md',
-                 'DDHI.SmartPharmacy.sln', 'Directory.Build.props', 'global.json', 'NuGet.Config'):
+                 'DDHI.SmartPharmacy.sln', 'Directory.Build.props', 'global.json', 'NuGet.Config', 'TEMP-openai-migration-ledger.md'):
         source_files.append(ROOT / name)
     with zipfile.ZipFile(source_archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(source_files):
@@ -118,7 +119,7 @@ def main():
     timestamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
     manifest = {
         'application': 'DDHI Smart Pharmacy Barcode Manager',
-        'version': '0.13.1-checker-usability-and-session-renewal', 'components': {'client': '0.11.1', 'clientInstaller': '0.11.1', 'api': '0.9.1', 'worker': '0.4.0', 'serverControl': '0.13.1', 'serverInstaller': '0.13.1', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
+        'version': '0.14.0-complete-reports-and-chatgpt-plugin', 'components': {'client': '0.12.0', 'clientInstaller': '0.12.0', 'api': '0.10.0', 'worker': '0.4.0', 'serverControl': '0.14.0', 'serverInstaller': '0.14.0', 'postgresql': '17.12'}, 'classification': 'Hospital evaluation build; production acceptance pending',
         'hospital': 'Digos Doctors Hospital, Inc.',
         'developer': 'Vicente C. Cavalida Jr. MD', 'verifiedAtAsiaManila': timestamp,
         'tests': results, 'evidence': evidence,
@@ -126,7 +127,7 @@ def main():
                        'sha256': sha(RELEASE / name)} for name in executables],
         'sourceSha256': sha(source_archive),
         'productionAccepted': False, 'liveCerebroEnabled': False,
-        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False, 'providerProtocol': 'clinical-report-v4', 'liveProviderProtocolAcceptance': 'Pending; prior protocol-v2 evidence is historical only', 'unapprovedClinicalReviewPackIncluded': True,
+        'clinicalDatasetValidated': False, 'comprehensiveClinicalCoverage': False, 'externalAIEnabled': False, 'externalResearchAvailable': True, 'liveExternalResearchVerified': False, 'providerProtocol': 'Automatic narrative Responses API plus optional website and prepared plugin', 'consumerSubmissionAutomatic': False, 'consumerAnswerExtractionAutomatic': False, 'consumerSessionAcceptance': False, 'pluginGatewayConfigured': False, 'pluginInstalledInChatGpt': False, 'automaticNarrativeAvailable': True, 'liveProviderProtocolAcceptance': 'Unrelated API topic research only; consumer workflow operator acceptance pending', 'unapprovedClinicalReviewPackIncluded': True,
         'cleanMachineInstallerAcceptance': False, 'physicalScannerAcceptance': False,
     }
     (RELEASE / 'Checksums/ReleaseVerification.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

@@ -3,7 +3,7 @@ namespace DDHI.Pharmacy.Contracts;
 // Mirrors API role policies for navigation only; the API remains the authority.
 public static class ClientAccessPolicy
 {
-    public static readonly string[] KnownRoles = [InteractionAccess.Role,"Read-Only User", "Inventory Clerk", "Pharmacy Assistant", "Pharmacist", "Chief Pharmacist", "Pharmacy Administrator", "Auditor", "System Administrator"];
+    public static readonly string[] KnownRoles = [ChatGptBrowserRules.ReviewerRole,InteractionAccess.Role,"Read-Only User", "Inventory Clerk", "Pharmacy Assistant", "Pharmacist", "Chief Pharmacist", "Pharmacy Administrator", "Auditor", "System Administrator"];
     public static readonly string[] AllPages = ["Dashboard", "Scan Medicine", "Medicine Master", "Drug Reference", "Barcode Registration", "Inventory Receiving", "Inventory Management", "Medication Dispensing", "Stock Transfers", "Returns and Adjustments", "Expiration Monitoring", "Medicine Recalls", "Cerebro Synchronization", "Reports", "Scanner Settings", "Workstation Management", "User Administration", "Audit Trail", "System Settings", "About Application"];
     public static bool Has(IEnumerable<string> roles, string policy) => roles.Any(role => policy switch {
         "Catalog" => role is "Chief Pharmacist" or "Pharmacy Administrator",

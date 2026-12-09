@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ddhi-drug-interaction",
+  "version": "0.1.0",
+  "description": "Clinical interaction research in the DDHI report format, with an optional authenticated DDHI request/answer bridge.",
+  "author": {
+    "name": "Digos Doctors Hospital, Inc."
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DDHI Drug Interaction",
+        "shortDescription": "Complete interaction reports",
+        "longDescription": "Prepare readable seven-topic interaction assessments and, after IT connects the restricted server bridge, return authorized complete answers directly to DDHI.",
+        "developerName": "Digos Doctors Hospital, Inc.",
+        "capabilities": [],
+        "logo": "./assets/hospital-logo.png",
+        "composerIcon": "./assets/hospital-logo.png",
+        "defaultPrompt": "Assess the medicines I share and explain interactions, management, alternatives and uncertainty."
+      }
+    }
+  }
+}

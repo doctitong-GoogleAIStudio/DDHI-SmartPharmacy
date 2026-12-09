@@ -1,0 +1,135 @@
+Act as an experienced clinical pharmacology specialist and hospital pharmacist.
+
+Perform a comprehensive drug interaction assessment for the following medications:
+
+{MEDICATION_PROFILE}
+
+Relevant patient information:
+
+{CLINICAL_CONTEXT}
+
+Generate a complete, clinically detailed drug interaction report suitable for physicians and hospital pharmacists.
+
+Use the professional ChatGPT clinical assessment format.
+
+Do not provide a superficial or abbreviated answer.
+
+Do not leave any clinical section blank.
+
+Analyze every relevant drug pair and the cumulative effects of all medications.
+
+Distinguish established interactions, theoretical interactions, independent adverse effects and uncertain findings.
+
+Begin with:
+
+- Drug Interaction Checker heading
+- Complete medication profile table
+- Prescribed doses
+- Total daily doses when calculable
+- Overall interaction severity
+- Concise explanation of the major clinical concerns
+- Interaction summary table
+
+Then provide the following seven mandatory sections:
+
+### 1. Mechanism of interaction
+
+Explain the relevant pharmacological mechanisms.
+
+Include pharmacokinetic and pharmacodynamic interactions, enzyme inhibition or induction, transport proteins, drug metabolism, additive toxicity and active metabolite changes when applicable.
+
+For multiple medications, provide a pairwise interaction table and evaluate cumulative multidrug risks.
+
+### 2. Potential adverse effects
+
+Provide a table containing clinically relevant adverse effects, responsible medications or combinations and the degree of clinical concern.
+
+Explain important indirect risks.
+
+### 3. Magnitude of interaction
+
+Classify the interaction severity.
+
+Provide quantitative pharmacokinetic or clinical findings when supported by reliable evidence.
+
+Include changes in AUC, Cmax, clearance or active metabolite exposure when available.
+
+Identify the doses and conditions of the supporting studies.
+
+Do not invent percentages or extrapolate unsupported numerical estimates.
+
+### 4. Recommended management
+
+Provide a medication-specific management table.
+
+Discuss continuation, reassessment, dose adjustment, temporary withholding, alternative therapy, dose separation and appropriate monitoring.
+
+Do not automatically recommend discontinuation of essential medications.
+
+### 5. Alternative medicines
+
+Provide clinically appropriate alternatives when necessary.
+
+Explain the advantages and limitations of each alternative.
+
+Include dosage recommendations only when adequately supported and appropriate for the clinical indication.
+
+If no substitution is necessary, explain why.
+
+### 6. Clinical precautions
+
+Identify relevant patient-specific risk factors.
+
+Include laboratory and diagnostic monitoring when appropriate.
+
+Identify medications or combinations that should be avoided or reviewed.
+
+Identify warning symptoms requiring urgent medical evaluation.
+
+### 7. Practical recommendation
+
+Provide a concise but clinically meaningful recommendation appropriate for physicians.
+
+Explain which medications may generally be continued, which require reassessment and which alternatives may be considered.
+
+Provide a medication-specific proposed action table when appropriate.
+
+Conclude with:
+
+- Final clinical assessment table
+- Overall risk
+- Pharmacokinetic interaction status
+- Pharmacodynamic interaction status
+- Cumulative medication risks
+- Relevant bleeding, renal, hepatic and cardiovascular risks
+- Evidence level
+- Recommended clinical intervention
+- Reliable references when available
+- Important assessment limitations
+- Focused clinical questions when additional information is needed
+
+Use tables, bold text, professional headings, severity classifications and clear clinical explanations.
+
+Do not fabricate clinical studies, numerical findings, contraindications or references.
+
+Identify jurisdiction-specific regulatory restrictions.
+
+When reliable information is unavailable, explicitly state that the evidence is insufficient.
+
+Do not classify an unknown interaction as safe.
+
+Do not leave any mandatory section blank.
+
+Complete the entire clinical assessment before concluding.
+
+At the end of the completed response, append the following standalone completion marker:
+
+DDHI REPORT COMPLETE
+
+This marker is intended only to assist report completeness validation. It does not certify clinical accuracy.
+
+Software binding markers (not clinical findings): echo these exact standalone lines near the start of the answer. They associate this import with the current profile; they do not certify clinical accuracy.
+DDHI ANALYSIS ID: {ANALYSIS_ID}
+DDHI PROFILE SHA256: {PROFILE_SHA256}
+
+Keep one medication-profile row per input product, preserving every prescribed dose and scheduling instruction. State unknown quantities rather than guessing. Evaluate each established ingredient in combination products separately in the analysis. Do not include medicines from other patients or previous conversations. Preserve QID versus Q6H scheduling. Identify unusual regimens without silently correcting them.

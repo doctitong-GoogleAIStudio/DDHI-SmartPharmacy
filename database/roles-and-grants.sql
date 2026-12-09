@@ -38,3 +38,11 @@ END $$;
 -- Role definitions belong to server setup; account membership is managed separately.
 GRANT SELECT ON public."AspNetRoles" TO ddhi_runtime;
 REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public."AspNetRoles" FROM ddhi_runtime;
+
+-- Browser-assisted ChatGPT originals/policy revisions are append-only and reports are encrypted.
+DO $$ BEGIN
+ IF to_regclass('public."ChatGptAnalysisRecords"') IS NOT NULL THEN
+  GRANT SELECT, INSERT ON "ChatGptAnalysisRecords", "ChatGptPolicyRecords" TO ddhi_runtime;
+  REVOKE UPDATE, DELETE, TRUNCATE ON "ChatGptAnalysisRecords", "ChatGptPolicyRecords" FROM ddhi_runtime;
+ END IF;
+END $$;

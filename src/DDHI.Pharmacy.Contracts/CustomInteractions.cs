@@ -4,13 +4,14 @@ public static class InteractionAccess
 {
     public const string Role="Clinical Interaction User";
     public const string NurseStation="Nurse Station — Interaction Checker Only";
-    public static bool RoleOnly(IEnumerable<string> roles)=>roles.Contains(Role)&&!roles.Any(r=>ClientAccessPolicy.KnownRoles.Contains(r)&&r!=Role);
+    public static bool RoleOnly(IEnumerable<string> roles)=>roles.Any(r=>r==Role||r==ChatGptBrowserRules.ReviewerRole)&&!roles.Any(r=>ClientAccessPolicy.KnownRoles.Contains(r)&&r!=Role&&r!=ChatGptBrowserRules.ReviewerRole);
     public static bool Allowed(string method,string path)
     {
-        if(method=="GET")return path=="/api/me"||path=="/api/interaction/status";
+        if(method=="GET")return path=="/api/me"||path=="/api/interaction/status"||path=="/api/interaction/chatgpt/status"||path=="/api/interaction/chatgpt/history";
         if(method!="POST")return false;
         if(path is "/api/workstations" or "/api/sessions/start")return true;
         if(path.StartsWith("/api/sessions/")&&Guid.TryParse(path.Split('/').ElementAtOrDefault(3),out _))return path.EndsWith("/heartbeat")||path.EndsWith("/end");
+        if(path.StartsWith("/api/interaction/chatgpt/",StringComparison.Ordinal))return new[]{"plugin-connect","plugin-revoke","analyze","analysis-job","analysis-cancel","match","prepare","state","approve-prompt","import","followup","note","review","save","load","cancel","output"}.Contains(path["/api/interaction/chatgpt/".Length..]);
         return path is "/api/interaction/search" or "/api/interaction/identity" or "/api/interaction/check" or "/api/interaction/research" or "/api/interaction/job" or "/api/interaction/print" or "/api/interaction/cancel" or "/api/interaction/report" or "/api/interaction/import-event";
     }
 }

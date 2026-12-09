@@ -1,0 +1,24 @@
+"""Bind software-only verification to the browser-assisted release; no consumer/clinical acceptance inferred."""
+from pathlib import Path
+import argparse,hashlib,json,xml.etree.ElementTree as ET
+from pypdf import PdfReader
+ap=argparse.ArgumentParser()
+for n in ['native','print','manual']:ap.add_argument('--confirm-'+n+'-review',action='store_true')
+a=ap.parse_args();assert a.confirm_native_review and a.confirm_print_review and a.confirm_manual_review
+r=Path(__file__).resolve().parents[1];out=r/'release/Tests'
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+suites={}
+for name in ['UnitTestsFinal.trx','IntegrationTestsFinal.trx','RestoredDatabaseFinal.trx','ServerManagerTests.trx','ClientSessionTests.trx']:
+ rows=[x for x in ET.parse(out/name).iter() if x.tag.endswith('UnitTestResult')];assert rows and all(x.attrib['outcome']=='Passed' for x in rows),name;suites[name]=rows
+for suite,fragment,count in [('UnitTestsFinal.trx','ChatGptBrowserTests.',46),('IntegrationTestsFinal.trx','Browser',3),('ServerManagerTests.trx','BrowserChatGptPresentationTests.',14),('UnitTestsFinal.trx','AutomaticInteractionTests.',8),('IntegrationTestsFinal.trx','PluginHandshakeListsOnlyRestrictedClinicalToolsAndReturnsOriginalToWorkstation',1),('ClientSessionTests.trx','SessionRenewalTests.',6)]:
+ assert sum(fragment in x.attrib.get('testName','') for x in suites[suite])>=count,fragment
+runtime=json.loads((out/'ChatGptBrowserRuntime.json').read_text(encoding='utf-8-sig'));assert runtime['completeOriginalPreserved'] and runtime['encryptedHistoryRoundtrip'] and not runtime['consumerSessionUsed']
+proof=json.loads((r/'work/browser-native-review/proof.json').read_text());assert proof['originalUnchanged'] and proof['noPatientData'] and not proof['actualChatGptTranscript'];assert proof['pages']==len(list((r/'work/browser-native-review').glob('page-*.png')))>1
+manuals={}
+for pdf,folder in [('DDHI-SmartPharmacy-Complete-User-Manual.pdf','manual-review-automatic'),('DDHI-Drug-Reference-Guide.pdf','guide-review-automatic')]:
+ p=r/'release/Documentation'/pdf;reader=PdfReader(p);pages=list((r/'work'/folder).glob('page-*.png'));assert len(pages)==len(reader.pages)>0;txt=' '.join(x.extract_text() for x in reader.pages);assert 'Enter once, read the answer in DDHI' in txt and '0.12.0' in txt and '0.14.0' in txt and '0.10.0' in txt;manuals[pdf]=dict(pages=len(pages),sha256=sha(p),renderSha256={x.name:sha(x) for x in pages})
+paths=['Plugins/DDHI-ChatGPT-Plugin-Prepared.zip','Documentation/CHATGPT_PLUGIN_SETUP.md','Documentation/AUTOMATIC_INTERACTION_GUIDE.md','Client/DDHI-SmartPharmacy.exe','Server/Api/DDHI.Pharmacy.Api.dll','Server/Api/DDHI.Pharmacy.Infrastructure.dll','Server/Api/DDHI.Pharmacy.Application.dll','Server/Api/DDHI.Pharmacy.Contracts.dll','Server/Manager/DDHI-SmartPharmacy-Server.exe','Documentation/DDHI-SmartPharmacy-Complete-User-Manual.pdf','Documentation/DDHI-Drug-Reference-Guide.pdf','Documentation/CHATGPT_CHECKER_GUIDE.md']
+source=[*r.glob('src/*/AutomaticInteraction*.cs'),*r.glob('src/*/ChatGpt*.cs'),*r.glob('src/*/Browser*.cs'),r/'src/DDHI.Pharmacy.Application/Resources/ChatGptClinicalPrompt.txt',r/'src/DDHI.Pharmacy.Api/CustomInteractionEndpoints.cs']
+report=dict(allAutomatedChecksPassed=True,completeOriginalPreservationPassed=True,legacyFragmentPipelineDisabled=True,automaticNarrativeTransportPassed=True,pluginProtocolPassed=True,roleAndWorkstationPolicyPassed=True,encryptedOptInHistoryPassed=True,profileIsolationPassed=True,nativeReportReviewed=True,printPagesReviewed=True,manualPagesReviewed=True,noAutomaticClinicalPublication=True,tests={k:len(v) for k,v in suites.items()},manuals=manuals,printPreviewPages=proof['pages'],sourceSha256={p.relative_to(r).as_posix():sha(p) for p in source},artifactSha256={p:sha(r/'release'/p) for p in paths},renderSha256={p.name:sha(p) for p in (r/'work/browser-native-review').glob('*.png')},accessMethod='Automatic in-app API; optional manual website and prepared authenticated plugin',automaticApiAnswers=True,automaticConsumerWebsiteSubmission=False,consumerAnswerExtraction=False,pluginGatewayConfigured=False,pluginInstalledInChatGpt=False,consumerSessionAcceptance=False,clinicalAcceptance=False,comprehensiveCoverage=False,physicalPrintAcceptance=False,systemPdfSaveDialogAcceptance=False,cleanSeparateServerAcceptance=False,clinicalFixtures='Synthetic software tests only; supplied three scenario descriptions are not full original ChatGPT transcripts',history='Off by default; private encrypted append-only revisions; UI displays latest 100 saved revisions',componentVersions=dict(client='0.12.0',api='0.10.0',serverControl='0.14.0'))
+(out/'AutomaticInteractionRelease.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(dict(tests=report['tests'],printPages=proof['pages'],clinicalAcceptance=False,consumerSessionAcceptance=False)))

@@ -48,6 +48,8 @@ builder.Services.AddSingleton(_=>new ClinicalResearchService(
  ()=>ClinicalResearchService.ReadKey(Path.GetDirectoryName(Environment.GetEnvironmentVariable("DDHI_CONFIG_FILE"))??Path.Combine(AppContext.BaseDirectory,"clinical-research"))));
 var interactionRoot=Path.GetDirectoryName(Environment.GetEnvironmentVariable("DDHI_CONFIG_FILE"))??Path.Combine(AppContext.BaseDirectory,"clinical-research");
 builder.Services.AddSingleton(new ExternalMedicineLookup(new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=Timeout.InfiniteTimeSpan}));
+builder.Services.AddSingleton<ChatGptPluginBridge>();builder.Services.AddSingleton<ChatGptBrowserStore>();builder.Services.AddScoped<ChatGptBrowserPersistence>();
+builder.Services.AddSingleton(sp=>new AutomaticInteractionService(new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=Timeout.InfiniteTimeSpan},()=>ClinicalResearchService.ReadSettings(interactionRoot),()=>ClinicalResearchService.ReadKey(interactionRoot),()=>sp.GetRequiredService<ClinicalResearchService>().ReserveRequest(),sp.GetRequiredService<ChatGptBrowserStore>()));
 builder.Services.AddScoped<CustomInteractionService>();builder.Services.AddScoped<InteractionClinicalReportService>();builder.Services.AddSingleton<InteractionCheckStore>();
 builder.Services.AddSingleton(sp=>new InteractionResearchService(interactionRoot,new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=Timeout.InfiniteTimeSpan},()=>ClinicalResearchService.ReadKey(interactionRoot),sp.GetRequiredService<ClinicalResearchService>()));
 var app=builder.Build();
@@ -75,7 +77,7 @@ app.Use(async(ctx,next)=>{if(ctx.User.Identity?.IsAuthenticated==true){var manag
 app.Use(AuditEndpoints.ObserveRequests);
 app.Use(CustomInteractionEndpoints.Enforce);
 app.UseAuthorization();
-app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.9.1",liveCerebro=false}));
+app.MapGet("/health",async(PharmacyDb db)=>Results.Json(new{status=await db.Database.CanConnectAsync()?(await db.Database.GetPendingMigrationsAsync()).Any()?"database update required":"ready":"database unavailable",version="0.10.0",liveCerebro=false}));
 app.MapPost("/auth/login",async(LoginInput r,UserManager<PharmacyUser> users,SignInManager<PharmacyUser> signIn,HttpContext ctx,InventoryService service)=>{
  var user=await users.FindByEmailAsync(r.Email);
  var check=user==null?null:await signIn.CheckPasswordSignInAsync(user,r.Password,true);if(check?.Succeeded!=true){await service.Record(new Actor(user?.Id??"Unknown account","",AuditEndpoints.Workstation(ctx),ctx.Connection.RemoteIpAddress?.ToString()??""),"Sign-in failed","","Invalid credentials or account unavailable.","Denied");return Results.Unauthorized();}
@@ -89,6 +91,8 @@ SessionRefreshEndpoints.Map(app);
 var api=app.MapGroup("/api").RequireAuthorization();
 api.MapGet("/me",async(HttpContext c,PharmacyDb db)=>new{id=c.User.FindFirstValue(ClaimTypes.NameIdentifier),user=c.User.Identity?.Name,roles=c.User.FindAll(ClaimTypes.Role).Select(x=>x.Value),fullName=c.User.FindFirstValue("ddhi:full_name")??"",designation=c.User.FindFirstValue("ddhi:designation")??"",interactionOnly=await CustomInteractionEndpoints.Restricted(c,db),sourceAddress=InteractionWorkstations.Address(c.Connection.RemoteIpAddress)});
 CustomInteractionEndpoints.Map(api);
+DDHI.Pharmacy.Api.ChatGptBrowserEndpoints.Map(api);
+DDHI.Pharmacy.Api.ChatGptPluginEndpoints.Map(app,api);
 api.MapGet("/openapi",()=>Results.Redirect("/openapi/v1.json")).RequireAuthorization("Admin");
 if(app.Environment.IsDevelopment())app.MapOpenApi().RequireAuthorization("Admin");
 static Actor ActorOf(HttpContext c)=>new(c.User.FindFirstValue(ClaimTypes.NameIdentifier)??"",ActorRoles.ForOperation(c.User.FindAll(ClaimTypes.Role).Select(x=>x.Value),c.Request.Path.ToString()),c.Request.Headers["X-Workstation"].ToString(),c.Connection.RemoteIpAddress?.ToString()??"",AuditEndpoints.Session(c));

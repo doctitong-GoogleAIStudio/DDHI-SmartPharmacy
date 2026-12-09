@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 namespace DDHI.Pharmacy.Infrastructure;
 public sealed class PharmacyUser : IdentityUser { }
 public sealed class PharmacyDb(DbContextOptions<PharmacyDb> options) : IdentityDbContext<PharmacyUser>(options) {
+ public DbSet<ChatGptPolicyRecord> ChatGptPolicies=>Set<ChatGptPolicyRecord>();
+ public DbSet<ChatGptAnalysisRecord> ChatGptAnalyses=>Set<ChatGptAnalysisRecord>();
  public DbSet<Medicine> Medicines => Set<Medicine>();
  public DbSet<MedicineBarcode> MedicineBarcodes => Set<MedicineBarcode>();
  public DbSet<PackagingUnit> PackagingUnits => Set<PackagingUnit>();
@@ -98,6 +100,10 @@ public sealed class PharmacyDb(DbContextOptions<PharmacyDb> options) : IdentityD
   b.Entity<OperationKey>().HasIndex(x=>x.Key).IsUnique();
   b.Entity<ScannerConfiguration>().HasIndex(x=>new{x.WorkstationId,x.Name}).IsUnique();
   b.Entity<AuditEvent>().HasIndex(x=>x.CreatedAt);
+  b.Entity<ChatGptPolicyRecord>().Property(x=>x.ContentJson).HasColumnType("text").Metadata.SetMaxLength(null);
+  b.Entity<ChatGptAnalysisRecord>().Property(x=>x.Ciphertext).HasColumnType("text").Metadata.SetMaxLength(null);
+  b.Entity<ChatGptAnalysisRecord>().HasIndex(x=>new{x.OwnerId,x.AnalysisId,x.Version}).IsUnique();
+  b.Entity<ChatGptAnalysisRecord>().HasIndex(x=>x.CreatedAt);
   ClinicalModel.Configure(b);
  }
  public AuditChangeCapture? AuditCapture {get;set;}
@@ -105,7 +111,7 @@ public sealed class PharmacyDb(DbContextOptions<PharmacyDb> options) : IdentityD
   foreach(var entry in ChangeTracker.Entries<ClinicalContentVersion>())if(entry.State is EntityState.Modified or EntityState.Deleted) {if(entry.OriginalValues.GetValue<string>("State")=="Published"||entry.Property(x=>x.PayloadJson).IsModified||entry.Property(x=>x.Digest).IsModified)throw new InvalidOperationException("Clinical content is immutable. Stage a new version.");}
   AuditCapture?.Capture(ChangeTracker);
   foreach(var e in ChangeTracker.Entries().Where(e=>e.State is EntityState.Modified or EntityState.Deleted))
-   if(e.Entity is StockMovement or AuditEvent||ClinicalModel.Immutable.Contains(e.Metadata.ClrType))throw new InvalidOperationException("Ledger and audit events are immutable.");
+   if(e.Entity is StockMovement or AuditEvent or ChatGptPolicyRecord or ChatGptAnalysisRecord||ClinicalModel.Immutable.Contains(e.Metadata.ClrType))throw new InvalidOperationException("Ledger and audit events are immutable.");
   return base.SaveChangesAsync(c);
  }
 }

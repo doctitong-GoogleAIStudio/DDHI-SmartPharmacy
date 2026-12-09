@@ -1,15 +1,17 @@
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\Environment.ps1"
+$qaPgPort=if($env:DDHI_QA_PG_PORT){[int]$env:DDHI_QA_PG_PORT}else{55432}
+if($qaPgPort -lt 1024 -or $qaPgPort -gt 65535){throw 'Invalid isolated QA PostgreSQL port.'}
 $env:VSTEST_ARTIFACTS_DIRECTORY=Join-Path $PWD 'work\vstest'
 dotnet build tests\IntegrationTests -c Release --no-restore -m:1 --disable-build-servers -p:DebugType=None *> logs\build-tests.log
 if ($LASTEXITCODE -ne 0) { Get-Content logs\build-tests.log -Tail 30; throw 'Test build failed.' }
-$pgStart=Start-Process -FilePath "$PWD\.tools\postgres\pgsql\bin\pg_ctl.exe" -ArgumentList @('-D',('"'+"$PWD\work\pgdata"+'"'),'-l',('"'+"$PWD\logs\postgres.log"+'"'),'-o','"-p 55432 -h 127.0.0.1 -c shared_buffers=32MB -c max_connections=40"','-w','start') -WindowStyle Hidden -PassThru
+$pgStart=Start-Process -FilePath "$PWD\.tools\postgres\pgsql\bin\pg_ctl.exe" -ArgumentList @('-D',('"'+"$PWD\work\pgdata"+'"'),'-l',('"'+"$PWD\logs\postgres.log"+'"'),'-o',('"-p '+$qaPgPort+' -h 127.0.0.1 -c shared_buffers=32MB -c max_connections=40"'),'-w','start') -WindowStyle Hidden -PassThru
 $pgStart.WaitForExit()
 if ($pgStart.ExitCode -ne 0) { throw 'Isolated database failed to start.' }
 try {
-$env:PGHOST='127.0.0.1';$env:PGPORT='55432';$env:PGUSER='ddhi_test';$env:PGDATABASE='ddhi_test_workflows';$env:PGPASSWORD=Get-Content work\pg-password.txt -Raw
-$env:DDHI_TEST_CONNECTION='Host=127.0.0.1;Port=55432;Database=ddhi_test_workflows;Username=ddhi_test;Password='+$env:PGPASSWORD
+$env:PGHOST='127.0.0.1';$env:PGPORT=$qaPgPort.ToString();$env:PGUSER='ddhi_test';$env:PGDATABASE='ddhi_test_workflows';$env:PGPASSWORD=Get-Content work\pg-password.txt -Raw
+$env:DDHI_TEST_CONNECTION='Host=127.0.0.1;Port='+$qaPgPort+';Database=ddhi_test_workflows;Username=ddhi_test;Password='+$env:PGPASSWORD
 $beforeUpgrade= & '.\.tools\postgres\pgsql\bin\psql.exe' -At -f tests\IntegrationTests\upgrade-fingerprint.sql
 if($LASTEXITCODE -ne 0){throw 'Cannot read pre-upgrade QA fingerprint.'}
 $env:ConnectionStrings__Pharmacy=$env:DDHI_TEST_CONNECTION
@@ -40,7 +42,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
 $restoredCounts= & '.\.tools\postgres\pgsql\bin\psql.exe' -At -c $query
 if ($LASTEXITCODE -ne 0 -or ($sourceCounts -join '|') -ne ($restoredCounts -join '|')) { throw 'Restored counts differ from source.' }
 @{backupAuthenticated=$true;restoreSucceeded=$true;countsMatch=$true;counts=$sourceCounts;restoreDatabase=$env:PGDATABASE} | ConvertTo-Json | Set-Content release\Tests\BackupRestore.json
-$env:DDHI_TEST_CONNECTION='Host=127.0.0.1;Port=55432;Database='+$env:PGDATABASE+';Username=ddhi_test;Password='+$env:PGPASSWORD
+$env:DDHI_TEST_CONNECTION='Host=127.0.0.1;Port='+$qaPgPort+';Database='+$env:PGDATABASE+';Username=ddhi_test;Password='+$env:PGPASSWORD
 dotnet test tests\IntegrationTests -c Release --no-build --filter 'FullyQualifiedName~AuditChainValid|FullyQualifiedName~ReadEndpointsWork' --logger 'trx;LogFileName=RestoredDatabaseFinal.trx' --results-directory release\Tests *> logs\restored-final.log
 if ($LASTEXITCODE -ne 0) { Get-Content logs\restored-final.log -Tail 40; throw 'Restored database verification failed.' }
 Get-Content logs\unit-final.log -Tail 6

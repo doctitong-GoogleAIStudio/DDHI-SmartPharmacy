@@ -1,3 +1,5 @@
+> Current evaluation build: client 0.12.0, API 0.10.0, Server Control 0.14.0. [Automatic complete reports](docs/AUTOMATIC_INTERACTION_GUIDE.md) return directly inside DDHI. [ChatGPT website](docs/CHATGPT_CHECKER_GUIDE.md) remains optional; the [restricted plugin setup](docs/CHATGPT_PLUGIN_SETUP.md) is prepared pending an approved gateway/tunnel. Apply matching server updates before updating clients. See [release status](docs/RELEASE_STATUS.md).
+
 # DDHI Smart Pharmacy Barcode Manager
 
 Digos Doctors Hospital, Inc. | Developer: Vicente C. Cavalida Jr. MD

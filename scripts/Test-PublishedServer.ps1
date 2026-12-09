@@ -1,6 +1,8 @@
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\Environment.ps1"
+$qaPgPort=if($env:DDHI_QA_PG_PORT){[int]$env:DDHI_QA_PG_PORT}else{55432}
+if($qaPgPort -lt 1024 -or $qaPgPort -gt 65535){throw 'Invalid isolated QA PostgreSQL port.'}
 $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
 $listener.Start();$smokeApiPort=$listener.LocalEndpoint.Port;$listener.Stop()
 $smokeRoot=Join-Path $PWD ('work\published-server-'+[Guid]::NewGuid().ToString('N'))
@@ -24,15 +26,15 @@ public static class DdhiPinnedSmokeClient {
 }
 '@
 $apiProcess=$null;$workerProcess=$null;$client=$null
-$pgStart=Start-Process -FilePath "$PWD\.tools\postgres\pgsql\bin\pg_ctl.exe" -ArgumentList @('-D',('"'+"$PWD\work\pgdata"+'"'),'-l',('"'+"$PWD\logs\postgres.log"+'"'),'-o','"-p 55432 -h 127.0.0.1 -c shared_buffers=32MB -c max_connections=40"','-w','start') -WindowStyle Hidden -PassThru
+$pgStart=Start-Process -FilePath "$PWD\.tools\postgres\pgsql\bin\pg_ctl.exe" -ArgumentList @('-D',('"'+"$PWD\work\pgdata"+'"'),'-l',('"'+"$PWD\logs\postgres.log"+'"'),'-o',('"-p '+$qaPgPort+' -h 127.0.0.1 -c shared_buffers=32MB -c max_connections=40"'),'-w','start') -WindowStyle Hidden -PassThru
 $pgStart.WaitForExit()
 if ($pgStart.ExitCode -ne 0) { throw 'Isolated database failed to start.' }
 try {
  $database='ddhi_test_published_'+[Guid]::NewGuid().ToString('N')
- $env:PGHOST='127.0.0.1';$env:PGPORT='55432';$env:PGUSER='ddhi_test';$env:PGPASSWORD=Get-Content work\pg-password.txt -Raw
+ $env:PGHOST='127.0.0.1';$env:PGPORT=$qaPgPort.ToString();$env:PGUSER='ddhi_test';$env:PGPASSWORD=Get-Content work\pg-password.txt -Raw
  & '.\.tools\postgres\pgsql\bin\createdb.exe' $database
  if ($LASTEXITCODE -ne 0) { throw 'Smoke database creation failed.' }
- $env:ConnectionStrings__Pharmacy='Host=127.0.0.1;Port=55432;Database='+$database+';Username=ddhi_test;Password='+$env:PGPASSWORD
+ $env:ConnectionStrings__Pharmacy='Host=127.0.0.1;Port='+$qaPgPort+';Database='+$database+';Username=ddhi_test;Password='+$env:PGPASSWORD
  $env:ASPNETCORE_ENVIRONMENT='Production';$env:DOTNET_ENVIRONMENT='Production';$env:ASPNETCORE_URLS='https://127.0.0.1:'+$smokeApiPort
  $env:DDHI__CertificatePath=$certificatePath;$env:DDHI__CertificatePassword=$certificatePassword
  $env:DDHI__KeyDirectory=Join-Path $smokeRoot 'keys';$env:DDHI__LogDirectory=Join-Path $smokeRoot 'logs'
@@ -90,6 +92,26 @@ try {
  $custom=Send-SmokePost 'api/interaction/check' @{medicines=@(@{key='text:Fictional outside-catalog A';confirmed=$true},@{key='text:Fictional outside-catalog B';confirmed=$true})}
  if($custom.medicineCount -ne 2 -or -not $custom.gaps){throw 'Published outside-catalog check did not retain unknown coverage.'}
  @{publishedRuntimeRole=$true;newRoleSeeded=$true;designationLoaded=$true;restrictedRoleDenied=$true;externalCatalogNotRequired=$true;settingsChangeAndRestoreWithoutDelete=$true;referenceOnly=$true;apiAssemblySha256=(Get-FileHash release/Server/Api/DDHI.Pharmacy.Api.dll -Algorithm SHA256).Hash;note='Isolated Production HTTPS and runtime DB role; unlisted fictional medicines only, no external provider call.'}|ConvertTo-Json|Set-Content release/Tests/CustomInteractionRuntime.json
+ $mcpUnauthorized=$client.GetAsync('chatgpt/mcp').GetAwaiter().GetResult()
+ if([int]$mcpUnauthorized.StatusCode -ne 401 -or -not $mcpUnauthorized.Headers.Contains('X-DDHI-MCP-Version')){throw 'Packaged MCP endpoint did not enforce authentication.'}
+ $browserAccess=$client.GetAsync('api/interaction/chatgpt/status').GetAwaiter().GetResult().Content.ReadAsStringAsync().GetAwaiter().GetResult()|ConvertFrom-Json
+ if(-not $browserAccess.canUse -or $browserAccess.policy.apiFallbackAllowed){throw 'Packaged browser checker access/fallback policy is invalid.'}
+ $browserMeds=@('FictionalAlpha','FictionalBeta')|ForEach-Object{@{id=[Guid]::NewGuid().ToString();name=$_;genericName='';brandName='';strength='';dose='1mg';frequency='OD';route='';duration='';indication='';catalogKey='';identitySource='Synthetic software fixture only';confirmed=$true;uncertaintyAcknowledged=$true;originalEntry='';form=''}}
+ $browser=Send-SmokePost 'api/interaction/chatgpt/prepare' @{medicines=@($browserMeds);context=@{};confirmed=$true}
+ $deniedAuto=$client.PostAsync('api/interaction/chatgpt/analyze',[Net.Http.StringContent]::new((@{id=$browser.id;revision=$browser.revision;requestId=[Guid]::NewGuid().ToString();authorized=$false}|ConvertTo-Json),[Text.Encoding]::UTF8,'application/json')).GetAwaiter().GetResult()
+ if([int]$deniedAuto.StatusCode -ne 409){throw 'Packaged automatic checker did not enforce external-processing consent.'}
+ $original="# Drug Interaction Checker`nDDHI ANALYSIS ID: $($browser.id)`nDDHI PROFILE SHA256: $($browser.profileHash)`n## Medication profile`n| Medication | Prescribed dose | Total daily dose |`n|---|---|---|`n| FictionalAlpha | 1mg OD | 1 mg / day |`n| FictionalBeta | 1mg OD | 1 mg / day |`n## Overall assessment`nOverall interaction severity: Insufficient evidence`n## Interaction summary`n| Parameter | Assessment |`n|---|---|`n| Interaction severity | Synthetic software test only, no clinical information supplied. |`n"
+ foreach($heading in @('Mechanism of interaction','Potential adverse effects','Magnitude of interaction','Recommended management','Alternative medicines','Clinical precautions','Practical recommendation')){$original+="`n## $heading`nThis fictional software fixture checks complete original preservation without clinical recommendations, studies or actual ChatGPT output. Qualified professional review of actual clinical guidance remains necessary.`n"}
+ $original+="`n## Final clinical assessment`n| Parameter | Result |`n|---|---|`n| Overall risk | Not evaluated in this fictional software test. |`n## References and limitations`nNo clinical evidence was evaluated. Patient-specific information is unavailable; never use this fictional fixture for prescribing.`nDDHI REPORT COMPLETE"
+ $browser=Send-SmokePost 'api/interaction/chatgpt/import' @{id=$browser.id;revision=$browser.revision;text=$original;finished=$true;sourceAttested=$true;newConversationConfirmed=$true}
+ if(-not $browser.answer.validation.complete -or $browser.answer.originalText -cne $original){throw 'Packaged browser checker altered or rejected complete original.'}
+ $client.DefaultRequestHeaders.Authorization=[System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer',$token.accessToken)
+ $null=Send-SmokePost 'api/interaction/chatgpt/policy' @{policy=@{historyEnabled=$true};confirmed=$true;reason='Isolated published history grant verification'}
+ $client.DefaultRequestHeaders.Authorization=[System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer',$limitedToken.accessToken)
+ $savedBrowser=Send-SmokePost 'api/interaction/chatgpt/save' @{id=$browser.id;revision=$browser.revision;authorized=$true}
+ $reloadedBrowser=Send-SmokePost 'api/interaction/chatgpt/load' @{recordId=$savedBrowser.recordId}
+ if(-not $reloadedBrowser.fromHistory -or $reloadedBrowser.answer.originalText -cne $original){throw 'Packaged encrypted history roundtrip failed.'}
+ @{publishedRuntimeRole=$true;restrictedClinicalAccess=$true;apiFallbackDisabled=$true;outsideCatalogAccepted=$true;completeOriginalPreserved=$true;encryptedHistoryRoundtrip=$true;syntheticFixtureOnly=$true;consumerSessionUsed=$false;automaticConsentEnforced=$true;pluginAuthenticationEnforced=$true;apiAssemblySha256=(Get-FileHash release/Server/Api/DDHI.Pharmacy.Api.dll -Algorithm SHA256).Hash}|ConvertTo-Json|Set-Content release/Tests/ChatGptBrowserRuntime.json
  $client.DefaultRequestHeaders.Authorization=[System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer',$token.accessToken)
  $chiefEmail='chief-'+[Guid]::NewGuid().ToString('N')+'@test.invalid'
  $chiefPassword='Aa!1'+[Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(24))

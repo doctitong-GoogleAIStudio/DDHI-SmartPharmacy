@@ -1,3 +1,11 @@
+# Current evaluation update: complete reports and optional ChatGPT plugin
+
+Client 0.12.0 / API 0.10.0 / Server Control and installer 0.14.0. Default automatic in-app checking uses the existing protected OpenAI API configuration and a complete narrative instead of the old fragment filter. The ChatGPT website remains a second choice. A restricted optional MCP plugin bridge is implemented and disabled by default; the prepared skill package has no unverified endpoint. IT-approved gateway/tunnel and actual ChatGPT connection acceptance remain pending, per the user's instruction to prepare setup first.
+
+The additive BrowserAssistedChatGptHistory migration supports private encrypted opt-in append-only analyses and policies. Existing accounts, stock and catalog are retained. See AUTOMATIC_INTERACTION_GUIDE.md, CHATGPT_CHECKER_GUIDE.md and CHATGPT_PLUGIN_SETUP.md. Current evidence: release/Tests/AutomaticInteractionRelease.json. No real hospital API key was installed, exposed or changed; local transport fixtures are not live-provider or clinical acceptance. Separate-server installation and actual PDF/printer acceptance remain pending.
+
+## Historical release records (not current workflow instructions)
+
 # Current update: interaction checker and session renewal (8 December 2026)
 
 Client 0.11.1 / API 0.9.1 / Server Control and server installer 0.13.1. Background suggestions no longer disable the name editor or block Check interactions. One click starts checking and optional AI research with progress; stale suggestions are cancelled. Reports keep source and study metadata collapsed. OpenAI synthesis includes professional references, specialist interaction resources and peer-reviewed sources beyond government sites.
